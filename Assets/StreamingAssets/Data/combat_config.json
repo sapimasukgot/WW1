@@ -1,0 +1,56 @@
+{
+  "schema_version": "1.0",
+  "tactical_clash": {
+    "max_rounds": 5,
+    "points_to_win": 3,
+    "allow_early_annihilation_win": true,
+    "rps_matrix": {
+      "Offensive_beats": "Spy",
+      "Defensive_beats": "Offensive",
+      "Spy_beats": "Defensive"
+    },
+    "gamble_upset": {
+      "brute_force_troop_ratio": 2.0,
+      "brute_force_tank_tech_id": "armored_tank",
+      "brute_force_base_chance": 0.45,
+      "brute_force_pyrrhic_casualty_multiplier": 1.65,
+      "general_aura_upset_chance": 0.35
+    },
+    "casualties": {
+      "winner_base_loss_rate": 0.08,
+      "loser_base_loss_rate": 0.20,
+      "draw_base_loss_rate": 0.14,
+      "minimum_casualties_per_round": 5
+    },
+    "strategic_ai": {
+      "base_weight": 1.0,
+      "pattern_counter_weight": 1.4,
+      "ratio_advantage_offensive_weight": 1.5,
+      "ratio_disadvantage_defensive_weight": 1.6,
+      "general_specialty_weight": 1.35
+    }
+  },
+  "public_order": {
+    "min_value": -100,
+    "max_value": 100,
+    "riot_threshold": -100,
+    "supply_blockade_penalty_per_turn": -12,
+    "war_weariness_penalty_per_turn": -3,
+    "conquest_instability_penalty": -25,
+    "garrison_bonus_per_1000_troops": 4,
+    "supply_intact_bonus_per_turn": 3
+  },
+  "diplomacy": {
+    "min_relation": -100,
+    "max_relation": 100,
+    "reliability_levels": ["Steadfast", "Dependable", "Untrustworthy", "Treacherous"],
+    "betrayal_reliability_drop": -40
+  },
+  "assassination_qte": {
+    "total_prompts": 10,
+    "seconds_per_prompt": 0.5,
+    "early_death_max_prompt_index": 4,
+    "target_public_order_penalty_on_success": -20,
+    "scandal_reliability_penalty_on_death": -25
+  }
+}

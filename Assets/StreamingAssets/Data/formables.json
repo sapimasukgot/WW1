@@ -1,0 +1,65 @@
+{
+  "schema_version": "1.0",
+  "formables": [
+    {
+      "id": "form_greater_germany",
+      "source_country_id": "GER",
+      "new_name": "Greater German Empire",
+      "new_flag_key": "flag_form_greater_ger",
+      "new_map_color_hex": "#434A52",
+      "required_province_ids": ["brandenburg", "alsace_lorraine", "east_prussia", "lower_austria", "bohemia", "flanders_brabant"],
+      "bonus_manpower": 15000,
+      "bonus_public_order": 15
+    },
+    {
+      "id": "form_ottoman_caliphate",
+      "source_country_id": "OTT",
+      "new_name": "Great Ottoman Caliphate",
+      "new_flag_key": "flag_form_caliphate",
+      "new_map_color_hex": "#5D7D47",
+      "required_province_ids": ["constantinople", "baghdad", "syria", "hejaz", "cairo"],
+      "bonus_manpower": 14000,
+      "bonus_public_order": 20
+    },
+    {
+      "id": "form_eurasian_empire",
+      "source_country_id": "RUS",
+      "new_name": "Eurasian Empire",
+      "new_flag_key": "flag_form_eurasia",
+      "new_map_color_hex": "#285E37",
+      "required_province_ids": ["st_petersburg", "moscow", "warsaw", "kiev", "east_prussia", "constantinople", "manchuria"],
+      "bonus_manpower": 25000,
+      "bonus_public_order": 10
+    },
+    {
+      "id": "form_roman_empire",
+      "source_country_id": "ITA",
+      "new_name": "Roman Empire",
+      "new_flag_key": "flag_form_rome",
+      "new_map_color_hex": "#8E2936",
+      "required_province_ids": ["lazio", "ile_de_france", "castile", "attica", "cairo", "tunisia", "constantinople"],
+      "bonus_manpower": 20000,
+      "bonus_public_order": 20
+    },
+    {
+      "id": "form_imperial_federation",
+      "source_country_id": "ENG",
+      "new_name": "Imperial Federation",
+      "new_flag_key": "flag_form_impfed",
+      "new_map_color_hex": "#9E2A2B",
+      "required_province_ids": ["london", "ontario", "delhi", "new_south_wales", "cape_colony", "cairo"],
+      "bonus_manpower": 22000,
+      "bonus_public_order": 15
+    },
+    {
+      "id": "form_french_empire",
+      "source_country_id": "FRA",
+      "new_name": "Greater French Empire",
+      "new_flag_key": "flag_form_fra_emp",
+      "new_map_color_hex": "#264B7A",
+      "required_province_ids": ["ile_de_france", "alsace_lorraine", "flanders_brabant", "rhineland", "piedmont", "algiers"],
+      "bonus_manpower": 18000,
+      "bonus_public_order": 15
+    }
+  ]
+}

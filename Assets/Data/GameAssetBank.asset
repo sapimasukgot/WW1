@@ -1,0 +1,228 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d4753fe026af0a4418137e272a6d6dc8, type: 3}
+  m_Name: GameAssetBank
+  m_EditorClassIdentifier: Assembly-CSharp::WW1GrandStrategy.Core.GameAssetBank
+  countryballSprites:
+  - key: acc_hat_fez
+    sprite: {fileID: 21300000, guid: 70653aa66ee8bcb479559c838fb48b17, type: 3}
+  - key: acc_hat_kalpak
+    sprite: {fileID: 21300000, guid: 413427b0d1989d94c85b85b7fd4885c2, type: 3}
+  - key: acc_hat_kepi
+    sprite: {fileID: 21300000, guid: eea0bd4e313891949bfa1398a7a5baf2, type: 3}
+  - key: acc_hat_peaked_cap
+    sprite: {fileID: 21300000, guid: 90c23dca8986e3d47ac559f5057fd153, type: 3}
+  - key: acc_hat_pickelhaube
+    sprite: {fileID: 21300000, guid: a5bcfeb57dc677844b8326d458e7e365, type: 3}
+  - key: acc_hat_pith_helmet
+    sprite: {fileID: 21300000, guid: f237cc562a1a2b24bb03df207a6143dc, type: 3}
+  - key: acc_hat_turban_keffiyeh
+    sprite: {fileID: 21300000, guid: bd1e7c173a8770c419ec5cf7f8a161b9, type: 3}
+  - key: acc_mustache_handlebar
+    sprite: {fileID: 21300000, guid: 3bb95fd4d613b9a419c14aeef6fad0c5, type: 3}
+  - key: acc_mustache_imperial
+    sprite: {fileID: 21300000, guid: 91d53d8e7339e364e91b823826b98670, type: 3}
+  - key: acc_mustache_trimmed
+    sprite: {fileID: 21300000, guid: 1fe037c687b23d74abb3727e9aee3dfc, type: 3}
+  - key: acc_mustache_walrus
+    sprite: {fileID: 21300000, guid: eb77b806f929d034c8d72a15bea328cd, type: 3}
+  - key: flag_1914_afg
+    sprite: {fileID: 21300000, guid: 955a7cd1e12013c48ba4da07b4a92af8, type: 3}
+  - key: flag_1914_alb
+    sprite: {fileID: 21300000, guid: f6c7de704cbc59647a22999684b7257b, type: 3}
+  - key: flag_1914_arg
+    sprite: {fileID: 21300000, guid: f5d06a53f2af4f4479d337aff1ad521f, type: 3}
+  - key: flag_1914_ast
+    sprite: {fileID: 21300000, guid: 4bcebcb5f9b994c4aafb721e1279f90b, type: 3}
+  - key: flag_1914_auh
+    sprite: {fileID: 21300000, guid: 18476b6baf670fd4a8243a598f3fc03d, type: 3}
+  - key: flag_1914_bel
+    sprite: {fileID: 21300000, guid: d3898b5d8db79e8459020dc127c8969d, type: 3}
+  - key: flag_1914_bol
+    sprite: {fileID: 21300000, guid: 066efbee5bdba844d8a86b031088b138, type: 3}
+  - key: flag_1914_bra
+    sprite: {fileID: 21300000, guid: fbca3515a286d1a4ba5d91ef70125fdf, type: 3}
+  - key: flag_1914_bul
+    sprite: {fileID: 21300000, guid: bfed419ae917b0b4e8f41d2e09738d1d, type: 3}
+  - key: flag_1914_can
+    sprite: {fileID: 21300000, guid: 6ab5ea465b27ccf48a6648d6d6e94f57, type: 3}
+  - key: flag_1914_chi
+    sprite: {fileID: 21300000, guid: e93f9526f599c8d4582916d4ec529e7f, type: 3}
+  - key: flag_1914_chl
+    sprite: {fileID: 21300000, guid: f8e20a41c6895aa44a166af4234ab03a, type: 3}
+  - key: flag_1914_col
+    sprite: {fileID: 21300000, guid: 434c6167a61b2344590145aabb9475f1, type: 3}
+  - key: flag_1914_cub
+    sprite: {fileID: 21300000, guid: 19cde8672164486419f3681b5cb589df, type: 3}
+  - key: flag_1914_den
+    sprite: {fileID: 21300000, guid: f432bbad86f7dc54085718c1dae4df5d, type: 3}
+  - key: flag_1914_ecu
+    sprite: {fileID: 21300000, guid: c8ec7699ad9f4784888213463638383e, type: 3}
+  - key: flag_1914_eng
+    sprite: {fileID: 21300000, guid: 2a8cb52b06ddcf440a243be1bfbdcd88, type: 3}
+  - key: flag_1914_eth
+    sprite: {fileID: 21300000, guid: 1c13f9076c4f2fd4cb0832d82f650516, type: 3}
+  - key: flag_1914_fra
+    sprite: {fileID: 21300000, guid: efac004c6251c8943aa90e09d50545e8, type: 3}
+  - key: flag_1914_ger
+    sprite: {fileID: 21300000, guid: bfea913c51e49e14283fd04c07a57f1e, type: 3}
+  - key: flag_1914_gre
+    sprite: {fileID: 21300000, guid: f6f31f1259a8db747b5f6557d66cdb86, type: 3}
+  - key: flag_1914_hol
+    sprite: {fileID: 21300000, guid: 8fc3ad401eff30c41ad89de32b18d80a, type: 3}
+  - key: flag_1914_ita
+    sprite: {fileID: 21300000, guid: 8e231e4041989374485aeb8fb547111e, type: 3}
+  - key: flag_1914_jap
+    sprite: {fileID: 21300000, guid: fd0e6c9580afada438dd601522a31f79, type: 3}
+  - key: flag_1914_lib
+    sprite: {fileID: 21300000, guid: dffb351cb20c25a498be7ec7a359b825, type: 3}
+  - key: flag_1914_lux
+    sprite: {fileID: 21300000, guid: 70ce3fd2746fc634c9dcb869db2a6ba0, type: 3}
+  - key: flag_1914_mex
+    sprite: {fileID: 21300000, guid: e1eeb979cd2fd9447b1e6632f0108fad, type: 3}
+  - key: flag_1914_mnt
+    sprite: {fileID: 21300000, guid: c9259f6ae842fe8478e0e8ba33877aee, type: 3}
+  - key: flag_1914_mon
+    sprite: {fileID: 21300000, guid: d39d1c7b7525bcb48a737f2f46e26863, type: 3}
+  - key: flag_1914_nor
+    sprite: {fileID: 21300000, guid: 4974afd27477f5f46b503215d96e7524, type: 3}
+  - key: flag_1914_nzl
+    sprite: {fileID: 21300000, guid: 1e5ad4cdd3755e24a97a6c087ffc7938, type: 3}
+  - key: flag_1914_ott
+    sprite: {fileID: 21300000, guid: 1f56ef43b44257d4b95ba68990816dc8, type: 3}
+  - key: flag_1914_par
+    sprite: {fileID: 21300000, guid: f567bc2f3b3b76149a6732d2d91578c5, type: 3}
+  - key: flag_1914_per
+    sprite: {fileID: 21300000, guid: 1f8b4de923cee744bbe9cbc7f0a59c03, type: 3}
+  - key: flag_1914_por
+    sprite: {fileID: 21300000, guid: c7313f85fcdc14a41ab98ee321a6bb70, type: 3}
+  - key: flag_1914_pru
+    sprite: {fileID: 21300000, guid: bd1c2904128e36f43bc6428acce2b1ab, type: 3}
+  - key: flag_1914_raj
+    sprite: {fileID: 21300000, guid: 103ac08dc9ece25459286bc01837aace, type: 3}
+  - key: flag_1914_reb
+    sprite: {fileID: 21300000, guid: a073b94d0661da740b5f088d2002519a, type: 3}
+  - key: flag_1914_rom
+    sprite: {fileID: 21300000, guid: 32b6b12978da24e4ab362462c08c0064, type: 3}
+  - key: flag_1914_rus
+    sprite: {fileID: 21300000, guid: 8d5f2cfa81d690e4896c216925e70c13, type: 3}
+  - key: flag_1914_saf
+    sprite: {fileID: 21300000, guid: 1cf7a28504aa56c41b1bd84369c125fb, type: 3}
+  - key: flag_1914_sau
+    sprite: {fileID: 21300000, guid: d970fb80dc760be4387988f9225d82e5, type: 3}
+  - key: flag_1914_ser
+    sprite: {fileID: 21300000, guid: f6cea540a758c1243ab067b85b8b085f, type: 3}
+  - key: flag_1914_sia
+    sprite: {fileID: 21300000, guid: 222800a6c7e831e4c95cf5aab838dacd, type: 3}
+  - key: flag_1914_spa
+    sprite: {fileID: 21300000, guid: d1ccbf2923111014ba55fb1ffeaef68c, type: 3}
+  - key: flag_1914_swe
+    sprite: {fileID: 21300000, guid: 9825117dd8e438b4ba55d057381d5891, type: 3}
+  - key: flag_1914_swi
+    sprite: {fileID: 21300000, guid: 2c355a4e4ddaf7b429e7810e990ee075, type: 3}
+  - key: flag_1914_uru
+    sprite: {fileID: 21300000, guid: 9a3acefff0eb52b47b847ea28a189ae3, type: 3}
+  - key: flag_1914_usa
+    sprite: {fileID: 21300000, guid: d1fe4eb4708989a4e86ef2d53b53cee8, type: 3}
+  - key: flag_1914_ven
+    sprite: {fileID: 21300000, guid: 20e39d0f8a0929b46b4f9dee5e9fb2eb, type: 3}
+  - key: flag_form_caliphate
+    sprite: {fileID: 21300000, guid: 3f58d092dafcdd845b9ec5b054cfc248, type: 3}
+  - key: flag_form_eurasia
+    sprite: {fileID: 21300000, guid: a4bc0fb7113de414493b73589bc4281b, type: 3}
+  - key: flag_form_fra_emp
+    sprite: {fileID: 21300000, guid: 91007b6680664eb4f84e2e3a47894baf, type: 3}
+  - key: flag_form_greater_ger
+    sprite: {fileID: 21300000, guid: c284adc15332bb343939b7bce4b2fafa, type: 3}
+  - key: flag_form_impfed
+    sprite: {fileID: 21300000, guid: 7c9fd3b73067bd94cbb7130ff645c772, type: 3}
+  - key: flag_form_rome
+    sprite: {fileID: 21300000, guid: 0d8c06815464ad340b3d56c9acb7018b, type: 3}
+  portraitSprites:
+  - key: portrait_auh_boroevic
+    sprite: {fileID: 21300000, guid: fee2fc0b0602d13459a1249c53d96fd4, type: 3}
+  - key: portrait_auh_hotzendorf
+    sprite: {fileID: 21300000, guid: 99553fc6f2ae64745a712be678a1c292, type: 3}
+  - key: portrait_eng_haig
+    sprite: {fileID: 21300000, guid: 90f087e6aa03bcc46ba1c4c3e2694ecb, type: 3}
+  - key: portrait_eng_lawrence
+    sprite: {fileID: 21300000, guid: 9ee2c02d330c14b42bbb5fbb1682c998, type: 3}
+  - key: portrait_fra_foch
+    sprite: {fileID: 21300000, guid: 5bd9df363613e064e962bb56e348024d, type: 3}
+  - key: portrait_fra_petain
+    sprite: {fileID: 21300000, guid: 47eabe74fde9c374183cfe9d6587ee1b, type: 3}
+  - key: portrait_ger_hindenburg
+    sprite: {fileID: 21300000, guid: 2050aae5811a29b43a40f56fc7a764ed, type: 3}
+  - key: portrait_ger_lettow
+    sprite: {fileID: 21300000, guid: c5c2382a23bdb4b4c9fb09cfe5c2baa0, type: 3}
+  - key: portrait_ger_ludendorff
+    sprite: {fileID: 21300000, guid: 1a5fead8e8944294786bd6a10363e87b, type: 3}
+  - key: portrait_ger_wilhelm
+    sprite: {fileID: 21300000, guid: 7505d4004c7e1ee46997e01359b3fb94, type: 3}
+  - key: portrait_ita_cadorna
+    sprite: {fileID: 21300000, guid: ae207eff691265049a364fe2663c5722, type: 3}
+  - key: portrait_ott_ataturk
+    sprite: {fileID: 21300000, guid: 49679d0b484fdd74d8a74a8eb8a227f0, type: 3}
+  - key: portrait_ott_enver
+    sprite: {fileID: 21300000, guid: fabade25d6ef59f4a9cf7465d96e4af8, type: 3}
+  - key: portrait_rus_brusilov
+    sprite: {fileID: 21300000, guid: b489b43e1714f414fafb097391f32155, type: 3}
+  - key: portrait_ser_putnik
+    sprite: {fileID: 21300000, guid: aa8b5cbd69e3b834a890465afd836024, type: 3}
+  - key: portrait_usa_pershing
+    sprite: {fileID: 21300000, guid: 0afa9f1b811dbba409dfba5789156c79, type: 3}
+  uiSprites:
+  - key: ui_icon_artillery
+    sprite: {fileID: 21300000, guid: a18440002d1b62645818afa1d99f260c, type: 3}
+  - key: ui_icon_cavalry
+    sprite: {fileID: 21300000, guid: e6dd2b1d4f03ec04f8d7df8442810fe3, type: 3}
+  - key: ui_icon_gold
+    sprite: {fileID: 21300000, guid: ca407c421ce073d4e8831d31262721c9, type: 3}
+  - key: ui_icon_infantry
+    sprite: {fileID: 21300000, guid: 8b38e221477849d43ad0e497548e5281, type: 3}
+  - key: ui_icon_manpower
+    sprite: {fileID: 21300000, guid: 48469df5dd7266c4199c4c4012a23e28, type: 3}
+  - key: ui_icon_navy
+    sprite: {fileID: 21300000, guid: e5582c25630f2994e8d0885f8ceae976, type: 3}
+  - key: ui_icon_public_order
+    sprite: {fileID: 21300000, guid: 2fd1f427a21ed674aa6e9952ba811adf, type: 3}
+  - key: ui_icon_supply
+    sprite: {fileID: 21300000, guid: f2a947b7a59ea9a41870d20fc8b60a51, type: 3}
+  - key: ui_icon_tank
+    sprite: {fileID: 21300000, guid: ac0c702b572dfbe4d933f15ce77df964, type: 3}
+  - key: ui_newspaper_bg
+    sprite: {fileID: 21300000, guid: 7f8bcd7bac9c00e438f558193cd7d3f6, type: 3}
+  - key: ui_parchment_panel
+    sprite: {fileID: 21300000, guid: c64160bf7c654b04b854bfcfdd922a25, type: 3}
+  - key: ui_stamp_alliance
+    sprite: {fileID: 21300000, guid: 44a829e2ce7ad5646b8e4775aa982c43, type: 3}
+  - key: ui_stamp_peace
+    sprite: {fileID: 21300000, guid: 4fa4216760bc36247a0da3ad54679e23, type: 3}
+  - key: ui_stamp_war
+    sprite: {fileID: 21300000, guid: 1288134197659604b8e311ca5f68069c, type: 3}
+  audioClips:
+  - key: bgm_ww1_march_loop
+    clip: {fileID: 8300000, guid: a7f2bfcfcbeba0e41b7d94d8ed67033c, type: 3}
+  - key: sfx_artillery
+    clip: {fileID: 8300000, guid: 3ec565dfe8640874581d2d59a2fb10a4, type: 3}
+  - key: sfx_machinegun
+    clip: {fileID: 8300000, guid: 59b00d565150a634e9d82fe954c09ba0, type: 3}
+  - key: sfx_newspaper
+    clip: {fileID: 8300000, guid: 61732cc7810b1dd42a1f3d7c3fee02d7, type: 3}
+  - key: sfx_qte_fail
+    clip: {fileID: 8300000, guid: 2a2394eef1197e244ac002b09986ca94, type: 3}
+  - key: sfx_qte_hit
+    clip: {fileID: 8300000, guid: 227ae5e74db0b8b4795770e3a27f50cf, type: 3}
+  - key: sfx_stamp
+    clip: {fileID: 8300000, guid: 6c1ef2ef0e9430a4da1059a227e7bb90, type: 3}
+  - key: sfx_whistle
+    clip: {fileID: 8300000, guid: 09f9b70e6dc7b5245a09e48f7a3ef981, type: 3}

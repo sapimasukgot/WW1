@@ -1,0 +1,181 @@
+{
+  "schema_version": "1.0",
+  "promotion_battle_threshold": 10,
+  "country_pools": [
+    {
+      "country_id": "GER",
+      "demographics": [
+        {
+          "culture": "German",
+          "weight": 0.85,
+          "first_names": ["Friedrich", "Heinrich", "Karl", "Wilhelm", "Otto", "Hermann", "Werner", "Hans", "Max", "Georg", "Ernst", "Walter"],
+          "last_names": ["von Below", "von Kluck", "von Bülow", "Hoffmann", "von Hutier", "Schmitt", "Becker", "von Mackensen", "Müller", "Weber", "von François", "Richthofen"]
+        },
+        {
+          "culture": "Polish_EastPrussian",
+          "weight": 0.15,
+          "first_names": ["Jan", "Władysław", "Stanisław", "Kazimierz", "Józef", "Tadeusz"],
+          "last_names": ["Kowalski", "Nowak", "Wiśniewski", "Zieliński", "Szymański", "Kamiński"]
+        }
+      ]
+    },
+    {
+      "country_id": "AUH",
+      "demographics": [
+        {
+          "culture": "Austrian_German",
+          "weight": 0.35,
+          "first_names": ["Franz", "Eduard", "Viktor", "Josef", "Karl", "Oskar"],
+          "last_names": ["Dankl", "von Böhm-Ermolli", "von Arz", "Krauß", "Gruber", "Bauer"]
+        },
+        {
+          "culture": "Hungarian",
+          "weight": 0.30,
+          "first_names": ["István", "László", "Ferenc", "Béla", "Sándor", "Gyula"],
+          "last_names": ["Nagy", "Kovács", "Tóth", "Szabó", "Horváth", "Varga"]
+        },
+        {
+          "culture": "Czech_Slovak",
+          "weight": 0.20,
+          "first_names": ["Jaroslav", "František", "Václav", "Milan", "Jan"],
+          "last_names": ["Novotný", "Dvořák", "Černý", "Štefánik", "Procházka"]
+        },
+        {
+          "culture": "South_Slavic",
+          "weight": 0.15,
+          "first_names": ["Stjepan", "Milan", "Ante", "Nikola"],
+          "last_names": ["Sarkotić", "Kovačević", "Babić", "Marić"]
+        }
+      ]
+    },
+    {
+      "country_id": "RUS",
+      "demographics": [
+        {
+          "culture": "Russian",
+          "weight": 0.65,
+          "first_names": ["Nikolai", "Mikhail", "Aleksandr", "Sergei", "Dmitri", "Ivan", "Pavel", "Vladimir"],
+          "last_names": ["Ivanov", "Ruzsky", "Samsonov", "Rennenkampf", "Kornilov", "Denikin", "Kolchak", "Smirnov"]
+        },
+        {
+          "culture": "Ukrainian_Belarusian",
+          "weight": 0.25,
+          "first_names": ["Pavlo", "Petro", "Mykola", "Taras", "Bohdan"],
+          "last_names": ["Skoropadsky", "Kovalenko", "Bondarenko", "Shevchenko", "Melnyk"]
+        },
+        {
+          "culture": "Caucasian_Baltic",
+          "weight": 0.10,
+          "first_names": ["Carl", "Georgi", "Irakli", "Huseyn"],
+          "last_names": ["Mannerheim", "Kvinitadze", "Nakhichevanski", "Wrangel"]
+        }
+      ]
+    },
+    {
+      "country_id": "FRA",
+      "demographics": [
+        {
+          "culture": "French",
+          "weight": 0.88,
+          "first_names": ["Henri", "Charles", "Louis", "Jean", "Georges", "Maurice", "Édouard", "Robert", "Joseph"],
+          "last_names": ["Nivelle", "Mangin", "Castelnau", "Sarrail", "Gouraud", "Maistre", "Debeney", "Fayolle"]
+        },
+        {
+          "culture": "Colonial_Maghreb",
+          "weight": 0.12,
+          "first_names": ["Ahmed", "Youssef", "Karim", "Mustapha"],
+          "last_names": ["Benali", "Mansouri", "Haddad", "Khelifi"]
+        }
+      ]
+    },
+    {
+      "country_id": "ENG",
+      "demographics": [
+        {
+          "culture": "British",
+          "weight": 0.85,
+          "first_names": ["Herbert", "Julian", "Henry", "Edmund", "Arthur", "William", "George", "Charles"],
+          "last_names": ["Plumer", "Byng", "Rawlinson", "Gough", "Allenby", "Robertson", "Horne", "Birdwood"]
+        },
+        {
+          "culture": "Irish_Scottish",
+          "weight": 0.15,
+          "first_names": ["Patrick", "Ian", "Duncan", "Seán"],
+          "last_names": ["Hamilton", "MacLeod", "O'Connor", "Campbell"]
+        }
+      ]
+    },
+    {
+      "country_id": "OTT",
+      "demographics": [
+        {
+          "culture": "Turkish",
+          "weight": 0.65,
+          "first_names": ["İsmet", "Fevzi", "Kazım", "Cevat", "Fahreddin", "Nureddin"],
+          "last_names": ["İnönü", "Çakmak", "Karabekir", "Çobanlı", "Paşa", "Bey"]
+        },
+        {
+          "culture": "Arab_Levantine",
+          "weight": 0.35,
+          "first_names": ["Tariq", "Faisal", "Rashid", "Zayd", "Jafar"],
+          "last_names": ["al-Hashimi", "al-Askari", "al-Azm", "al-Bakri"]
+        }
+      ]
+    },
+    {
+      "country_id": "ITA",
+      "demographics": [
+        {
+          "culture": "Italian",
+          "weight": 1.0,
+          "first_names": ["Armando", "Pietro", "Enrico", "Emanuele", "Gaetano", "Roberto"],
+          "last_names": ["Diaz", "Badoglio", "Caviglia", "Giardino", "Pecori", "Capello"]
+        }
+      ]
+    },
+    {
+      "country_id": "USA",
+      "demographics": [
+        {
+          "culture": "American",
+          "weight": 1.0,
+          "first_names": ["Hunter", "Robert", "Charles", "Douglas", "George", "William", "Thomas"],
+          "last_names": ["Liggett", "Bullard", "Summerall", "MacArthur", "Patton", "Marshall", "Harbord"]
+        }
+      ]
+    },
+    {
+      "country_id": "JAP",
+      "demographics": [
+        {
+          "culture": "Japanese",
+          "weight": 1.0,
+          "first_names": ["Mitsuomi", "Yasumasa", "Giichi", "Kijūrō", "Sadao", "Kenkichi"],
+          "last_names": ["Kamio", "Fukushima", "Tanaka", "Uehara", "Ueda", "Nogi"]
+        }
+      ]
+    },
+    {
+      "country_id": "CHI",
+      "demographics": [
+        {
+          "culture": "Chinese",
+          "weight": 1.0,
+          "first_names": ["Qirui", "Guozhang", "Zuolin", "Peifu", "Yuxiang", "Xishan"],
+          "last_names": ["Duan", "Feng", "Zhang", "Wu", "Yan", "Cao"]
+        }
+      ]
+    },
+    {
+      "country_id": "DEFAULT",
+      "demographics": [
+        {
+          "culture": "International",
+          "weight": 1.0,
+          "first_names": ["Aleksandar", "Victor", "Carlos", "Miguel", "Arthur", "Henrik", "Nikola"],
+          "last_names": ["Vargas", "Silva", "Petrov", "Lindqvist", "Moreau", "Keller", "Santos"]
+        }
+      ]
+    }
+  ]
+}

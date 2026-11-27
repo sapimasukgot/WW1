@@ -1,0 +1,7 @@
+{
+  "id": "example_mod",
+  "name": "Example Mod: Fast Tactical War",
+  "author": "WW1 Sandbox Learner",
+  "version": "1.0.0",
+  "description": "Contoh mod resmi untuk belajar modding. Mengubah peluang Gamble/Upset di Tactical Clash serta mempercepat QTE agar mudah diuji."
+}

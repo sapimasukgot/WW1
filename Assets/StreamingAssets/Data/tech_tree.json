@@ -1,0 +1,137 @@
+{
+  "schema_version": "1.0",
+  "technologies": [
+    {
+      "id": "bolt_action_rifles",
+      "name": "Bolt-Action Infantry Rifles",
+      "category": "Infantry",
+      "tier": 1,
+      "cost_money": 150,
+      "research_turns": 2,
+      "prerequisites": [],
+      "unlocks_unit": "Infantry",
+      "effects": { "infantry_attack_pct": 10 }
+    },
+    {
+      "id": "cossack_cavalry",
+      "name": "Reconnaissance Cavalry",
+      "category": "Mobility",
+      "tier": 1,
+      "cost_money": 160,
+      "research_turns": 2,
+      "prerequisites": [],
+      "unlocks_unit": "Cavalry",
+      "effects": { "cavalry_speed_pct": 15 }
+    },
+    {
+      "id": "heavy_howitzers",
+      "name": "Heavy Siege Howitzers",
+      "category": "Artillery",
+      "tier": 1,
+      "cost_money": 240,
+      "research_turns": 3,
+      "prerequisites": [],
+      "unlocks_unit": "Artillery",
+      "effects": { "artillery_attack_pct": 15 }
+    },
+    {
+      "id": "field_artillery_75",
+      "name": "Quick-Firing Field Artillery",
+      "category": "Artillery",
+      "tier": 1,
+      "cost_money": 220,
+      "research_turns": 3,
+      "prerequisites": [],
+      "unlocks_unit": "Artillery",
+      "effects": { "defense_bonus_pct": 12 }
+    },
+    {
+      "id": "railway_mobilization",
+      "name": "Strategic Railway Logistics",
+      "category": "Logistics",
+      "tier": 1,
+      "cost_money": 200,
+      "research_turns": 2,
+      "prerequisites": [],
+      "unlocks_unit": "",
+      "effects": { "supply_range_bonus": 1, "public_order_bonus": 5 }
+    },
+    {
+      "id": "dreadnought_doctrine",
+      "name": "Dreadnought Fleet Doctrine",
+      "category": "Naval",
+      "tier": 1,
+      "cost_money": 320,
+      "research_turns": 4,
+      "prerequisites": [],
+      "unlocks_unit": "Dreadnought",
+      "effects": { "naval_strength_pct": 20 }
+    },
+    {
+      "id": "naval_blockade",
+      "name": "Maritime Blockade Network",
+      "category": "Naval",
+      "tier": 2,
+      "cost_money": 280,
+      "research_turns": 3,
+      "prerequisites": ["dreadnought_doctrine"],
+      "unlocks_unit": "",
+      "effects": { "blockade_efficiency_pct": 25 }
+    },
+    {
+      "id": "trench_warfare",
+      "name": "Deep Trench Fortifications",
+      "category": "Infantry",
+      "tier": 2,
+      "cost_money": 260,
+      "research_turns": 3,
+      "prerequisites": ["bolt_action_rifles"],
+      "unlocks_unit": "",
+      "effects": { "defense_bonus_pct": 20, "casualty_reduction_pct": 10 }
+    },
+    {
+      "id": "poison_gas",
+      "name": "Chemical & Poison Gas Shells",
+      "category": "Artillery",
+      "tier": 2,
+      "cost_money": 350,
+      "research_turns": 4,
+      "prerequisites": ["heavy_howitzers"],
+      "unlocks_unit": "GasArtillery",
+      "effects": { "offensive_breakthrough_pct": 15, "enemy_morale_penalty": 10 }
+    },
+    {
+      "id": "biplane_recon",
+      "name": "Biplane Aerial Reconnaissance",
+      "category": "Air",
+      "tier": 2,
+      "cost_money": 340,
+      "research_turns": 4,
+      "prerequisites": ["railway_mobilization"],
+      "unlocks_unit": "Biplane",
+      "effects": { "spy_bonus_pct": 15, "artillery_attack_pct": 10 }
+    },
+    {
+      "id": "armored_tank",
+      "name": "Armored Landship Tank",
+      "category": "Armor",
+      "tier": 3,
+      "cost_money": 500,
+      "research_turns": 5,
+      "prerequisites": ["trench_warfare", "heavy_howitzers"],
+      "unlocks_unit": "Tank",
+      "effects": { "brute_force_upset_bonus_pct": 25, "trench_ignore_pct": 30 }
+    },
+    {
+      "id": "stormtroopers",
+      "name": "Infiltration Stormtroopers",
+      "category": "Infantry",
+      "tier": 3,
+      "cost_money": 450,
+      "research_turns": 5,
+      "prerequisites": ["trench_warfare", "poison_gas"],
+      "unlocks_unit": "Stormtrooper",
+      "effects": { "offensive_breakthrough_pct": 25, "spy_bonus_pct": 10 }
+    }
+  ]
+}
