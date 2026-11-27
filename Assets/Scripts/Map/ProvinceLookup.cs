@@ -36,6 +36,8 @@ namespace WW1GrandStrategy.Map
 
         private int[] _pixelToProvinceIndex;
         private Camera _mainCam;
+        private Vector2 _leftPressPos;
+        private bool _leftPressStartedValid;
 
         private void Awake()
         {
@@ -137,12 +139,20 @@ namespace WW1GrandStrategy.Map
         private void Update()
         {
             if (_pixelToProvinceIndex == null || _mainCam == null) return;
+
+            // Tekan Escape untuk membatalkan pilihan region
+            if (Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame && SelectedProvinceIndex != -1)
+            {
+                DeselectProvince();
+            }
+
             var mouse = Mouse.current;
             if (mouse == null) return;
 
             // Abaikan hover/klik peta jika kursor berada di atas elemen UI
             if (EventSystem.current != null && EventSystem.current.IsPointerOverGameObject())
             {
+                if (mouse.leftButton.wasPressedThisFrame) _leftPressStartedValid = false;
                 if (HoveredProvinceIndex != -1)
                 {
                     HoveredProvinceIndex = -1;
@@ -161,10 +171,34 @@ namespace WW1GrandStrategy.Map
                 OnProvinceHovered?.Invoke(prov);
             }
 
-            if (mouse.leftButton.wasPressedThisFrame && idx >= 0)
+            if (mouse.leftButton.wasPressedThisFrame)
             {
-                SelectProvinceByIndex(idx);
+                _leftPressStartedValid = true;
+                _leftPressPos = screenPos;
             }
+
+            // Pilih provinsi hanya saat klik-lepas dengan pergeseran <= 8px;
+            // klik ulang provinsi yang sama atau klik laut akan melakukan unselect.
+            if (mouse.leftButton.wasReleasedThisFrame && _leftPressStartedValid)
+            {
+                _leftPressStartedValid = false;
+                if (Vector2.Distance(screenPos, _leftPressPos) <= 8f)
+                {
+                    if (idx < 0 || idx == SelectedProvinceIndex)
+                        DeselectProvince();
+                    else
+                        SelectProvinceByIndex(idx);
+                }
+            }
+        }
+
+        public void DeselectProvince()
+        {
+            MapUnitOverlay.Instance?.CancelTargeting();
+            if (SelectedProvinceIndex == -1 && SelectedProvince == null) return;
+            SelectedProvinceIndex = -1;
+            SelectedProvince = null;
+            OnProvinceSelected?.Invoke(null);
         }
 
         public void SelectProvinceByIndex(int idx)

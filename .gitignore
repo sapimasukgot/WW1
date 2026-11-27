@@ -112,3 +112,8 @@ InitTestScene*.unity*
 
 # Auto-generated cache in Assets folder
 /[Aa]ssets/[Ss]ceneDependencyCache*
+
+# Large Natural Earth 10m raw GeoJSON cache (output maps are committed)
+Tools/AssetGenerators/raw_geo/ne_10m_admin_1_states_provinces.geojson
+__pycache__/
+*.pyc

@@ -5,7 +5,7 @@ Shader "WW1Strategy/WorldMapOverlay"
         _MainTex ("Visual Map (Vintage Paper)", 2D) = "white" {}
         _IndexTex ("Province Index Map (Point)", 2D) = "black" {}
         _PaletteTex ("Province Color Palette (512x1)", 2D) = "white" {}
-        _TintStrength ("Overlay Tint Strength", Range(0, 1)) = 0.58
+        _TintStrength ("Overlay Tint Strength", Range(0, 1)) = 0.84
         _HoverIndex ("Hovered Province Index", Float) = -1
         _SelectedIndex ("Selected Province Index", Float) = -1
     }
@@ -70,7 +70,7 @@ Shader "WW1Strategy/WorldMapOverlay"
             {
                 half4 paper = SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, IN.uv);
 
-                // Baca indeks provinsi (dikodekan di R = idx % 256, G = idx / 256; B == 0 berarti laut)
+                // Baca indeks provinsi dari tekstur linear (R = idx % 256, G = idx / 256; B == 0 berarti laut)
                 half4 enc = SAMPLE_TEXTURE2D_LOD(_IndexTex, sampler_IndexTex, IN.uv, 0);
                 if (enc.b < 0.5h)
                 {
@@ -81,17 +81,21 @@ Shader "WW1Strategy/WorldMapOverlay"
                 float paletteU = (idx + 0.5) / 512.0;
                 half4 tint = SAMPLE_TEXTURE2D_LOD(_PaletteTex, sampler_PaletteTex, float2(paletteU, 0.5), 0);
 
-                // Blend warna mode peta dengan kertas militer vintage (multiply + tint)
-                half3 blended = lerp(paper.rgb, paper.rgb * tint.rgb * 1.18h, _TintStrength * tint.a);
+                // Pertahankan detail garis pantai, batas provinsi sepia, dan tekstur kertas tanpa memudarkan warna negara
+                half paperLum = dot(paper.rgb, half3(0.299h, 0.587h, 0.114h));
+                half borderMask = smoothstep(0.16h, 0.44h, paperLum);
+                half3 vividCountry = tint.rgb * lerp(0.72h, 1.18h, paperLum);
+                half3 coloredLand = lerp(paper.rgb, vividCountry, _TintStrength * tint.a);
+                half3 blended = lerp(paper.rgb * 0.55h, coloredLand, borderMask);
 
                 // Sorotan provinsi yang sedang di-hover atau dipilih
                 if (abs(idx - _SelectedIndex) < 0.25)
                 {
-                    blended = lerp(blended, half3(1.0h, 0.92h, 0.55h), 0.42h);
+                    blended = lerp(blended, half3(1.0h, 0.94h, 0.55h), 0.48h);
                 }
                 else if (abs(idx - _HoverIndex) < 0.25)
                 {
-                    blended = lerp(blended, half3(1.0h, 1.0h, 1.0h), 0.24h);
+                    blended = lerp(blended, half3(1.0h, 1.0h, 1.0h), 0.26h);
                 }
 
                 return half4(blended, 1.0h);

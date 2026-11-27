@@ -3,7 +3,8 @@ using UnityEngine;
 namespace WW1GrandStrategy.Core
 {
     /// <summary>
-    /// Menyimpan konteks sesi permainan antar-scene (MainMenu -> WorldMap -> TacticalClash).
+    /// Menyimpan konteks sesi permainan antar-scene (MainMenu -> WorldMap -> TacticalClash)
+    /// serta memastikan build PC berjalan minimal pada resolusi HD/Full HD.
     /// </summary>
     public class GameSessionContext : MonoBehaviour
     {
@@ -22,6 +23,15 @@ namespace WW1GrandStrategy.Core
             }
             Instance = this;
             DontDestroyOnLoad(gameObject);
+
+#if !UNITY_EDITOR
+            if (Screen.width < 1280 || Screen.height < 720)
+            {
+                int w = Mathf.Max(1920, Display.main.systemWidth);
+                int h = Mathf.Max(1080, Display.main.systemHeight);
+                Screen.SetResolution(w, h, FullScreenMode.FullScreenWindow);
+            }
+#endif
         }
 
         public void ResetForNewCampaign()

@@ -30,6 +30,23 @@ namespace WW1GrandStrategy.Core
         public List<NamedSpriteEntry> uiSprites = new();
         public List<NamedAudioEntry> audioClips = new();
 
+        private static GameAssetBank _instance;
+        public static GameAssetBank Instance
+        {
+            get
+            {
+                if (_instance != null) return _instance;
+                var loaded = Resources.FindObjectsOfTypeAll<GameAssetBank>();
+                if (loaded != null && loaded.Length > 0) _instance = loaded[0];
+                return _instance;
+            }
+        }
+
+        private void OnEnable()
+        {
+            _instance = this;
+        }
+
         private Dictionary<string, Sprite> _spriteCache;
         private Dictionary<string, AudioClip> _audioCache;
 

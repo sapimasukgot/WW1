@@ -5,9 +5,9 @@ namespace WW1GrandStrategy.EditorTools
 {
     /// <summary>
     /// Mengatur opsi impor tekstur secara otomatis agar:
-    /// 1. ProvinceMap.png selalu Point-filtered, Uncompressed, dan Read/Write Enabled (lookup RGB presisi 100%).
-    /// 2. VisualMap.png beresolusi penuh 4096 tanpa pecah.
-    /// 3. Countryballs, Portraits, dan UI diimpor sebagai Sprite 2D siap pakai.
+    /// 1. ProvinceMap.png selalu Point-filtered, Uncompressed, Read/Write Enabled, ukuran penuh 4096.
+    /// 2. VisualMap.png memakai ukuran penuh 4096 tanpa turun ke 2048 di platform Standalone.
+    /// 3. Countryballs, Portraits, dan UI diimpor sebagai Sprite 2D beresolusi penuh dan tajam.
     /// </summary>
     public class WW1AssetImportSettings : AssetPostprocessor
     {
@@ -26,6 +26,7 @@ namespace WW1GrandStrategy.EditorTools
                 importer.textureCompression = TextureImporterCompression.Uncompressed;
                 importer.npotScale = TextureImporterNPOTScale.None;
                 importer.maxTextureSize = 4096;
+                SetStandalonePlatform(importer, 4096, TextureImporterCompression.Uncompressed);
             }
             else if (path.EndsWith("Assets/Art/Map/VisualMap.png"))
             {
@@ -35,7 +36,9 @@ namespace WW1GrandStrategy.EditorTools
                 importer.mipmapEnabled = false;
                 importer.filterMode = FilterMode.Bilinear;
                 importer.textureCompression = TextureImporterCompression.CompressedHQ;
+                importer.compressionQuality = 100;
                 importer.maxTextureSize = 4096;
+                SetStandalonePlatform(importer, 4096, TextureImporterCompression.CompressedHQ);
             }
             else if (path.StartsWith("Assets/Art/Countryballs/") ||
                      path.StartsWith("Assets/Art/Portraits/") ||
@@ -47,7 +50,20 @@ namespace WW1GrandStrategy.EditorTools
                 importer.mipmapEnabled = false;
                 importer.filterMode = FilterMode.Bilinear;
                 importer.alphaIsTransparency = true;
+                importer.textureCompression = TextureImporterCompression.Uncompressed;
+                importer.maxTextureSize = 1024;
             }
+        }
+
+        private static void SetStandalonePlatform(TextureImporter importer, int maxSize, TextureImporterCompression compression)
+        {
+            var settings = importer.GetPlatformTextureSettings("Standalone");
+            settings.name = "Standalone";
+            settings.overridden = true;
+            settings.maxTextureSize = maxSize;
+            settings.textureCompression = compression;
+            settings.compressionQuality = 100;
+            importer.SetPlatformTextureSettings(settings);
         }
 
         [MenuItem("WW1 Strategy/Reapply Art Import Settings")]
@@ -69,7 +85,7 @@ namespace WW1GrandStrategy.EditorTools
                     AssetDatabase.ImportAsset(assetPath, ImportAssetOptions.ForceUpdate);
                 }
             }
-            Debug.Log("[WW1AssetImportSettings] Seluruh pengaturan impor art telah diterapkan.");
+            Debug.Log("[WW1AssetImportSettings] Seluruh pengaturan impor art (4096px peta & uncompressed sprites) telah diterapkan.");
         }
     }
 }

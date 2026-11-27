@@ -9,11 +9,15 @@
       "government": "Constitutional Monarchy",
       "faction": "Central Powers",
       "flag_key": "flag_1914_ger",
-      "map_color_hex": "#5C646D",
+      "map_color_hex": "#3E4C5E",
       "capital_province_id": "brandenburg",
       "starting_treasury": 1800,
       "starting_manpower": 45000,
-      "starting_techs": ["bolt_action_rifles", "heavy_howitzers", "railway_mobilization"],
+      "starting_techs": [
+        "bolt_action_rifles",
+        "heavy_howitzers",
+        "railway_mobilization"
+      ],
       "puppet_master_id": "",
       "is_playable": true,
       "ai_personality": "Aggressive_Industrial"
@@ -25,11 +29,14 @@
       "government": "Dual Monarchy",
       "faction": "Central Powers",
       "flag_key": "flag_1914_auh",
-      "map_color_hex": "#B58E4C",
+      "map_color_hex": "#E0AD36",
       "capital_province_id": "lower_austria",
       "starting_treasury": 1200,
       "starting_manpower": 32000,
-      "starting_techs": ["bolt_action_rifles", "heavy_howitzers"],
+      "starting_techs": [
+        "bolt_action_rifles",
+        "heavy_howitzers"
+      ],
       "puppet_master_id": "",
       "is_playable": true,
       "ai_personality": "Defensive_Imperial"
@@ -41,11 +48,13 @@
       "government": "Constitutional Caliphate",
       "faction": "Neutral",
       "flag_key": "flag_1914_ott",
-      "map_color_hex": "#8F9A66",
+      "map_color_hex": "#6B9934",
       "capital_province_id": "constantinople",
       "starting_treasury": 750,
       "starting_manpower": 22000,
-      "starting_techs": ["bolt_action_rifles"],
+      "starting_techs": [
+        "bolt_action_rifles"
+      ],
       "puppet_master_id": "",
       "is_playable": true,
       "ai_personality": "Opportunistic"
@@ -57,11 +66,14 @@
       "government": "Autocratic Empire",
       "faction": "Triple Entente",
       "flag_key": "flag_1914_rus",
-      "map_color_hex": "#3B7A4A",
+      "map_color_hex": "#208242",
       "capital_province_id": "st_petersburg",
       "starting_treasury": 1500,
       "starting_manpower": 65000,
-      "starting_techs": ["bolt_action_rifles", "cossack_cavalry"],
+      "starting_techs": [
+        "bolt_action_rifles",
+        "cossack_cavalry"
+      ],
       "puppet_master_id": "",
       "is_playable": true,
       "ai_personality": "Massive_Attrition"
@@ -73,11 +85,14 @@
       "government": "Parliamentary Republic",
       "faction": "Triple Entente",
       "flag_key": "flag_1914_fra",
-      "map_color_hex": "#3E6B9C",
+      "map_color_hex": "#2463B8",
       "capital_province_id": "ile_de_france",
       "starting_treasury": 1750,
       "starting_manpower": 40000,
-      "starting_techs": ["bolt_action_rifles", "field_artillery_75"],
+      "starting_techs": [
+        "bolt_action_rifles",
+        "field_artillery_75"
+      ],
       "puppet_master_id": "",
       "is_playable": true,
       "ai_personality": "Revanchist_Balanced"
@@ -89,11 +104,15 @@
       "government": "Constitutional Monarchy",
       "faction": "Triple Entente",
       "flag_key": "flag_1914_eng",
-      "map_color_hex": "#B84747",
+      "map_color_hex": "#CC2E36",
       "capital_province_id": "london",
       "starting_treasury": 2600,
       "starting_manpower": 30000,
-      "starting_techs": ["bolt_action_rifles", "dreadnought_doctrine", "naval_blockade"],
+      "starting_techs": [
+        "bolt_action_rifles",
+        "dreadnought_doctrine",
+        "naval_blockade"
+      ],
       "puppet_master_id": "",
       "is_playable": true,
       "ai_personality": "Naval_Expeditionary"
@@ -105,11 +124,13 @@
       "government": "Imperial Viceroyalty",
       "faction": "Triple Entente",
       "flag_key": "flag_1914_raj",
-      "map_color_hex": "#C95E52",
+      "map_color_hex": "#D95B43",
       "capital_province_id": "delhi",
       "starting_treasury": 900,
       "starting_manpower": 35000,
-      "starting_techs": ["bolt_action_rifles"],
+      "starting_techs": [
+        "bolt_action_rifles"
+      ],
       "puppet_master_id": "ENG",
       "is_playable": true,
       "ai_personality": "Loyal_Auxiliary"
@@ -121,11 +142,13 @@
       "government": "British Dominion",
       "faction": "Triple Entente",
       "flag_key": "flag_1914_can",
-      "map_color_hex": "#C65A5A",
+      "map_color_hex": "#E05A5A",
       "capital_province_id": "ontario",
       "starting_treasury": 700,
       "starting_manpower": 12000,
-      "starting_techs": ["bolt_action_rifles"],
+      "starting_techs": [
+        "bolt_action_rifles"
+      ],
       "puppet_master_id": "ENG",
       "is_playable": true,
       "ai_personality": "Expeditionary"
@@ -137,11 +160,13 @@
       "government": "British Dominion",
       "faction": "Triple Entente",
       "flag_key": "flag_1914_ast",
-      "map_color_hex": "#C26B6B",
+      "map_color_hex": "#C94D65",
       "capital_province_id": "new_south_wales",
       "starting_treasury": 650,
       "starting_manpower": 10000,
-      "starting_techs": ["bolt_action_rifles"],
+      "starting_techs": [
+        "bolt_action_rifles"
+      ],
       "puppet_master_id": "ENG",
       "is_playable": true,
       "ai_personality": "Expeditionary"
@@ -153,11 +178,13 @@
       "government": "British Dominion",
       "faction": "Triple Entente",
       "flag_key": "flag_1914_nzl",
-      "map_color_hex": "#A85656",
+      "map_color_hex": "#A63A50",
       "capital_province_id": "north_island",
       "starting_treasury": 350,
       "starting_manpower": 5000,
-      "starting_techs": ["bolt_action_rifles"],
+      "starting_techs": [
+        "bolt_action_rifles"
+      ],
       "puppet_master_id": "ENG",
       "is_playable": true,
       "ai_personality": "Expeditionary"
@@ -169,11 +196,13 @@
       "government": "British Dominion",
       "faction": "Triple Entente",
       "flag_key": "flag_1914_saf",
-      "map_color_hex": "#BD6255",
+      "map_color_hex": "#D46B48",
       "capital_province_id": "cape_colony",
       "starting_treasury": 500,
       "starting_manpower": 8000,
-      "starting_techs": ["bolt_action_rifles"],
+      "starting_techs": [
+        "bolt_action_rifles"
+      ],
       "puppet_master_id": "ENG",
       "is_playable": true,
       "ai_personality": "Regional_Defense"
@@ -185,11 +214,13 @@
       "government": "Constitutional Monarchy",
       "faction": "Entente Aligned",
       "flag_key": "flag_1914_ser",
-      "map_color_hex": "#6E5A8A",
+      "map_color_hex": "#7E46AD",
       "capital_province_id": "belgrade",
       "starting_treasury": 420,
       "starting_manpower": 14000,
-      "starting_techs": ["bolt_action_rifles"],
+      "starting_techs": [
+        "bolt_action_rifles"
+      ],
       "puppet_master_id": "",
       "is_playable": true,
       "ai_personality": "Stubborn_Defensive"
@@ -201,11 +232,13 @@
       "government": "Constitutional Monarchy",
       "faction": "Entente Aligned",
       "flag_key": "flag_1914_mnt",
-      "map_color_hex": "#5E7B91",
+      "map_color_hex": "#5882A8",
       "capital_province_id": "montenegro",
       "starting_treasury": 160,
       "starting_manpower": 4000,
-      "starting_techs": ["bolt_action_rifles"],
+      "starting_techs": [
+        "bolt_action_rifles"
+      ],
       "puppet_master_id": "",
       "is_playable": true,
       "ai_personality": "Defensive"
@@ -217,11 +250,13 @@
       "government": "Constitutional Monarchy",
       "faction": "Neutral",
       "flag_key": "flag_1914_bel",
-      "map_color_hex": "#C4A747",
+      "map_color_hex": "#E5C02B",
       "capital_province_id": "flanders_brabant",
       "starting_treasury": 850,
       "starting_manpower": 12000,
-      "starting_techs": ["bolt_action_rifles"],
+      "starting_techs": [
+        "bolt_action_rifles"
+      ],
       "puppet_master_id": "",
       "is_playable": true,
       "ai_personality": "Neutral_Defensive"
@@ -233,11 +268,13 @@
       "government": "Constitutional Monarchy",
       "faction": "Neutral",
       "flag_key": "flag_1914_ita",
-      "map_color_hex": "#629C5A",
+      "map_color_hex": "#36A849",
       "capital_province_id": "lazio",
       "starting_treasury": 1150,
       "starting_manpower": 28000,
-      "starting_techs": ["bolt_action_rifles"],
+      "starting_techs": [
+        "bolt_action_rifles"
+      ],
       "puppet_master_id": "",
       "is_playable": true,
       "ai_personality": "Irredentist_Opportunistic"
@@ -249,11 +286,14 @@
       "government": "Constitutional Empire",
       "faction": "Entente Aligned",
       "flag_key": "flag_1914_jap",
-      "map_color_hex": "#C76379",
+      "map_color_hex": "#D43B5F",
       "capital_province_id": "kanto",
       "starting_treasury": 1200,
       "starting_manpower": 26000,
-      "starting_techs": ["bolt_action_rifles", "dreadnought_doctrine"],
+      "starting_techs": [
+        "bolt_action_rifles",
+        "dreadnought_doctrine"
+      ],
       "puppet_master_id": "",
       "is_playable": true,
       "ai_personality": "Naval_Expansionist"
@@ -265,11 +305,15 @@
       "government": "Federal Republic",
       "faction": "Neutral",
       "flag_key": "flag_1914_usa",
-      "map_color_hex": "#4E78A6",
+      "map_color_hex": "#2A6DB0",
       "capital_province_id": "mid_atlantic",
       "starting_treasury": 3000,
       "starting_manpower": 30000,
-      "starting_techs": ["bolt_action_rifles", "railway_mobilization", "dreadnought_doctrine"],
+      "starting_techs": [
+        "bolt_action_rifles",
+        "railway_mobilization",
+        "dreadnought_doctrine"
+      ],
       "puppet_master_id": "",
       "is_playable": true,
       "ai_personality": "Isolationist_Industrial"
@@ -281,7 +325,7 @@
       "government": "Beiyang Republic",
       "faction": "Neutral",
       "flag_key": "flag_1914_chi",
-      "map_color_hex": "#C79A4B",
+      "map_color_hex": "#DB9626",
       "capital_province_id": "zhili",
       "starting_treasury": 850,
       "starting_manpower": 42000,
@@ -297,11 +341,13 @@
       "government": "Constitutional Monarchy",
       "faction": "Neutral",
       "flag_key": "flag_1914_spa",
-      "map_color_hex": "#C9B04A",
+      "map_color_hex": "#E0B822",
       "capital_province_id": "castile",
       "starting_treasury": 700,
       "starting_manpower": 16000,
-      "starting_techs": ["bolt_action_rifles"],
+      "starting_techs": [
+        "bolt_action_rifles"
+      ],
       "puppet_master_id": "",
       "is_playable": true,
       "ai_personality": "Neutral"
@@ -313,11 +359,13 @@
       "government": "Parliamentary Republic",
       "faction": "Neutral",
       "flag_key": "flag_1914_por",
-      "map_color_hex": "#4B7F5F",
+      "map_color_hex": "#2E7D4F",
       "capital_province_id": "lisbon",
       "starting_treasury": 520,
       "starting_manpower": 11000,
-      "starting_techs": ["bolt_action_rifles"],
+      "starting_techs": [
+        "bolt_action_rifles"
+      ],
       "puppet_master_id": "",
       "is_playable": true,
       "ai_personality": "Colonial_Defense"
@@ -329,11 +377,13 @@
       "government": "Constitutional Monarchy",
       "faction": "Neutral",
       "flag_key": "flag_1914_hol",
-      "map_color_hex": "#C77D3E",
+      "map_color_hex": "#DE7626",
       "capital_province_id": "holland",
       "starting_treasury": 950,
       "starting_manpower": 13000,
-      "starting_techs": ["bolt_action_rifles"],
+      "starting_techs": [
+        "bolt_action_rifles"
+      ],
       "puppet_master_id": "",
       "is_playable": true,
       "ai_personality": "Trade_Neutral"
@@ -345,11 +395,13 @@
       "government": "Federal Republic",
       "faction": "Neutral",
       "flag_key": "flag_1914_swi",
-      "map_color_hex": "#B34B4B",
+      "map_color_hex": "#C73838",
       "capital_province_id": "switzerland",
       "starting_treasury": 750,
       "starting_manpower": 9000,
-      "starting_techs": ["bolt_action_rifles"],
+      "starting_techs": [
+        "bolt_action_rifles"
+      ],
       "puppet_master_id": "",
       "is_playable": true,
       "ai_personality": "Armed_Neutral"
@@ -361,11 +413,13 @@
       "government": "Constitutional Monarchy",
       "faction": "Neutral",
       "flag_key": "flag_1914_den",
-      "map_color_hex": "#9E4C5C",
+      "map_color_hex": "#A63A4B",
       "capital_province_id": "zealand",
       "starting_treasury": 450,
       "starting_manpower": 6000,
-      "starting_techs": ["bolt_action_rifles"],
+      "starting_techs": [
+        "bolt_action_rifles"
+      ],
       "puppet_master_id": "",
       "is_playable": true,
       "ai_personality": "Neutral"
@@ -377,11 +431,13 @@
       "government": "Constitutional Monarchy",
       "faction": "Neutral",
       "flag_key": "flag_1914_nor",
-      "map_color_hex": "#5E7299",
+      "map_color_hex": "#78517A",
       "capital_province_id": "christiania",
       "starting_treasury": 480,
       "starting_manpower": 7000,
-      "starting_techs": ["bolt_action_rifles"],
+      "starting_techs": [
+        "bolt_action_rifles"
+      ],
       "puppet_master_id": "",
       "is_playable": true,
       "ai_personality": "Maritime_Neutral"
@@ -393,11 +449,13 @@
       "government": "Constitutional Monarchy",
       "faction": "Neutral",
       "flag_key": "flag_1914_swe",
-      "map_color_hex": "#4B739E",
+      "map_color_hex": "#356BA6",
       "capital_province_id": "svealand",
       "starting_treasury": 620,
       "starting_manpower": 11000,
-      "starting_techs": ["bolt_action_rifles"],
+      "starting_techs": [
+        "bolt_action_rifles"
+      ],
       "puppet_master_id": "",
       "is_playable": true,
       "ai_personality": "Armed_Neutral"
@@ -409,11 +467,13 @@
       "government": "Constitutional Monarchy",
       "faction": "Neutral",
       "flag_key": "flag_1914_rom",
-      "map_color_hex": "#B09648",
+      "map_color_hex": "#A6583C",
       "capital_province_id": "wallachia",
       "starting_treasury": 540,
       "starting_manpower": 14000,
-      "starting_techs": ["bolt_action_rifles"],
+      "starting_techs": [
+        "bolt_action_rifles"
+      ],
       "puppet_master_id": "",
       "is_playable": true,
       "ai_personality": "Opportunistic"
@@ -425,11 +485,13 @@
       "government": "Tsardom",
       "faction": "Neutral",
       "flag_key": "flag_1914_bul",
-      "map_color_hex": "#548259",
+      "map_color_hex": "#3D8C5C",
       "capital_province_id": "sofia",
       "starting_treasury": 490,
       "starting_manpower": 13000,
-      "starting_techs": ["bolt_action_rifles"],
+      "starting_techs": [
+        "bolt_action_rifles"
+      ],
       "puppet_master_id": "",
       "is_playable": true,
       "ai_personality": "Revanchist"
@@ -441,11 +503,13 @@
       "government": "Constitutional Monarchy",
       "faction": "Neutral",
       "flag_key": "flag_1914_gre",
-      "map_color_hex": "#5A8BB8",
+      "map_color_hex": "#3889D1",
       "capital_province_id": "attica",
       "starting_treasury": 460,
       "starting_manpower": 11000,
-      "starting_techs": ["bolt_action_rifles"],
+      "starting_techs": [
+        "bolt_action_rifles"
+      ],
       "puppet_master_id": "",
       "is_playable": true,
       "ai_personality": "Maritime_Opportunistic"
@@ -457,7 +521,7 @@
       "government": "Principality",
       "faction": "Neutral",
       "flag_key": "flag_1914_alb",
-      "map_color_hex": "#8A474B",
+      "map_color_hex": "#8F2D36",
       "capital_province_id": "albania",
       "starting_treasury": 180,
       "starting_manpower": 4000,
@@ -473,7 +537,7 @@
       "government": "Grand Duchy",
       "faction": "Neutral",
       "flag_key": "flag_1914_lux",
-      "map_color_hex": "#7EA3B8",
+      "map_color_hex": "#69A8C7",
       "capital_province_id": "luxembourg",
       "starting_treasury": 200,
       "starting_manpower": 2000,
@@ -489,7 +553,7 @@
       "government": "Constitutional Monarchy",
       "faction": "Neutral",
       "flag_key": "flag_1914_per",
-      "map_color_hex": "#8D9E6E",
+      "map_color_hex": "#468C8A",
       "capital_province_id": "tehran",
       "starting_treasury": 420,
       "starting_manpower": 12000,
@@ -505,7 +569,7 @@
       "government": "Emirate",
       "faction": "Neutral",
       "flag_key": "flag_1914_afg",
-      "map_color_hex": "#5E7358",
+      "map_color_hex": "#4F7048",
       "capital_province_id": "kabul",
       "starting_treasury": 260,
       "starting_manpower": 9000,
@@ -521,11 +585,13 @@
       "government": "Absolute Monarchy",
       "faction": "Neutral",
       "flag_key": "flag_1914_sia",
-      "map_color_hex": "#7D5C7C",
+      "map_color_hex": "#854B82",
       "capital_province_id": "bangkok",
       "starting_treasury": 400,
       "starting_manpower": 10000,
-      "starting_techs": ["bolt_action_rifles"],
+      "starting_techs": [
+        "bolt_action_rifles"
+      ],
       "puppet_master_id": "",
       "is_playable": true,
       "ai_personality": "Diplomatic_Neutral"
@@ -537,11 +603,13 @@
       "government": "Theocratic Khanate",
       "faction": "Neutral",
       "flag_key": "flag_1914_mon",
-      "map_color_hex": "#5F7FA1",
+      "map_color_hex": "#4B78A6",
       "capital_province_id": "urga",
       "starting_treasury": 220,
       "starting_manpower": 7000,
-      "starting_techs": ["cossack_cavalry"],
+      "starting_techs": [
+        "cossack_cavalry"
+      ],
       "puppet_master_id": "",
       "is_playable": true,
       "ai_personality": "Steppe_Mobile"
@@ -553,7 +621,7 @@
       "government": "Emirate",
       "faction": "Neutral",
       "flag_key": "flag_1914_sau",
-      "map_color_hex": "#4E8255",
+      "map_color_hex": "#2A8548",
       "capital_province_id": "nejd",
       "starting_treasury": 240,
       "starting_manpower": 8000,
@@ -569,7 +637,7 @@
       "government": "Empire",
       "faction": "Neutral",
       "flag_key": "flag_1914_eth",
-      "map_color_hex": "#669454",
+      "map_color_hex": "#529C38",
       "capital_province_id": "addis_ababa",
       "starting_treasury": 320,
       "starting_manpower": 14000,
@@ -585,7 +653,7 @@
       "government": "Republic",
       "faction": "Neutral",
       "flag_key": "flag_1914_lib",
-      "map_color_hex": "#58769E",
+      "map_color_hex": "#4B72A8",
       "capital_province_id": "liberia",
       "starting_treasury": 160,
       "starting_manpower": 3000,
@@ -601,11 +669,13 @@
       "government": "Revolutionary Republic",
       "faction": "Neutral",
       "flag_key": "flag_1914_mex",
-      "map_color_hex": "#4E8A5C",
+      "map_color_hex": "#369457",
       "capital_province_id": "mexico_city",
       "starting_treasury": 580,
       "starting_manpower": 18000,
-      "starting_techs": ["bolt_action_rifles"],
+      "starting_techs": [
+        "bolt_action_rifles"
+      ],
       "puppet_master_id": "",
       "is_playable": true,
       "ai_personality": "Volatile"
@@ -617,11 +687,13 @@
       "government": "Federal Republic",
       "faction": "Neutral",
       "flag_key": "flag_1914_bra",
-      "map_color_hex": "#4F9459",
+      "map_color_hex": "#2B9949",
       "capital_province_id": "rio_de_janeiro",
       "starting_treasury": 900,
       "starting_manpower": 22000,
-      "starting_techs": ["bolt_action_rifles"],
+      "starting_techs": [
+        "bolt_action_rifles"
+      ],
       "puppet_master_id": "",
       "is_playable": true,
       "ai_personality": "Regional_Power"
@@ -633,11 +705,13 @@
       "government": "Federal Republic",
       "faction": "Neutral",
       "flag_key": "flag_1914_arg",
-      "map_color_hex": "#6CA6C9",
+      "map_color_hex": "#5BAAD9",
       "capital_province_id": "buenos_aires",
       "starting_treasury": 800,
       "starting_manpower": 16000,
-      "starting_techs": ["bolt_action_rifles"],
+      "starting_techs": [
+        "bolt_action_rifles"
+      ],
       "puppet_master_id": "",
       "is_playable": true,
       "ai_personality": "Regional_Power"
@@ -649,11 +723,13 @@
       "government": "Republic",
       "faction": "Neutral",
       "flag_key": "flag_1914_chl",
-      "map_color_hex": "#A85258",
+      "map_color_hex": "#B83D47",
       "capital_province_id": "santiago",
       "starting_treasury": 520,
       "starting_manpower": 10000,
-      "starting_techs": ["bolt_action_rifles"],
+      "starting_techs": [
+        "bolt_action_rifles"
+      ],
       "puppet_master_id": "",
       "is_playable": true,
       "ai_personality": "Maritime_Regional"
@@ -665,7 +741,7 @@
       "government": "Republic",
       "faction": "Neutral",
       "flag_key": "flag_1914_col",
-      "map_color_hex": "#B5A248",
+      "map_color_hex": "#C9AE2C",
       "capital_province_id": "bogota",
       "starting_treasury": 380,
       "starting_manpower": 8000,
@@ -681,7 +757,7 @@
       "government": "Republic",
       "faction": "Neutral",
       "flag_key": "flag_1914_ven",
-      "map_color_hex": "#9C7B48",
+      "map_color_hex": "#A67A35",
       "capital_province_id": "caracas",
       "starting_treasury": 360,
       "starting_manpower": 7000,
@@ -697,7 +773,7 @@
       "government": "Republic",
       "faction": "Neutral",
       "flag_key": "flag_1914_pru",
-      "map_color_hex": "#9E5E52",
+      "map_color_hex": "#B54E41",
       "capital_province_id": "lima",
       "starting_treasury": 350,
       "starting_manpower": 8000,
@@ -713,7 +789,7 @@
       "government": "Republic",
       "faction": "Neutral",
       "flag_key": "flag_1914_bol",
-      "map_color_hex": "#8C8244",
+      "map_color_hex": "#94872E",
       "capital_province_id": "la_paz",
       "starting_treasury": 240,
       "starting_manpower": 6000,
@@ -729,7 +805,7 @@
       "government": "Republic",
       "faction": "Neutral",
       "flag_key": "flag_1914_cub",
-      "map_color_hex": "#5E86A8",
+      "map_color_hex": "#4B82B8",
       "capital_province_id": "cuba",
       "starting_treasury": 300,
       "starting_manpower": 5000,
@@ -745,7 +821,7 @@
       "government": "Republic",
       "faction": "Neutral",
       "flag_key": "flag_1914_ecu",
-      "map_color_hex": "#B5A852",
+      "map_color_hex": "#C4B235",
       "capital_province_id": "quito",
       "starting_treasury": 240,
       "starting_manpower": 5000,
@@ -761,7 +837,7 @@
       "government": "Republic",
       "faction": "Neutral",
       "flag_key": "flag_1914_par",
-      "map_color_hex": "#7D678F",
+      "map_color_hex": "#875EA6",
       "capital_province_id": "paraguay",
       "starting_treasury": 200,
       "starting_manpower": 4500,
@@ -777,7 +853,7 @@
       "government": "Republic",
       "faction": "Neutral",
       "flag_key": "flag_1914_uru",
-      "map_color_hex": "#6BA3B5",
+      "map_color_hex": "#5AA0BA",
       "capital_province_id": "uruguay",
       "starting_treasury": 280,
       "starting_manpower": 4500,
@@ -793,7 +869,7 @@
       "government": "Insurgency",
       "faction": "Hostile",
       "flag_key": "flag_1914_reb",
-      "map_color_hex": "#2E2624",
+      "map_color_hex": "#241D1B",
       "capital_province_id": "",
       "starting_treasury": 0,
       "starting_manpower": 0,
@@ -811,9 +887,21 @@
     }
   ],
   "initial_alliances": [
-    { "country_a": "GER", "country_b": "AUH" },
-    { "country_a": "ENG", "country_b": "FRA" },
-    { "country_a": "FRA", "country_b": "RUS" },
-    { "country_a": "ENG", "country_b": "RUS" }
+    {
+      "country_a": "GER",
+      "country_b": "AUH"
+    },
+    {
+      "country_a": "ENG",
+      "country_b": "FRA"
+    },
+    {
+      "country_a": "FRA",
+      "country_b": "RUS"
+    },
+    {
+      "country_a": "ENG",
+      "country_b": "RUS"
+    }
   ]
 }

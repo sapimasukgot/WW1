@@ -7,8 +7,8 @@ namespace WW1GrandStrategy.Map
 {
     /// <summary>
     /// Kamera strategi PC:
-    /// - Panning halus dengan WASD / Arrow Keys, Middle/Right Mouse Drag, serta Edge-Scroll opsional.
-    /// - Zoom responsif dengan Mouse Scroll Wheel (kompatibel penuh dengan InputSystem Windows/macOS).
+    /// - Panning: Hold Klik Kiri (drag), Middle/Right Mouse Drag, WASD / Arrow Keys, dan Edge-Scroll opsional.
+    /// - Zoom: Mouse Scroll Wheel responsif dan terkunci di batas peta dunia.
     /// </summary>
     [RequireComponent(typeof(Camera))]
     public class MapCameraController : MonoBehaviour
@@ -16,6 +16,7 @@ namespace WW1GrandStrategy.Map
         [Header("Pan & Zoom")]
         [SerializeField] private float keyPanSpeed = 16f;
         [SerializeField] private float panSmoothing = 14f;
+        [SerializeField] private float dragThresholdPx = 8f;
         [SerializeField] private float zoomStepFraction = 0.14f;
         [SerializeField] private float zoomSmooth = 14f;
         [SerializeField] private float minOrthoSize = 1.0f;
@@ -29,8 +30,12 @@ namespace WW1GrandStrategy.Map
         private Camera _cam;
         private float _targetZoom;
         private Vector3 _targetPos;
+
+        private bool _pointerPressed;
         private bool _isDragging;
-        private Vector3 _dragOriginWorld;
+        private bool _isLeftDragCandidate;
+        private Vector2 _pressScreenPos;
+        private Vector2 _prevScreenPos;
 
         private void Awake()
         {
@@ -42,7 +47,6 @@ namespace WW1GrandStrategy.Map
 
         private void Start()
         {
-            // Fokus awal ke Eropa Tengah (sekitar Jerman/Austria/Prancis 1914)
             FocusOnWorldPoint(new Vector3(1.5f, 3.6f, 0f), 4.0f);
         }
 
@@ -111,26 +115,45 @@ namespace WW1GrandStrategy.Map
             var mouse = Mouse.current;
             if (mouse == null) return;
 
-            bool dragPressed = mouse.middleButton.wasPressedThisFrame || mouse.rightButton.wasPressedThisFrame;
-            bool dragHeld = mouse.middleButton.isPressed || mouse.rightButton.isPressed;
+            bool overUI = EventSystem.current != null && EventSystem.current.IsPointerOverGameObject();
+            bool leftDown = mouse.leftButton.wasPressedThisFrame;
+            bool altDown = mouse.middleButton.wasPressedThisFrame || mouse.rightButton.wasPressedThisFrame;
 
-            if (dragPressed)
+            if ((leftDown || altDown) && !overUI)
+            {
+                _pointerPressed = true;
+                _isLeftDragCandidate = leftDown && !altDown;
+                _isDragging = altDown; // Middle/right langsung drag; left tunggu melewati threshold klik
+                _pressScreenPos = mouse.position.ReadValue();
+                _prevScreenPos = _pressScreenPos;
+            }
+
+            bool anyHeld = mouse.leftButton.isPressed || mouse.middleButton.isPressed || mouse.rightButton.isPressed;
+            if (!anyHeld)
+            {
+                _pointerPressed = false;
+                _isDragging = false;
+                _isLeftDragCandidate = false;
+                return;
+            }
+
+            if (!_pointerPressed) return;
+
+            Vector2 mp = mouse.position.ReadValue();
+            if (!_isDragging && _isLeftDragCandidate && Vector2.Distance(mp, _pressScreenPos) > dragThresholdPx)
             {
                 _isDragging = true;
-                Vector2 mp = mouse.position.ReadValue();
-                _dragOriginWorld = _cam.ScreenToWorldPoint(new Vector3(mp.x, mp.y, -transform.position.z));
-            }
-            else if (!dragHeld)
-            {
-                _isDragging = false;
+                _prevScreenPos = mp;
             }
 
             if (_isDragging)
             {
-                Vector2 mp = mouse.position.ReadValue();
-                Vector3 currentWorld = _cam.ScreenToWorldPoint(new Vector3(mp.x, mp.y, -transform.position.z));
-                Vector3 diff = _dragOriginWorld - currentWorld;
-                Vector3 nextPos = ClampToMapBounds(transform.position + new Vector3(diff.x, diff.y, 0f));
+                Vector2 screenDelta = mp - _prevScreenPos;
+                _prevScreenPos = mp;
+
+                float worldUnitsPerPixel = (2f * _cam.orthographicSize) / Mathf.Max(1f, Screen.height);
+                Vector3 worldDelta = new Vector3(-screenDelta.x * worldUnitsPerPixel, -screenDelta.y * worldUnitsPerPixel, 0f);
+                Vector3 nextPos = ClampToMapBounds(transform.position + worldDelta);
                 transform.position = nextPos;
                 _targetPos = nextPos;
             }
@@ -146,7 +169,6 @@ namespace WW1GrandStrategy.Map
                 float scrollY = mouse.scroll.ReadValue().y;
                 if (Mathf.Abs(scrollY) > 0.01f)
                 {
-                    // Normalisasi agar berfungsi mulus baik pada nilai scroll +-1 maupun +-120
                     float notches = Mathf.Abs(scrollY) > 10f ? scrollY / 120f : Mathf.Sign(scrollY);
                     _targetZoom = Mathf.Clamp(_targetZoom * (1f - notches * zoomStepFraction), minOrthoSize, maxOrthoSize);
                 }

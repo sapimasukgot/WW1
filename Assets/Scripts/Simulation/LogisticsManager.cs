@@ -66,7 +66,7 @@ namespace WW1GrandStrategy.Simulation
             foreach (var p in world.ProvinceList)
             {
                 p.IsSupplyBlocked = true;
-                p.IsTradeBlocked = false;
+                p.IsTradeBlocked = p.IsNavalBlockaded;
             }
 
             foreach (var country in world.Countries.Values)
@@ -121,27 +121,30 @@ namespace WW1GrandStrategy.Simulation
                     }
                 }
 
-                // Jalur laut (Sea Lanes) jika provinsi terhubung ke pelabuhan aman
-                foreach (var seaId in current.Data.sea_adjacent_provinces)
+                // Jalur laut (Sea Lanes) jika kedua pelabuhan tidak sedang diblokade laut musuh
+                if (!current.IsNavalBlockaded)
                 {
-                    if (visited.Contains(seaId)) continue;
-                    if (!world.Provinces.TryGetValue(seaId, out var next)) continue;
-
-                    if (CanPassSupply(country, next))
+                    foreach (var seaId in current.Data.sea_adjacent_provinces)
                     {
-                        visited.Add(seaId);
-                        if (next.OwnerCountryId == country.Data.id)
-                            next.IsSupplyBlocked = false;
+                        if (visited.Contains(seaId)) continue;
+                        if (!world.Provinces.TryGetValue(seaId, out var next)) continue;
 
-                        ActiveSupplyLinks.Add(new SupplyLinkRuntime
+                        if (!next.IsNavalBlockaded && CanPassSupply(country, next))
                         {
-                            CountryId = country.Data.id,
-                            FromProvinceId = current.Data.id,
-                            ToProvinceId = next.Data.id,
-                            IsSeaLane = true,
-                            IsBlocked = false
-                        });
-                        queue.Enqueue(next);
+                            visited.Add(seaId);
+                            if (next.OwnerCountryId == country.Data.id)
+                                next.IsSupplyBlocked = false;
+
+                            ActiveSupplyLinks.Add(new SupplyLinkRuntime
+                            {
+                                CountryId = country.Data.id,
+                                FromProvinceId = current.Data.id,
+                                ToProvinceId = next.Data.id,
+                                IsSeaLane = true,
+                                IsBlocked = false
+                            });
+                            queue.Enqueue(next);
+                        }
                     }
                 }
             }

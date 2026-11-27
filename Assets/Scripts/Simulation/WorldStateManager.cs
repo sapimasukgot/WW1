@@ -5,6 +5,15 @@ using WW1GrandStrategy.Core;
 
 namespace WW1GrandStrategy.Simulation
 {
+    public struct TroopSlice
+    {
+        public int Infantry;
+        public int Cavalry;
+        public int Artillery;
+        public int Tank;
+        public int Total => Infantry + Cavalry + Artillery + Tank;
+    }
+
     /// <summary>
     /// Status runtime setiap provinsi di peta selama kampanye berlangsung.
     /// </summary>
@@ -13,10 +22,109 @@ namespace WW1GrandStrategy.Simulation
         public ProvinceData Data;
         public string OwnerCountryId;
         public int Troops;
+        public int InfantryCount;
+        public int CavalryCount;
+        public int ArtilleryCount;
+        public int TankCount;
         public int PublicOrder = 40; // Rentang -100 s/d +100
         public bool IsSupplyBlocked;
         public bool IsTradeBlocked;
+        public bool IsNavalBlockaded;
+        public string BlockadedByCountryId;
+        public string AssignedGeneralId;
+        public string GarrisonCommander;
         public bool HasPort => Data.is_coastal;
+
+        public void InitializeGarrison(int totalTroops, bool hasArtilleryTech)
+        {
+            int total = Mathf.Max(0, totalTroops);
+            if (hasArtilleryTech && total >= 200)
+            {
+                ArtilleryCount = Mathf.RoundToInt(total * 0.10f);
+                CavalryCount = Mathf.RoundToInt(total * 0.15f);
+                InfantryCount = total - ArtilleryCount - CavalryCount;
+            }
+            else
+            {
+                ArtilleryCount = 0;
+                CavalryCount = Mathf.RoundToInt(total * 0.15f);
+                InfantryCount = total - CavalryCount;
+            }
+            TankCount = 0;
+            RecalculateTotalTroops();
+        }
+
+        public void RecalculateTotalTroops()
+        {
+            InfantryCount = Mathf.Max(0, InfantryCount);
+            CavalryCount = Mathf.Max(0, CavalryCount);
+            ArtilleryCount = Mathf.Max(0, ArtilleryCount);
+            TankCount = Mathf.Max(0, TankCount);
+            Troops = InfantryCount + CavalryCount + ArtilleryCount + TankCount;
+        }
+
+        public TroopSlice ExtractTroopSlice(int requestedAmount)
+        {
+            RecalculateTotalTroops();
+            int amount = Mathf.Clamp(requestedAmount, 0, Troops);
+            if (amount <= 0 || Troops <= 0) return default;
+
+            float ratio = (float)amount / Troops;
+            var slice = new TroopSlice
+            {
+                Infantry = Mathf.Min(InfantryCount, Mathf.RoundToInt(InfantryCount * ratio)),
+                Cavalry = Mathf.Min(CavalryCount, Mathf.RoundToInt(CavalryCount * ratio)),
+                Artillery = Mathf.Min(ArtilleryCount, Mathf.RoundToInt(ArtilleryCount * ratio)),
+                Tank = Mathf.Min(TankCount, Mathf.RoundToInt(TankCount * ratio))
+            };
+
+            // Sesuaikan selisih pembulatan dengan unit terbanyak.
+            int diff = amount - slice.Total;
+            if (diff != 0)
+            {
+                int take = Mathf.Clamp(slice.Infantry + diff, 0, InfantryCount);
+                diff -= (take - slice.Infantry);
+                slice.Infantry = take;
+            }
+            if (diff > 0 && CavalryCount > slice.Cavalry)
+            {
+                int add = Mathf.Min(diff, CavalryCount - slice.Cavalry);
+                slice.Cavalry += add;
+                diff -= add;
+            }
+            if (diff > 0 && ArtilleryCount > slice.Artillery)
+            {
+                int add = Mathf.Min(diff, ArtilleryCount - slice.Artillery);
+                slice.Artillery += add;
+                diff -= add;
+            }
+            if (diff > 0 && TankCount > slice.Tank)
+            {
+                int add = Mathf.Min(diff, TankCount - slice.Tank);
+                slice.Tank += add;
+            }
+
+            InfantryCount -= slice.Infantry;
+            CavalryCount -= slice.Cavalry;
+            ArtilleryCount -= slice.Artillery;
+            TankCount -= slice.Tank;
+            RecalculateTotalTroops();
+            return slice;
+        }
+
+        public void AddTroopSlice(TroopSlice slice)
+        {
+            InfantryCount += Mathf.Max(0, slice.Infantry);
+            CavalryCount += Mathf.Max(0, slice.Cavalry);
+            ArtilleryCount += Mathf.Max(0, slice.Artillery);
+            TankCount += Mathf.Max(0, slice.Tank);
+            RecalculateTotalTroops();
+        }
+
+        public void RemoveTroopsProportionally(int casualties)
+        {
+            ExtractTroopSlice(casualties);
+        }
     }
 
     /// <summary>
@@ -170,16 +278,20 @@ namespace WW1GrandStrategy.Simulation
             // 3. Inisialisasi 290+ provinsi
             foreach (var p in loader.ProvincesDb.provinces)
             {
+                bool hasArtillery = Countries.TryGetValue(p.owner_id, out var cState) &&
+                                    (cState.UnlockedTechs.Contains("heavy_howitzers") || cState.UnlockedTechs.Contains("field_artillery_75"));
                 var pState = new ProvinceRuntimeState
                 {
                     Data = p,
                     OwnerCountryId = p.owner_id,
-                    Troops = p.starting_garrison,
                     PublicOrder = p.is_capital ? 65 : 35
                 };
+                pState.InitializeGarrison(p.starting_garrison, hasArtillery);
                 Provinces[p.id] = pState;
                 ProvinceList.Add(pState);
             }
+
+            GeneralManager.Instance?.InitializeFromDatabase();
 
             if (LogisticsManager.Instance != null)
             {
@@ -191,6 +303,59 @@ namespace WW1GrandStrategy.Simulation
                 GameClock.Instance.ResetToStartDate(loader.CountriesDb.start_date);
             }
 
+            OnWorldStateChanged?.Invoke();
+        }
+
+        public bool DeclareWar(string attackerId, string defenderId)
+        {
+            if (string.IsNullOrEmpty(attackerId) || string.IsNullOrEmpty(defenderId) || attackerId == defenderId)
+                return false;
+            if (!Countries.TryGetValue(attackerId, out var atk) || !Countries.TryGetValue(defenderId, out var def))
+                return false;
+            if (atk.AtWarWith.Contains(defenderId)) return false;
+
+            atk.AlliedWith.Remove(defenderId);
+            def.AlliedWith.Remove(attackerId);
+            atk.AtWarWith.Add(defenderId);
+            def.AtWarWith.Add(attackerId);
+            atk.Relations[defenderId] = -100;
+            def.Relations[attackerId] = -100;
+
+            LogisticsManager.Instance?.RecalculateAllLogistics();
+            OnWorldStateChanged?.Invoke();
+            return true;
+        }
+
+        public void TransferProvinceOwnership(ProvinceRuntimeState prov, string newOwnerId, int newGarrisonTroops, bool isConquest = true)
+        {
+            if (prov == null || !Countries.ContainsKey(newOwnerId)) return;
+
+            if (!string.IsNullOrEmpty(prov.AssignedGeneralId))
+                GeneralManager.Instance?.UnassignGeneralFromProvince(prov.Data.id);
+
+            prov.OwnerCountryId = newOwnerId;
+            prov.IsNavalBlockaded = false;
+            prov.BlockadedByCountryId = string.Empty;
+            prov.GarrisonCommander = GeneralManager.Instance != null
+                ? GeneralManager.Instance.GenerateLocalizedLieutenant(newOwnerId, prov.Data.id)
+                : "Lieutenant";
+
+            bool hasArt = Countries.TryGetValue(newOwnerId, out var owner) &&
+                          (owner.UnlockedTechs.Contains("heavy_howitzers") || owner.UnlockedTechs.Contains("field_artillery_75"));
+            prov.InitializeGarrison(newGarrisonTroops, hasArt);
+
+            if (isConquest)
+            {
+                int penalty = PublicOrderManager.Instance != null
+                    ? PublicOrderManager.Instance.GetConfig().conquest_instability_penalty
+                    : -25;
+                int minOrder = PublicOrderManager.Instance != null
+                    ? PublicOrderManager.Instance.GetConfig().min_value
+                    : -100;
+                prov.PublicOrder = Mathf.Max(minOrder, prov.PublicOrder + penalty);
+            }
+
+            LogisticsManager.Instance?.RecalculateAllLogistics();
             OnWorldStateChanged?.Invoke();
         }
 
@@ -210,6 +375,8 @@ namespace WW1GrandStrategy.Simulation
             {
                 LogisticsManager.Instance.RecalculateAllLogistics();
             }
+
+            PublicOrderManager.Instance?.ProcessMonthlyPublicOrder();
 
             // Hitung pemasukan pajak dan tenaga kerja bulanan untuk seluruh negara
             foreach (var kv in Countries)

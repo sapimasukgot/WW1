@@ -30,7 +30,6 @@
         "pomerania",
         "posen",
         "saxony",
-        "schleswig_holstein",
         "silesia"
       ],
       "sea_adjacent_provinces": []
@@ -52,8 +51,8 @@
         98
       ],
       "center_px": [
-        2286,
-        294
+        2287,
+        292
       ],
       "adjacent_provinces": [
         "courland",
@@ -80,8 +79,8 @@
         19
       ],
       "center_px": [
-        2255,
-        304
+        2257,
+        307
       ],
       "adjacent_provinces": [
         "east_prussia",
@@ -108,8 +107,8 @@
         196
       ],
       "center_px": [
-        2240,
-        323
+        2241,
+        325
       ],
       "adjacent_provinces": [
         "brandenburg",
@@ -137,8 +136,8 @@
         117
       ],
       "center_px": [
-        2238,
-        346
+        2241,
+        347
       ],
       "adjacent_provinces": [
         "bohemia",
@@ -148,6 +147,7 @@
         "moravia",
         "posen",
         "saxony",
+        "slovakia",
         "warsaw"
       ],
       "sea_adjacent_provinces": []
@@ -169,14 +169,14 @@
         38
       ],
       "center_px": [
-        2225,
-        301
+        2227,
+        302
       ],
       "adjacent_provinces": [
         "brandenburg",
         "mecklenburg",
         "posen",
-        "svealand",
+        "warsaw",
         "west_prussia"
       ],
       "sea_adjacent_provinces": []
@@ -199,13 +199,13 @@
       ],
       "center_px": [
         2187,
-        303
+        304
       ],
       "adjacent_provinces": [
         "brandenburg",
+        "hanover",
         "pomerania",
-        "schleswig_holstein",
-        "zealand"
+        "schleswig_holstein"
       ],
       "sea_adjacent_provinces": []
     },
@@ -230,7 +230,6 @@
         295
       ],
       "adjacent_provinces": [
-        "brandenburg",
         "hanover",
         "mecklenburg",
         "zealand"
@@ -254,12 +253,13 @@
         57
       ],
       "center_px": [
-        2151,
+        2150,
         320
       ],
       "adjacent_provinces": [
         "brandenburg",
         "holland",
+        "mecklenburg",
         "rhineland",
         "saxony",
         "schleswig_holstein"
@@ -283,8 +283,8 @@
         234
       ],
       "center_px": [
-        2133,
-        343
+        2134,
+        345
       ],
       "adjacent_provinces": [
         "alsace_lorraine",
@@ -314,7 +314,7 @@
         155
       ],
       "center_px": [
-        2182,
+        2184,
         346
       ],
       "adjacent_provinces": [
@@ -352,9 +352,7 @@
         "bohemia",
         "lower_austria",
         "saxony",
-        "switzerland",
         "tyrol",
-        "venetia",
         "wurttemberg"
       ],
       "sea_adjacent_provinces": []
@@ -376,15 +374,17 @@
         253
       ],
       "center_px": [
-        2149,
-        372
+        2150,
+        374
       ],
       "adjacent_provinces": [
         "alsace_lorraine",
         "bavaria",
+        "lorraine",
         "rhineland",
         "saxony",
-        "switzerland"
+        "switzerland",
+        "tyrol"
       ],
       "sea_adjacent_provinces": []
     },
@@ -405,8 +405,8 @@
         174
       ],
       "center_px": [
-        2128,
-        388
+        2130,
+        383
       ],
       "adjacent_provinces": [
         "burgundy",
@@ -435,8 +435,8 @@
         95
       ],
       "center_px": [
-        2221,
-        397
+        2219,
+        398
       ],
       "adjacent_provinces": [
         "bavaria",
@@ -446,7 +446,7 @@
         "hungary",
         "moravia",
         "slovakia",
-        "venetia"
+        "tyrol"
       ],
       "sea_adjacent_provinces": []
     },
@@ -467,14 +467,17 @@
         16
       ],
       "center_px": [
-        2174,
-        413
+        2177,
+        411
       ],
       "adjacent_provinces": [
         "bavaria",
+        "dalmatia",
         "lombardy",
+        "lower_austria",
         "switzerland",
-        "venetia"
+        "venetia",
+        "wurttemberg"
       ],
       "sea_adjacent_provinces": []
     },
@@ -495,8 +498,8 @@
         193
       ],
       "center_px": [
-        2208,
-        367
+        2209,
+        365
       ],
       "adjacent_provinces": [
         "bavaria",
@@ -524,13 +527,14 @@
         114
       ],
       "center_px": [
-        2243,
-        370
+        2242,
+        371
       ],
       "adjacent_provinces": [
         "bohemia",
         "galicia",
         "lower_austria",
+        "lublin",
         "silesia",
         "slovakia"
       ],
@@ -553,8 +557,8 @@
         35
       ],
       "center_px": [
-        2288,
-        365
+        2289,
+        364
       ],
       "adjacent_provinces": [
         "east_galicia",
@@ -583,7 +587,7 @@
       ],
       "center_px": [
         2330,
-        379
+        375
       ],
       "adjacent_provinces": [
         "galicia",
@@ -612,7 +616,7 @@
         133
       ],
       "center_px": [
-        2278,
+        2279,
         383
       ],
       "adjacent_provinces": [
@@ -621,6 +625,7 @@
         "hungary",
         "lower_austria",
         "moravia",
+        "silesia",
         "transylvania"
       ],
       "sea_adjacent_provinces": []
@@ -670,8 +675,8 @@
         231
       ],
       "center_px": [
-        2314,
-        418
+        2315,
+        419
       ],
       "adjacent_provinces": [
         "belgrade",
@@ -701,7 +706,7 @@
         152
       ],
       "center_px": [
-        2249,
+        2244,
         431
       ],
       "adjacent_provinces": [
@@ -710,7 +715,8 @@
         "dalmatia",
         "hungary",
         "lower_austria",
-        "transylvania"
+        "transylvania",
+        "wallachia"
       ],
       "sea_adjacent_provinces": []
     },
@@ -731,15 +737,14 @@
         73
       ],
       "center_px": [
-        2222,
-        444
+        2221,
+        443
       ],
       "adjacent_provinces": [
         "bosnia",
         "croatia_slavonia",
-        "lazio",
         "lower_austria",
-        "tuscany",
+        "tyrol",
         "venetia"
       ],
       "sea_adjacent_provinces": [
@@ -763,7 +768,7 @@
         250
       ],
       "center_px": [
-        2252,
+        2253,
         458
       ],
       "adjacent_provinces": [
@@ -791,8 +796,8 @@
         171
       ],
       "center_px": [
-        2390,
-        207
+        2394,
+        206
       ],
       "adjacent_provinces": [
         "estonia_livonia",
@@ -819,16 +824,14 @@
         92
       ],
       "center_px": [
-        2324,
-        178
+        2344,
+        170
       ],
       "adjacent_provinces": [
         "estonia_livonia",
         "karelia",
         "lapland",
-        "norrland",
-        "st_petersburg",
-        "svealand"
+        "st_petersburg"
       ],
       "sea_adjacent_provinces": []
     },
@@ -849,8 +852,8 @@
         13
       ],
       "center_px": [
-        2362,
-        97
+        2282,
+        62
       ],
       "adjacent_provinces": [
         "arkhangelsk",
@@ -878,8 +881,8 @@
         190
       ],
       "center_px": [
-        2453,
-        168
+        2462,
+        172
       ],
       "adjacent_provinces": [
         "arkhangelsk",
@@ -911,12 +914,11 @@
       ],
       "center_px": [
         2337,
-        237
+        236
       ],
       "adjacent_provinces": [
         "courland",
         "finland",
-        "minsk",
         "novgorod",
         "st_petersburg",
         "vilna"
@@ -940,13 +942,12 @@
         32
       ],
       "center_px": [
-        2299,
+        2304,
         254
       ],
       "adjacent_provinces": [
         "east_prussia",
         "estonia_livonia",
-        "svealand",
         "vilna"
       ],
       "sea_adjacent_provinces": []
@@ -968,7 +969,7 @@
         209
       ],
       "center_px": [
-        2326,
+        2328,
         286
       ],
       "adjacent_provinces": [
@@ -976,6 +977,7 @@
         "east_prussia",
         "estonia_livonia",
         "minsk",
+        "novgorod",
         "warsaw"
       ],
       "sea_adjacent_provinces": []
@@ -997,13 +999,14 @@
         130
       ],
       "center_px": [
-        2288,
+        2289,
         325
       ],
       "adjacent_provinces": [
         "east_prussia",
         "lublin",
         "minsk",
+        "pomerania",
         "posen",
         "silesia",
         "vilna",
@@ -1035,6 +1038,7 @@
         "east_galicia",
         "galicia",
         "minsk",
+        "moravia",
         "podolia",
         "silesia",
         "warsaw"
@@ -1058,11 +1062,10 @@
         228
       ],
       "center_px": [
-        2371,
-        301
+        2372,
+        303
       ],
       "adjacent_provinces": [
-        "estonia_livonia",
         "kiev",
         "lublin",
         "novgorod",
@@ -1120,7 +1123,7 @@
       ],
       "center_px": [
         2495,
-        277
+        274
       ],
       "adjacent_provinces": [
         "karelia",
@@ -1149,15 +1152,16 @@
         247
       ],
       "center_px": [
-        2401,
-        240
+        2397,
+        242
       ],
       "adjacent_provinces": [
         "estonia_livonia",
         "karelia",
         "minsk",
         "smolensk",
-        "st_petersburg"
+        "st_petersburg",
+        "vilna"
       ],
       "sea_adjacent_provinces": []
     },
@@ -1178,8 +1182,8 @@
         168
       ],
       "center_px": [
-        2614,
-        105
+        2612,
+        107
       ],
       "adjacent_provinces": [
         "karelia",
@@ -1208,8 +1212,8 @@
         89
       ],
       "center_px": [
-        2581,
-        237
+        2584,
+        239
       ],
       "adjacent_provinces": [
         "arkhangelsk",
@@ -1237,7 +1241,7 @@
         10
       ],
       "center_px": [
-        2591,
+        2590,
         336
       ],
       "adjacent_provinces": [
@@ -1268,7 +1272,7 @@
       ],
       "center_px": [
         2410,
-        348
+        349
       ],
       "adjacent_provinces": [
         "kharkov",
@@ -1297,8 +1301,8 @@
         108
       ],
       "center_px": [
-        2357,
-        361
+        2360,
+        365
       ],
       "adjacent_provinces": [
         "east_galicia",
@@ -1327,8 +1331,8 @@
         29
       ],
       "center_px": [
-        2465,
-        368
+        2466,
+        367
       ],
       "adjacent_provinces": [
         "crimea",
@@ -1357,8 +1361,8 @@
         206
       ],
       "center_px": [
-        2401,
-        406
+        2398,
+        410
       ],
       "adjacent_provinces": [
         "crimea",
@@ -1386,8 +1390,8 @@
         127
       ],
       "center_px": [
-        2447,
-        425
+        2446,
+        423
       ],
       "adjacent_provinces": [
         "don_kuban",
@@ -1415,17 +1419,15 @@
         48
       ],
       "center_px": [
-        2548,
-        411
+        2542,
+        410
       ],
       "adjacent_provinces": [
-        "azerbaijan_rus",
         "crimea",
         "georgia",
         "kharkov",
         "orenburg",
-        "samara",
-        "trebizond"
+        "samara"
       ],
       "sea_adjacent_provinces": []
     },
@@ -1446,8 +1448,8 @@
         225
       ],
       "center_px": [
-        2068,
-        392
+        2069,
+        393
       ],
       "adjacent_provinces": [
         "aquitaine",
@@ -1477,8 +1479,8 @@
         146
       ],
       "center_px": [
-        2076,
-        358
+        2077,
+        359
       ],
       "adjacent_provinces": [
         "champagne",
@@ -1509,7 +1511,7 @@
       ],
       "center_px": [
         2047,
-        376
+        377
       ],
       "adjacent_provinces": [
         "brittany",
@@ -1541,8 +1543,7 @@
       "adjacent_provinces": [
         "aquitaine",
         "ile_de_france",
-        "normandy",
-        "wessex"
+        "normandy"
       ],
       "sea_adjacent_provinces": [
         "new_england"
@@ -1565,7 +1566,7 @@
         165
       ],
       "center_px": [
-        2091,
+        2092,
         385
       ],
       "adjacent_provinces": [
@@ -1594,15 +1595,16 @@
         86
       ],
       "center_px": [
-        2109,
-        380
+        2113,
+        382
       ],
       "adjacent_provinces": [
         "alsace_lorraine",
         "burgundy",
         "champagne",
-        "luxembourg",
-        "wallonia"
+        "switzerland",
+        "wallonia",
+        "wurttemberg"
       ],
       "sea_adjacent_provinces": []
     },
@@ -1623,8 +1625,8 @@
         7
       ],
       "center_px": [
-        2105,
-        418
+        2108,
+        419
       ],
       "adjacent_provinces": [
         "alsace_lorraine",
@@ -1655,8 +1657,8 @@
         184
       ],
       "center_px": [
-        2047,
-        444
+        2049,
+        440
       ],
       "adjacent_provinces": [
         "brittany",
@@ -1684,8 +1686,8 @@
         105
       ],
       "center_px": [
-        2078,
-        446
+        2077,
+        449
       ],
       "adjacent_provinces": [
         "aquitaine",
@@ -1719,8 +1721,7 @@
       "adjacent_provinces": [
         "burgundy",
         "languedoc",
-        "piedmont",
-        "sicily"
+        "piedmont"
       ],
       "sea_adjacent_provinces": [
         "algiers"
@@ -1743,7 +1744,7 @@
         203
       ],
       "center_px": [
-        2048,
+        2049,
         335
       ],
       "adjacent_provinces": [
@@ -1772,10 +1773,9 @@
       ],
       "center_px": [
         2008,
-        334
+        335
       ],
       "adjacent_provinces": [
-        "brittany",
         "london",
         "midlands"
       ],
@@ -1802,7 +1802,7 @@
       ],
       "center_px": [
         2032,
-        313
+        314
       ],
       "adjacent_provinces": [
         "london",
@@ -1828,10 +1828,11 @@
         222
       ],
       "center_px": [
-        2022,
+        2021,
         287
       ],
       "adjacent_provinces": [
+        "ireland",
         "midlands",
         "scotland"
       ],
@@ -1854,11 +1855,10 @@
         143
       ],
       "center_px": [
-        1998,
-        250
+        2000,
+        251
       ],
       "adjacent_provinces": [
-        "bergen",
         "ireland",
         "northumbria"
       ],
@@ -1884,10 +1884,11 @@
         64
       ],
       "center_px": [
-        1957,
-        307
+        1959,
+        306
       ],
       "adjacent_provinces": [
+        "northumbria",
         "scotland"
       ],
       "sea_adjacent_provinces": [
@@ -1912,11 +1913,12 @@
         241
       ],
       "center_px": [
-        2139,
-        444
+        2140,
+        443
       ],
       "adjacent_provinces": [
         "burgundy",
+        "lazio",
         "lombardy",
         "provence",
         "switzerland",
@@ -1941,8 +1943,8 @@
         162
       ],
       "center_px": [
-        2156,
-        431
+        2155,
+        430
       ],
       "adjacent_provinces": [
         "piedmont",
@@ -1970,14 +1972,12 @@
         83
       ],
       "center_px": [
-        2189,
-        425
+        2185,
+        430
       ],
       "adjacent_provinces": [
-        "bavaria",
         "dalmatia",
         "lombardy",
-        "lower_austria",
         "tuscany",
         "tyrol"
       ],
@@ -2000,11 +2000,10 @@
         4
       ],
       "center_px": [
-        2177,
-        457
+        2176,
+        458
       ],
       "adjacent_provinces": [
-        "dalmatia",
         "lazio",
         "lombardy",
         "piedmont",
@@ -2034,7 +2033,7 @@
       ],
       "adjacent_provinces": [
         "campania",
-        "dalmatia",
+        "piedmont",
         "tuscany"
       ],
       "sea_adjacent_provinces": [
@@ -2058,11 +2057,10 @@
         102
       ],
       "center_px": [
-        2228,
-        512
+        2229,
+        513
       ],
       "adjacent_provinces": [
-        "albania",
         "lazio",
         "sicily"
       ],
@@ -2088,12 +2086,11 @@
         23
       ],
       "center_px": [
-        2179,
-        538
+        2190,
+        549
       ],
       "adjacent_provinces": [
-        "campania",
-        "provence"
+        "campania"
       ],
       "sea_adjacent_provinces": []
     },
@@ -2114,14 +2111,13 @@
         200
       ],
       "center_px": [
-        2001,
+        1999,
         508
       ],
       "adjacent_provinces": [
         "andalusia",
         "catalonia",
         "galicia_spain",
-        "lisbon",
         "porto"
       ],
       "sea_adjacent_provinces": []
@@ -2143,8 +2139,8 @@
         121
       ],
       "center_px": [
-        2050,
-        505
+        2049,
+        506
       ],
       "adjacent_provinces": [
         "andalusia",
@@ -2172,18 +2168,18 @@
         42
       ],
       "center_px": [
-        2004,
-        555
+        1996,
+        551
       ],
       "adjacent_provinces": [
-        "algiers",
         "castile",
         "catalonia",
         "lisbon",
+        "porto",
         "spanish_morocco"
       ],
       "sea_adjacent_provinces": [
-        "morocco"
+        "spanish_morocco"
       ]
     },
     {
@@ -2203,8 +2199,8 @@
         219
       ],
       "center_px": [
-        1993,
-        475
+        1992,
+        476
       ],
       "adjacent_provinces": [
         "aquitaine",
@@ -2231,13 +2227,13 @@
         140
       ],
       "center_px": [
-        1942,
-        544
+        1855,
+        635
       ],
       "adjacent_provinces": [
         "andalusia",
-        "castile",
-        "porto"
+        "porto",
+        "senegal"
       ],
       "sea_adjacent_provinces": []
     },
@@ -2258,10 +2254,11 @@
         61
       ],
       "center_px": [
-        1960,
-        503
+        1959,
+        506
       ],
       "adjacent_provinces": [
+        "andalusia",
         "castile",
         "galicia_spain",
         "lisbon"
@@ -2285,7 +2282,7 @@
         238
       ],
       "center_px": [
-        2089,
+        2093,
         346
       ],
       "adjacent_provinces": [
@@ -2312,7 +2309,7 @@
         159
       ],
       "center_px": [
-        2103,
+        2107,
         357
       ],
       "adjacent_provinces": [
@@ -2343,8 +2340,8 @@
         80
       ],
       "center_px": [
-        2111,
-        326
+        2094,
+        337
       ],
       "adjacent_provinces": [
         "flanders_brabant",
@@ -2371,14 +2368,14 @@
         1
       ],
       "center_px": [
-        2141,
-        411
+        2140,
+        412
       ],
       "adjacent_provinces": [
         "alsace_lorraine",
-        "bavaria",
         "burgundy",
         "lombardy",
+        "lorraine",
         "piedmont",
         "tyrol",
         "wurttemberg"
@@ -2402,12 +2399,11 @@
         178
       ],
       "center_px": [
-        2118,
-        364
+        2116,
+        365
       ],
       "adjacent_provinces": [
         "alsace_lorraine",
-        "lorraine",
         "rhineland",
         "wallonia"
       ],
@@ -2430,11 +2426,10 @@
         99
       ],
       "center_px": [
-        2165,
-        265
+        2163,
+        266
       ],
       "adjacent_provinces": [
-        "mecklenburg",
         "schleswig_holstein",
         "svealand"
       ],
@@ -2460,8 +2455,8 @@
         20
       ],
       "center_px": [
-        1835,
-        124
+        1837,
+        126
       ],
       "adjacent_provinces": [],
       "sea_adjacent_provinces": [
@@ -2486,8 +2481,8 @@
         197
       ],
       "center_px": [
-        2178,
-        191
+        2166,
+        186
       ],
       "adjacent_provinces": [
         "bergen",
@@ -2516,13 +2511,12 @@
         118
       ],
       "center_px": [
-        2129,
-        191
+        2128,
+        194
       ],
       "adjacent_provinces": [
         "christiania",
-        "finnmark",
-        "scotland"
+        "finnmark"
       ],
       "sea_adjacent_provinces": [
         "scotland"
@@ -2545,8 +2539,8 @@
         39
       ],
       "center_px": [
-        2248,
-        91
+        2266,
+        71
       ],
       "adjacent_provinces": [
         "bergen",
@@ -2573,15 +2567,12 @@
         216
       ],
       "center_px": [
-        2221,
-        224
+        2216,
+        221
       ],
       "adjacent_provinces": [
         "christiania",
-        "courland",
-        "finland",
         "norrland",
-        "pomerania",
         "zealand"
       ],
       "sea_adjacent_provinces": [
@@ -2605,12 +2596,11 @@
         137
       ],
       "center_px": [
-        2257,
-        116
+        2252,
+        122
       ],
       "adjacent_provinces": [
         "christiania",
-        "finland",
         "finnmark",
         "lapland",
         "svealand"
@@ -2634,8 +2624,8 @@
         58
       ],
       "center_px": [
-        2281,
-        448
+        2278,
+        446
       ],
       "adjacent_provinces": [
         "bosnia",
@@ -2664,8 +2654,8 @@
         235
       ],
       "center_px": [
-        2294,
-        467
+        2293,
+        468
       ],
       "adjacent_provinces": [
         "belgrade",
@@ -2693,8 +2683,8 @@
         156
       ],
       "center_px": [
-        2293,
-        492
+        2292,
+        491
       ],
       "adjacent_provinces": [
         "albania",
@@ -2722,8 +2712,8 @@
         77
       ],
       "center_px": [
-        2269,
-        476
+        2266,
+        475
       ],
       "adjacent_provinces": [
         "albania",
@@ -2752,10 +2742,11 @@
       ],
       "center_px": [
         2329,
-        449
+        446
       ],
       "adjacent_provinces": [
         "belgrade",
+        "croatia_slavonia",
         "moldavia",
         "nis",
         "rumelia",
@@ -2781,8 +2772,8 @@
         175
       ],
       "center_px": [
-        2362,
-        428
+        2358,
+        424
       ],
       "adjacent_provinces": [
         "east_galicia",
@@ -2812,7 +2803,7 @@
       ],
       "center_px": [
         2317,
-        477
+        475
       ],
       "adjacent_provinces": [
         "nis",
@@ -2840,11 +2831,12 @@
         17
       ],
       "center_px": [
-        2351,
-        472
+        2346,
+        479
       ],
       "adjacent_provinces": [
         "constantinople",
+        "gallipoli",
         "moldavia",
         "salonika",
         "sofia",
@@ -2869,11 +2861,12 @@
         194
       ],
       "center_px": [
-        2303,
+        2304,
         550
       ],
       "adjacent_provinces": [
         "crete",
+        "gallipoli",
         "salonika"
       ],
       "sea_adjacent_provinces": [
@@ -2898,14 +2891,12 @@
         115
       ],
       "center_px": [
-        2308,
-        511
+        2303,
+        516
       ],
       "adjacent_provinces": [
         "albania",
         "attica",
-        "constantinople",
-        "gallipoli",
         "rumelia",
         "sofia",
         "vardar_macedonia"
@@ -2929,8 +2920,8 @@
         36
       ],
       "center_px": [
-        2332,
-        588
+        2340,
+        592
       ],
       "adjacent_provinces": [
         "attica",
@@ -2957,11 +2948,10 @@
         213
       ],
       "center_px": [
-        2276,
-        507
+        2275,
+        501
       ],
       "adjacent_provinces": [
-        "campania",
         "montenegro",
         "salonika",
         "vardar_macedonia"
@@ -2985,15 +2975,15 @@
         134
       ],
       "center_px": [
-        2360,
-        496
+        2370,
+        499
       ],
       "adjacent_provinces": [
         "ankara",
         "gallipoli",
         "hudavendigar",
         "rumelia",
-        "salonika"
+        "trebizond"
       ],
       "sea_adjacent_provinces": [
         "crimea"
@@ -3016,13 +3006,14 @@
         55
       ],
       "center_px": [
-        2349,
+        2353,
         520
       ],
       "adjacent_provinces": [
+        "attica",
         "constantinople",
         "hudavendigar",
-        "salonika"
+        "rumelia"
       ],
       "sea_adjacent_provinces": []
     },
@@ -3043,8 +3034,8 @@
         232
       ],
       "center_px": [
-        2377,
-        541
+        2379,
+        540
       ],
       "adjacent_provinces": [
         "ankara",
@@ -3073,14 +3064,13 @@
         153
       ],
       "center_px": [
-        2419,
+        2421,
         538
       ],
       "adjacent_provinces": [
         "cilicia",
         "constantinople",
         "hudavendigar",
-        "syria",
         "trebizond"
       ],
       "sea_adjacent_provinces": []
@@ -3102,13 +3092,13 @@
         74
       ],
       "center_px": [
-        2468,
-        512
+        2469,
+        514
       ],
       "adjacent_provinces": [
         "ankara",
         "cilicia",
-        "don_kuban",
+        "constantinople",
         "erzurum",
         "georgia",
         "syria"
@@ -3133,7 +3123,7 @@
       ],
       "center_px": [
         2523,
-        537
+        534
       ],
       "adjacent_provinces": [
         "georgia",
@@ -3161,8 +3151,8 @@
         172
       ],
       "center_px": [
-        2451,
-        557
+        2454,
+        555
       ],
       "adjacent_provinces": [
         "ankara",
@@ -3189,14 +3179,14 @@
       ],
       "center_px": [
         2477,
-        599
+        598
       ],
       "adjacent_provinces": [
-        "ankara",
         "baghdad",
         "cilicia",
         "erzurum",
         "mosul",
+        "nejd",
         "palestine",
         "trebizond"
       ],
@@ -3219,15 +3209,15 @@
         14
       ],
       "center_px": [
-        2457,
-        666
+        2455,
+        664
       ],
       "adjacent_provinces": [
-        "baghdad",
         "cairo",
         "hejaz",
         "nejd",
-        "syria"
+        "syria",
+        "upper_egypt"
       ],
       "sea_adjacent_provinces": []
     },
@@ -3248,8 +3238,8 @@
         191
       ],
       "center_px": [
-        2533,
-        580
+        2535,
+        582
       ],
       "adjacent_provinces": [
         "baghdad",
@@ -3276,7 +3266,7 @@
         112
       ],
       "center_px": [
-        2534,
+        2533,
         631
       ],
       "adjacent_provinces": [
@@ -3284,10 +3274,8 @@
         "khuzestan",
         "mosul",
         "nejd",
-        "palestine",
         "persian_azerbaijan",
-        "syria",
-        "tehran"
+        "syria"
       ],
       "sea_adjacent_provinces": []
     },
@@ -3308,14 +3296,15 @@
         33
       ],
       "center_px": [
-        2576,
-        678
+        2572,
+        666
       ],
       "adjacent_provinces": [
         "al_hasa",
         "baghdad",
         "khuzestan",
-        "nejd"
+        "nejd",
+        "oman"
       ],
       "sea_adjacent_provinces": []
     },
@@ -3336,16 +3325,12 @@
         210
       ],
       "center_px": [
-        2495,
-        766
+        2501,
+        774
       ],
       "adjacent_provinces": [
-        "cairo",
-        "eritrea",
         "nejd",
         "palestine",
-        "sudan",
-        "upper_egypt",
         "yemen_asir"
       ],
       "sea_adjacent_provinces": []
@@ -3367,14 +3352,12 @@
         131
       ],
       "center_px": [
-        2547,
-        900
+        2550,
+        894
       ],
       "adjacent_provinces": [
-        "addis_ababa",
         "aden",
         "british_somaliland",
-        "eritrea",
         "hejaz",
         "nejd"
       ],
@@ -3397,8 +3380,8 @@
         52
       ],
       "center_px": [
-        2559,
-        771
+        2557,
+        765
       ],
       "adjacent_provinces": [
         "aden",
@@ -3406,8 +3389,8 @@
         "baghdad",
         "basra",
         "hejaz",
-        "oman",
         "palestine",
+        "syria",
         "yemen_asir"
       ],
       "sea_adjacent_provinces": []
@@ -3429,12 +3412,11 @@
         229
       ],
       "center_px": [
-        2607,
-        750
+        2620,
+        764
       ],
       "adjacent_provinces": [
         "basra",
-        "fars",
         "nejd",
         "oman"
       ],
@@ -3457,14 +3439,13 @@
         150
       ],
       "center_px": [
-        2676,
-        801
+        2679,
+        790
       ],
       "adjacent_provinces": [
         "aden",
         "al_hasa",
-        "fars",
-        "nejd"
+        "basra"
       ],
       "sea_adjacent_provinces": []
     },
@@ -3485,11 +3466,12 @@
         71
       ],
       "center_px": [
-        2620,
-        883
+        2621,
+        887
       ],
       "adjacent_provinces": [
         "british_somaliland",
+        "eritrea",
         "nejd",
         "oman",
         "yemen_asir"
@@ -3516,12 +3498,10 @@
         248
       ],
       "center_px": [
-        2640,
-        596
+        2641,
+        605
       ],
       "adjacent_provinces": [
-        "azerbaijan_rus",
-        "baghdad",
         "fars",
         "khorasan",
         "khuzestan",
@@ -3547,14 +3527,15 @@
         169
       ],
       "center_px": [
-        2583,
-        562
+        2580,
+        566
       ],
       "adjacent_provinces": [
         "azerbaijan_rus",
         "baghdad",
         "erzurum",
         "georgia",
+        "khuzestan",
         "mosul",
         "tehran"
       ],
@@ -3577,8 +3558,8 @@
         90
       ],
       "center_px": [
-        2708,
-        613
+        2707,
+        616
       ],
       "adjacent_provinces": [
         "fars",
@@ -3606,14 +3587,12 @@
         11
       ],
       "center_px": [
-        2690,
-        701
+        2693,
+        703
       ],
       "adjacent_provinces": [
-        "al_hasa",
         "khorasan",
         "khuzestan",
-        "oman",
         "sindh",
         "tehran"
       ],
@@ -3636,13 +3615,14 @@
         188
       ],
       "center_px": [
-        2608,
-        647
+        2604,
+        643
       ],
       "adjacent_provinces": [
         "baghdad",
         "basra",
         "fars",
+        "persian_azerbaijan",
         "tehran"
       ],
       "sea_adjacent_provinces": []
@@ -3664,15 +3644,15 @@
         109
       ],
       "center_px": [
-        2822,
-        582
+        2827,
+        591
       ],
       "adjacent_provinces": [
         "herat",
         "punjab",
-        "sindh",
         "transcaspia",
-        "turkestan_tashkent"
+        "turkestan_tashkent",
+        "xinjiang"
       ],
       "sea_adjacent_provinces": []
     },
@@ -3693,8 +3673,8 @@
         30
       ],
       "center_px": [
-        2772,
-        624
+        2773,
+        637
       ],
       "adjacent_provinces": [
         "kabul",
@@ -3721,8 +3701,8 @@
         207
       ],
       "center_px": [
-        2556,
-        481
+        2558,
+        483
       ],
       "adjacent_provinces": [
         "azerbaijan_rus",
@@ -3750,15 +3730,13 @@
         128
       ],
       "center_px": [
-        2619,
-        489
+        2603,
+        494
       ],
       "adjacent_provinces": [
-        "don_kuban",
         "georgia",
         "orenburg",
         "persian_azerbaijan",
-        "tehran",
         "transcaspia"
       ],
       "sea_adjacent_provinces": []
@@ -3780,8 +3758,8 @@
         49
       ],
       "center_px": [
-        2714,
-        216
+        2716,
+        217
       ],
       "adjacent_provinces": [
         "arkhangelsk",
@@ -3810,7 +3788,7 @@
       ],
       "center_px": [
         2763,
-        366
+        367
       ],
       "adjacent_provinces": [
         "azerbaijan_rus",
@@ -3841,8 +3819,8 @@
         147
       ],
       "center_px": [
-        2709,
-        491
+        2717,
+        503
       ],
       "adjacent_provinces": [
         "azerbaijan_rus",
@@ -3872,13 +3850,12 @@
         68
       ],
       "center_px": [
-        2881,
+        2867,
         474
       ],
       "adjacent_provinces": [
         "kabul",
         "orenburg",
-        "punjab",
         "tomsk",
         "transcaspia",
         "xinjiang"
@@ -3902,7 +3879,7 @@
         245
       ],
       "center_px": [
-        2865,
+        2864,
         196
       ],
       "adjacent_provinces": [
@@ -3931,8 +3908,8 @@
         166
       ],
       "center_px": [
-        3007,
-        306
+        3012,
+        311
       ],
       "adjacent_provinces": [
         "irkutsk",
@@ -3962,8 +3939,8 @@
         87
       ],
       "center_px": [
-        3106,
-        104
+        3104,
+        105
       ],
       "adjacent_provinces": [
         "arkhangelsk",
@@ -3991,8 +3968,8 @@
         8
       ],
       "center_px": [
-        3232,
-        261
+        3226,
+        268
       ],
       "adjacent_provinces": [
         "tomsk",
@@ -4020,8 +3997,8 @@
         185
       ],
       "center_px": [
-        3358,
-        299
+        3352,
+        298
       ],
       "adjacent_provinces": [
         "amur",
@@ -4049,8 +4026,8 @@
         106
       ],
       "center_px": [
-        3545,
-        112
+        3543,
+        113
       ],
       "adjacent_provinces": [
         "amur",
@@ -4079,8 +4056,8 @@
         27
       ],
       "center_px": [
-        3502,
-        296
+        3514,
+        290
       ],
       "adjacent_provinces": [
         "heilongjiang",
@@ -4107,12 +4084,14 @@
         204
       ],
       "center_px": [
-        3598,
-        357
+        3606,
+        359
       ],
       "adjacent_provinces": [
         "amur",
+        "chosen",
         "heilongjiang",
+        "hokkaido",
         "yakutsk"
       ],
       "sea_adjacent_provinces": []
@@ -4134,10 +4113,11 @@
         125
       ],
       "center_px": [
-        3916,
-        148
+        3915,
+        147
       ],
       "adjacent_provinces": [
+        "hokkaido",
         "yakutsk"
       ],
       "sea_adjacent_provinces": []
@@ -4159,8 +4139,8 @@
         46
       ],
       "center_px": [
-        2917,
-        623
+        2890,
+        638
       ],
       "adjacent_provinces": [
         "delhi",
@@ -4168,7 +4148,6 @@
         "rajputana",
         "sindh",
         "tibet",
-        "turkestan_tashkent",
         "xinjiang"
       ],
       "sea_adjacent_provinces": []
@@ -4191,7 +4170,7 @@
       ],
       "center_px": [
         2969,
-        731
+        739
       ],
       "adjacent_provinces": [
         "bengal",
@@ -4220,14 +4199,13 @@
         144
       ],
       "center_px": [
-        2804,
+        2809,
         716
       ],
       "adjacent_provinces": [
         "bombay",
         "fars",
         "herat",
-        "kabul",
         "khorasan",
         "punjab",
         "rajputana"
@@ -4251,8 +4229,8 @@
         65
       ],
       "center_px": [
-        2897,
-        752
+        2895,
+        751
       ],
       "adjacent_provinces": [
         "bombay",
@@ -4279,8 +4257,8 @@
         242
       ],
       "center_px": [
-        3060,
-        765
+        3064,
+        762
       ],
       "adjacent_provinces": [
         "burma",
@@ -4308,7 +4286,7 @@
       ],
       "center_px": [
         2898,
-        827
+        826
       ],
       "adjacent_provinces": [
         "delhi",
@@ -4337,8 +4315,8 @@
         84
       ],
       "center_px": [
-        2940,
-        918
+        2942,
+        916
       ],
       "adjacent_provinces": [
         "bengal",
@@ -4367,14 +4345,14 @@
         5
       ],
       "center_px": [
-        3146,
-        799
+        3143,
+        816
       ],
       "adjacent_provinces": [
         "bangkok",
         "bengal",
         "chiang_mai",
-        "sichuan",
+        "laos",
         "tibet",
         "yunnan"
       ],
@@ -4399,8 +4377,8 @@
         182
       ],
       "center_px": [
-        2964,
-        1030
+        2965,
+        1028
       ],
       "adjacent_provinces": [],
       "sea_adjacent_provinces": [
@@ -4425,8 +4403,8 @@
         103
       ],
       "center_px": [
-        3206,
-        1076
+        3209,
+        1085
       ],
       "adjacent_provinces": [
         "bangkok"
@@ -4453,12 +4431,11 @@
         24
       ],
       "center_px": [
-        3362,
-        1094
+        3396,
+        1080
       ],
       "adjacent_provinces": [
-        "borneo_dutch",
-        "mindanao"
+        "borneo_dutch"
       ],
       "sea_adjacent_provinces": []
     },
@@ -4479,8 +4456,8 @@
         201
       ],
       "center_px": [
-        3203,
-        927
+        3202,
+        932
       ],
       "adjacent_provinces": [
         "annam",
@@ -4510,13 +4487,12 @@
       ],
       "center_px": [
         3180,
-        853
+        863
       ],
       "adjacent_provinces": [
         "bangkok",
         "burma",
-        "laos",
-        "yunnan"
+        "laos"
       ],
       "sea_adjacent_provinces": []
     },
@@ -4537,11 +4513,10 @@
         43
       ],
       "center_px": [
-        3245,
+        3242,
         811
       ],
       "adjacent_provinces": [
-        "annam",
         "laos",
         "yunnan"
       ],
@@ -4564,16 +4539,13 @@
         220
       ],
       "center_px": [
-        3271,
-        900
+        3265,
+        912
       ],
       "adjacent_provinces": [
         "bangkok",
         "cochinchina",
-        "hong_kong",
-        "laos",
-        "tonkin",
-        "yunnan"
+        "laos"
       ],
       "sea_adjacent_provinces": []
     },
@@ -4594,8 +4566,8 @@
         141
       ],
       "center_px": [
-        3253,
-        966
+        3247,
+        961
       ],
       "adjacent_provinces": [
         "annam",
@@ -4623,11 +4595,12 @@
       ],
       "center_px": [
         3219,
-        847
+        843
       ],
       "adjacent_provinces": [
         "annam",
         "bangkok",
+        "burma",
         "chiang_mai",
         "tonkin",
         "yunnan"
@@ -4651,10 +4624,13 @@
         239
       ],
       "center_px": [
-        3201,
-        1155
+        3202,
+        1154
       ],
-      "adjacent_provinces": [],
+      "adjacent_provinces": [
+        "borneo_dutch",
+        "java"
+      ],
       "sea_adjacent_provinces": [
         "malaya",
         "java"
@@ -4677,11 +4653,13 @@
         160
       ],
       "center_px": [
-        3319,
-        1267
+        3315,
+        1265
       ],
       "adjacent_provinces": [
-        "celebes"
+        "borneo_dutch",
+        "celebes",
+        "sumatra"
       ],
       "sea_adjacent_provinces": [
         "sumatra",
@@ -4705,11 +4683,14 @@
         81
       ],
       "center_px": [
-        3335,
-        1162
+        3343,
+        1152
       ],
       "adjacent_provinces": [
-        "sarawak"
+        "celebes",
+        "java",
+        "sarawak",
+        "sumatra"
       ],
       "sea_adjacent_provinces": [
         "java"
@@ -4732,11 +4713,14 @@
         2
       ],
       "center_px": [
-        3452,
-        1200
+        3456,
+        1180
       ],
       "adjacent_provinces": [
-        "java"
+        "borneo_dutch",
+        "java",
+        "mozambique",
+        "west_new_guinea"
       ],
       "sea_adjacent_provinces": [
         "mindanao"
@@ -4759,11 +4743,13 @@
         179
       ],
       "center_px": [
-        3605,
-        1210
+        3612,
+        1216
       ],
       "adjacent_provinces": [
-        "kaiser_wilhelmsland"
+        "celebes",
+        "kaiser_wilhelmsland",
+        "papua"
       ],
       "sea_adjacent_provinces": []
     },
@@ -4784,8 +4770,8 @@
         100
       ],
       "center_px": [
-        3427,
-        904
+        3441,
+        879
       ],
       "adjacent_provinces": [
         "mindanao"
@@ -4811,12 +4797,11 @@
         21
       ],
       "center_px": [
-        3460,
-        1006
+        3454,
+        1003
       ],
       "adjacent_provinces": [
-        "luzon",
-        "sarawak"
+        "luzon"
       ],
       "sea_adjacent_provinces": [
         "celebes"
@@ -4839,15 +4824,14 @@
         198
       ],
       "center_px": [
-        3368,
-        518
+        3366,
+        520
       ],
       "adjacent_provinces": [
         "inner_mongolia",
         "manchuria",
         "shandong",
-        "shanxi",
-        "urga"
+        "shanxi"
       ],
       "sea_adjacent_provinces": []
     },
@@ -4868,13 +4852,14 @@
         119
       ],
       "center_px": [
-        3438,
-        478
+        3435,
+        476
       ],
       "adjacent_provinces": [
         "chosen",
         "heilongjiang",
-        "urga",
+        "inner_mongolia",
+        "shandong",
         "zhili"
       ],
       "sea_adjacent_provinces": []
@@ -4896,12 +4881,13 @@
         40
       ],
       "center_px": [
-        3488,
-        412
+        3471,
+        395
       ],
       "adjacent_provinces": [
         "amur",
         "chosen",
+        "inner_mongolia",
         "manchuria",
         "primorye",
         "transbaikal",
@@ -4926,10 +4912,12 @@
         217
       ],
       "center_px": [
-        3302,
-        493
+        3314,
+        492
       ],
       "adjacent_provinces": [
+        "heilongjiang",
+        "manchuria",
         "shaanxi",
         "shanxi",
         "urga",
@@ -4954,12 +4942,13 @@
         138
       ],
       "center_px": [
-        3378,
-        582
+        3387,
+        581
       ],
       "adjacent_provinces": [
         "jiangsu",
         "kiautschou",
+        "manchuria",
         "shanxi",
         "zhili"
       ],
@@ -4982,11 +4971,10 @@
         59
       ],
       "center_px": [
-        3413,
-        578
+        3416,
+        579
       ],
       "adjacent_provinces": [
-        "jiangsu",
         "shandong"
       ],
       "sea_adjacent_provinces": []
@@ -5008,12 +4996,11 @@
         236
       ],
       "center_px": [
-        3397,
+        3398,
         650
       ],
       "adjacent_provinces": [
         "hubei",
-        "kiautschou",
         "shandong",
         "shanxi",
         "zhejiang"
@@ -5039,14 +5026,14 @@
         157
       ],
       "center_px": [
-        3386,
-        723
+        3387,
+        724
       ],
       "adjacent_provinces": [
         "guangdong",
-        "hong_kong",
         "hubei",
-        "jiangsu"
+        "jiangsu",
+        "taiwan"
       ],
       "sea_adjacent_provinces": [
         "taiwan"
@@ -5069,12 +5056,13 @@
         78
       ],
       "center_px": [
-        3329,
-        765
+        3333,
+        769
       ],
       "adjacent_provinces": [
         "hong_kong",
         "hubei",
+        "mozambique",
         "yunnan",
         "zhejiang"
       ],
@@ -5097,14 +5085,11 @@
         255
       ],
       "center_px": [
-        3353,
-        786
+        3345,
+        797
       ],
       "adjacent_provinces": [
-        "annam",
-        "guangdong",
-        "yunnan",
-        "zhejiang"
+        "guangdong"
       ],
       "sea_adjacent_provinces": [
         "luzon"
@@ -5127,8 +5112,8 @@
         176
       ],
       "center_px": [
-        3321,
-        683
+        3323,
+        685
       ],
       "adjacent_provinces": [
         "guangdong",
@@ -5158,11 +5143,10 @@
         97
       ],
       "center_px": [
-        3224,
-        670
+        3222,
+        669
       ],
       "adjacent_provinces": [
-        "burma",
         "hubei",
         "shaanxi",
         "tibet",
@@ -5187,8 +5171,8 @@
         18
       ],
       "center_px": [
-        3322,
-        594
+        3323,
+        596
       ],
       "adjacent_provinces": [
         "hubei",
@@ -5217,8 +5201,8 @@
         195
       ],
       "center_px": [
-        3196,
-        552
+        3197,
+        556
       ],
       "adjacent_provinces": [
         "hubei",
@@ -5248,18 +5232,16 @@
         116
       ],
       "center_px": [
-        3248,
-        761
+        3241,
+        765
       ],
       "adjacent_provinces": [
-        "annam",
         "burma",
-        "chiang_mai",
         "guangdong",
-        "hong_kong",
         "hubei",
         "laos",
         "sichuan",
+        "tibet",
         "tonkin"
       ],
       "sea_adjacent_provinces": []
@@ -5281,10 +5263,11 @@
         37
       ],
       "center_px": [
-        3036,
-        490
+        3016,
+        500
       ],
       "adjacent_provinces": [
+        "kabul",
         "punjab",
         "shaanxi",
         "tibet",
@@ -5311,8 +5294,8 @@
         214
       ],
       "center_px": [
-        3079,
-        642
+        3063,
+        639
       ],
       "adjacent_provinces": [
         "bengal",
@@ -5321,7 +5304,8 @@
         "punjab",
         "shaanxi",
         "sichuan",
-        "xinjiang"
+        "xinjiang",
+        "yunnan"
       ],
       "sea_adjacent_provinces": []
     },
@@ -5342,19 +5326,17 @@
         135
       ],
       "center_px": [
-        3226,
-        400
+        3219,
+        411
       ],
       "adjacent_provinces": [
         "heilongjiang",
         "inner_mongolia",
         "irkutsk",
-        "manchuria",
         "shaanxi",
         "tomsk",
         "transbaikal",
-        "xinjiang",
-        "zhili"
+        "xinjiang"
       ],
       "sea_adjacent_provinces": []
     },
@@ -5375,12 +5357,13 @@
         56
       ],
       "center_px": [
-        3495,
-        541
+        3497,
+        544
       ],
       "adjacent_provinces": [
         "heilongjiang",
-        "manchuria"
+        "manchuria",
+        "primorye"
       ],
       "sea_adjacent_provinces": [
         "kyushu"
@@ -5403,11 +5386,12 @@
         233
       ],
       "center_px": [
-        3427,
-        773
+        3425,
+        774
       ],
       "adjacent_provinces": [
-        "kyushu"
+        "kyushu",
+        "zhejiang"
       ],
       "sea_adjacent_provinces": [
         "zhejiang"
@@ -5431,7 +5415,7 @@
       ],
       "center_px": [
         3546,
-        624
+        626
       ],
       "adjacent_provinces": [
         "kanto",
@@ -5460,9 +5444,10 @@
       ],
       "center_px": [
         3624,
-        568
+        569
       ],
       "adjacent_provinces": [
+        "hokkaido",
         "kyushu"
       ],
       "sea_adjacent_provinces": [
@@ -5487,10 +5472,14 @@
         252
       ],
       "center_px": [
-        3673,
-        409
+        3671,
+        444
       ],
-      "adjacent_provinces": [],
+      "adjacent_provinces": [
+        "kamchatka",
+        "kanto",
+        "primorye"
+      ],
       "sea_adjacent_provinces": [
         "kanto"
       ]
@@ -5512,24 +5501,23 @@
         173
       ],
       "center_px": [
-        1974,
-        681
+        1975,
+        673
       ],
       "adjacent_provinces": [
+        "algiers",
         "mauritania",
         "oran",
         "spanish_morocco"
       ],
-      "sea_adjacent_provinces": [
-        "andalusia"
-      ]
+      "sea_adjacent_provinces": []
     },
     {
       "id": "spanish_morocco",
-      "name": "Spanish Morocco & Rio de Oro",
+      "name": "Spanish Morocco",
       "continent": "Africa",
       "owner_id": "SPA",
-      "terrain": "Desert",
+      "terrain": "Hills",
       "economy": 12,
       "manpower": 900,
       "starting_garrison": 400,
@@ -5541,17 +5529,18 @@
         94
       ],
       "center_px": [
-        1929,
-        723
+        1889,
+        704
       ],
       "adjacent_provinces": [
-        "algiers",
         "andalusia",
-        "mauritania",
-        "morocco",
-        "oran"
+        "french_equatorial",
+        "kamerun",
+        "morocco"
       ],
-      "sea_adjacent_provinces": []
+      "sea_adjacent_provinces": [
+        "andalusia"
+      ]
     },
     {
       "id": "algiers",
@@ -5570,13 +5559,12 @@
         15
       ],
       "center_px": [
-        2099,
-        599
+        2097,
+        602
       ],
       "adjacent_provinces": [
-        "andalusia",
+        "morocco",
         "oran",
-        "spanish_morocco",
         "tunisia"
       ],
       "sea_adjacent_provinces": [
@@ -5600,8 +5588,8 @@
         192
       ],
       "center_px": [
-        2082,
-        740
+        2083,
+        735
       ],
       "adjacent_provinces": [
         "algiers",
@@ -5609,8 +5597,6 @@
         "mauritania",
         "morocco",
         "niger_chad",
-        "nigeria",
-        "spanish_morocco",
         "tripolitania",
         "tunisia"
       ],
@@ -5633,8 +5619,8 @@
         113
       ],
       "center_px": [
-        2151,
-        618
+        2153,
+        624
       ],
       "adjacent_provinces": [
         "algiers",
@@ -5662,8 +5648,8 @@
         34
       ],
       "center_px": [
-        2192,
-        699
+        2199,
+        701
       ],
       "adjacent_provinces": [
         "cyrenaica",
@@ -5690,8 +5676,8 @@
         211
       ],
       "center_px": [
-        2288,
-        752
+        2285,
+        737
       ],
       "adjacent_provinces": [
         "cairo",
@@ -5720,11 +5706,10 @@
       ],
       "center_px": [
         2379,
-        687
+        688
       ],
       "adjacent_provinces": [
         "cyrenaica",
-        "hejaz",
         "palestine",
         "upper_egypt"
       ],
@@ -5750,13 +5735,13 @@
         53
       ],
       "center_px": [
-        2394,
-        763
+        2387,
+        768
       ],
       "adjacent_provinces": [
         "cairo",
         "cyrenaica",
-        "hejaz",
+        "palestine",
         "sudan"
       ],
       "sea_adjacent_provinces": []
@@ -5779,14 +5764,13 @@
       ],
       "center_px": [
         2409,
-        875
+        878
       ],
       "adjacent_provinces": [
         "addis_ababa",
         "cyrenaica",
         "darfur",
         "eritrea",
-        "hejaz",
         "niger_chad",
         "upper_egypt"
       ],
@@ -5809,8 +5793,8 @@
         151
       ],
       "center_px": [
-        2370,
-        1007
+        2368,
+        994
       ],
       "adjacent_provinces": [
         "addis_ababa",
@@ -5839,15 +5823,14 @@
         72
       ],
       "center_px": [
-        1932,
-        824
+        1922,
+        801
       ],
       "adjacent_provinces": [
         "french_sudan",
         "morocco",
         "oran",
-        "senegal",
-        "spanish_morocco"
+        "senegal"
       ],
       "sea_adjacent_provinces": []
     },
@@ -5868,13 +5851,17 @@
         249
       ],
       "center_px": [
-        1884,
-        919
+        1856,
+        948
       ],
       "adjacent_provinces": [
         "french_sudan",
         "gold_coast",
-        "mauritania"
+        "guianas",
+        "guinea_ivory",
+        "lisbon",
+        "mauritania",
+        "para"
       ],
       "sea_adjacent_provinces": [
         "bahia"
@@ -5897,13 +5884,13 @@
         170
       ],
       "center_px": [
-        2003,
-        891
+        2007,
+        894
       ],
       "adjacent_provinces": [
-        "gold_coast",
         "guinea_ivory",
         "mauritania",
+        "niger_chad",
         "nigeria",
         "oran",
         "senegal"
@@ -5927,13 +5914,16 @@
         91
       ],
       "center_px": [
-        1982,
-        1015
+        1998,
+        1009
       ],
       "adjacent_provinces": [
         "french_sudan",
         "gold_coast",
-        "liberia"
+        "kamerun",
+        "liberia",
+        "nigeria",
+        "senegal"
       ],
       "sea_adjacent_provinces": []
     },
@@ -5954,13 +5944,16 @@
         12
       ],
       "center_px": [
-        2231,
-        892
+        2217,
+        886
       ],
       "adjacent_provinces": [
+        "addis_ababa",
         "cyrenaica",
         "darfur",
+        "eritrea",
         "french_equatorial",
+        "french_sudan",
         "kamerun",
         "nigeria",
         "oran",
@@ -5986,7 +5979,7 @@
         189
       ],
       "center_px": [
-        1947,
+        1940,
         1048
       ],
       "adjacent_provinces": [
@@ -6012,12 +6005,12 @@
         110
       ],
       "center_px": [
-        1997,
-        1002
+        2016,
+        1024
       ],
       "adjacent_provinces": [
-        "french_sudan",
         "guinea_ivory",
+        "kamerun",
         "liberia",
         "nigeria",
         "senegal"
@@ -6041,15 +6034,15 @@
         31
       ],
       "center_px": [
-        2124,
-        975
+        2139,
+        998
       ],
       "adjacent_provinces": [
         "french_sudan",
         "gold_coast",
+        "guinea_ivory",
         "kamerun",
-        "niger_chad",
-        "oran"
+        "niger_chad"
       ],
       "sea_adjacent_provinces": []
     },
@@ -6070,13 +6063,16 @@
         208
       ],
       "center_px": [
-        2191,
-        1053
+        2179,
+        1055
       ],
       "adjacent_provinces": [
         "french_equatorial",
+        "gold_coast",
+        "guinea_ivory",
         "niger_chad",
-        "nigeria"
+        "nigeria",
+        "spanish_morocco"
       ],
       "sea_adjacent_provinces": []
     },
@@ -6097,15 +6093,19 @@
         129
       ],
       "center_px": [
-        2246,
-        1090
+        2245,
+        1094
       ],
       "adjacent_provinces": [
+        "addis_ababa",
+        "angola",
         "belgian_congo_west",
+        "british_somaliland",
         "darfur",
         "kamerun",
         "katanga",
-        "niger_chad"
+        "niger_chad",
+        "spanish_morocco"
       ],
       "sea_adjacent_provinces": []
     },
@@ -6126,8 +6126,8 @@
         50
       ],
       "center_px": [
-        2254,
-        1202
+        2273,
+        1180
       ],
       "adjacent_provinces": [
         "angola",
@@ -6153,8 +6153,8 @@
         227
       ],
       "center_px": [
-        2345,
-        1211
+        2347,
+        1205
       ],
       "adjacent_provinces": [
         "angola",
@@ -6184,18 +6184,19 @@
         148
       ],
       "center_px": [
-        2479,
-        995
+        2481,
+        1003
       ],
       "adjacent_provinces": [
         "british_east_africa",
         "british_somaliland",
         "darfur",
         "eritrea",
+        "french_equatorial",
+        "niger_chad",
         "ogaden",
         "sudan",
-        "uganda",
-        "yemen_asir"
+        "uganda"
       ],
       "sea_adjacent_provinces": []
     },
@@ -6216,8 +6217,8 @@
         69
       ],
       "center_px": [
-        2535,
-        1049
+        2540,
+        1041
       ],
       "adjacent_provinces": [
         "addis_ababa",
@@ -6244,17 +6245,17 @@
         246
       ],
       "center_px": [
-        2531,
-        1007
+        2572,
+        1052
       ],
       "adjacent_provinces": [
         "addis_ababa",
+        "aden",
         "british_east_africa",
         "british_somaliland",
-        "hejaz",
+        "niger_chad",
         "ogaden",
-        "sudan",
-        "yemen_asir"
+        "sudan"
       ],
       "sea_adjacent_provinces": []
     },
@@ -6275,13 +6276,14 @@
         167
       ],
       "center_px": [
-        2583,
-        1000
+        2573,
+        993
       ],
       "adjacent_provinces": [
         "addis_ababa",
         "aden",
         "eritrea",
+        "french_equatorial",
         "ogaden",
         "yemen_asir"
       ],
@@ -6304,8 +6306,8 @@
         88
       ],
       "center_px": [
-        2485,
-        1138
+        2482,
+        1145
       ],
       "adjacent_provinces": [
         "addis_ababa",
@@ -6333,8 +6335,8 @@
         9
       ],
       "center_px": [
-        2418,
-        1113
+        2423,
+        1116
       ],
       "adjacent_provinces": [
         "addis_ababa",
@@ -6362,13 +6364,12 @@
         186
       ],
       "center_px": [
-        2445,
-        1262
+        2441,
+        1248
       ],
       "adjacent_provinces": [
         "british_east_africa",
         "katanga",
-        "madagascar",
         "mozambique",
         "northern_rhodesia",
         "uganda"
@@ -6392,12 +6393,13 @@
         107
       ],
       "center_px": [
-        2247,
-        1349
+        2246,
+        1342
       ],
       "adjacent_provinces": [
         "bechuanaland",
         "belgian_congo_west",
+        "french_equatorial",
         "katanga",
         "northern_rhodesia",
         "suedwestafrika"
@@ -6421,11 +6423,13 @@
         28
       ],
       "center_px": [
-        2445,
-        1435
+        2470,
+        1419
       ],
       "adjacent_provinces": [
         "cape_colony",
+        "celebes",
+        "guangdong",
         "northern_rhodesia",
         "southern_rhodesia",
         "tanganyika",
@@ -6450,8 +6454,8 @@
         205
       ],
       "center_px": [
-        2356,
-        1359
+        2372,
+        1356
       ],
       "adjacent_provinces": [
         "angola",
@@ -6459,6 +6463,7 @@
         "katanga",
         "mozambique",
         "southern_rhodesia",
+        "suedwestafrika",
         "tanganyika"
       ],
       "sea_adjacent_provinces": []
@@ -6480,13 +6485,14 @@
         126
       ],
       "center_px": [
-        2383,
-        1449
+        2386,
+        1445
       ],
       "adjacent_provinces": [
         "bechuanaland",
         "mozambique",
         "northern_rhodesia",
+        "suedwestafrika",
         "transvaal"
       ],
       "sea_adjacent_provinces": []
@@ -6508,8 +6514,8 @@
         47
       ],
       "center_px": [
-        2312,
-        1493
+        2314,
+        1499
       ],
       "adjacent_provinces": [
         "angola",
@@ -6538,13 +6544,15 @@
         224
       ],
       "center_px": [
-        2240,
-        1496
+        2242,
+        1498
       ],
       "adjacent_provinces": [
         "angola",
         "bechuanaland",
-        "cape_colony"
+        "cape_colony",
+        "northern_rhodesia",
+        "southern_rhodesia"
       ],
       "sea_adjacent_provinces": []
     },
@@ -6565,8 +6573,8 @@
         145
       ],
       "center_px": [
-        2356,
-        1563
+        2362,
+        1558
       ],
       "adjacent_provinces": [
         "bechuanaland",
@@ -6593,12 +6601,11 @@
         66
       ],
       "center_px": [
-        2319,
+        2320,
         1631
       ],
       "adjacent_provinces": [
         "bechuanaland",
-        "madagascar",
         "mozambique",
         "suedwestafrika",
         "transvaal"
@@ -6625,13 +6632,10 @@
         243
       ],
       "center_px": [
-        2584,
-        1463
+        2579,
+        1453
       ],
-      "adjacent_provinces": [
-        "cape_colony",
-        "tanganyika"
-      ],
+      "adjacent_provinces": [],
       "sea_adjacent_provinces": [
         "cape_colony"
       ]
@@ -6653,14 +6657,10 @@
         164
       ],
       "center_px": [
-        1478,
-        68
+        1578,
+        71
       ],
-      "adjacent_provinces": [
-        "newfoundland",
-        "quebec",
-        "yukon_nwt"
-      ],
+      "adjacent_provinces": [],
       "sea_adjacent_provinces": [
         "iceland",
         "newfoundland"
@@ -6683,11 +6683,10 @@
         85
       ],
       "center_px": [
-        1330,
-        283
+        1360,
+        316
       ],
       "adjacent_provinces": [
-        "greenland",
         "quebec"
       ],
       "sea_adjacent_provinces": [
@@ -6712,11 +6711,11 @@
         6
       ],
       "center_px": [
-        1221,
-        308
+        1239,
+        250
       ],
       "adjacent_provinces": [
-        "greenland",
+        "manitoba",
         "new_england",
         "newfoundland",
         "ontario",
@@ -6741,7 +6740,7 @@
         183
       ],
       "center_px": [
-        1080,
+        1088,
         361
       ],
       "adjacent_provinces": [
@@ -6771,13 +6770,14 @@
         104
       ],
       "center_px": [
-        916,
-        284
+        919,
+        288
       ],
       "adjacent_provinces": [
         "alberta",
         "great_plains",
         "ontario",
+        "quebec",
         "rockies",
         "yukon_nwt"
       ],
@@ -6800,8 +6800,8 @@
         25
       ],
       "center_px": [
-        763,
-        282
+        767,
+        289
       ],
       "adjacent_provinces": [
         "british_columbia",
@@ -6828,10 +6828,11 @@
         202
       ],
       "center_px": [
-        628,
-        304
+        632,
+        302
       ],
       "adjacent_provinces": [
+        "alaska",
         "alberta",
         "pacific_nw",
         "rockies",
@@ -6856,14 +6857,13 @@
         123
       ],
       "center_px": [
-        730,
-        117
+        764,
+        114
       ],
       "adjacent_provinces": [
         "alaska",
         "alberta",
         "british_columbia",
-        "greenland",
         "manitoba",
         "quebec"
       ],
@@ -6886,10 +6886,12 @@
         44
       ],
       "center_px": [
-        268,
-        131
+        310,
+        139
       ],
       "adjacent_provinces": [
+        "british_columbia",
+        "pacific_nw",
         "yukon_nwt"
       ],
       "sea_adjacent_provinces": []
@@ -6911,8 +6913,8 @@
         221
       ],
       "center_px": [
-        1225,
-        463
+        1234,
+        455
       ],
       "adjacent_provinces": [
         "mid_atlantic",
@@ -6941,7 +6943,7 @@
       ],
       "center_px": [
         1172,
-        514
+        511
       ],
       "adjacent_provinces": [
         "dixie",
@@ -6970,8 +6972,8 @@
         63
       ],
       "center_px": [
-        1137,
-        585
+        1135,
+        583
       ],
       "adjacent_provinces": [
         "deep_south",
@@ -6997,12 +6999,11 @@
         240
       ],
       "center_px": [
-        1095,
-        654
+        1096,
+        655
       ],
       "adjacent_provinces": [
         "dixie",
-        "jamaica_bahamas",
         "louisiana_texas",
         "midwest"
       ],
@@ -7027,8 +7028,8 @@
         161
       ],
       "center_px": [
-        1050,
-        511
+        1048,
+        507
       ],
       "adjacent_provinces": [
         "deep_south",
@@ -7057,14 +7058,13 @@
         82
       ],
       "center_px": [
-        965,
-        638
+        961,
+        641
       ],
       "adjacent_provinces": [
         "chihuahua",
         "deep_south",
         "great_plains",
-        "mexico_city",
         "midwest",
         "southwest_us"
       ],
@@ -7087,8 +7087,8 @@
         3
       ],
       "center_px": [
-        916,
-        474
+        917,
+        472
       ],
       "adjacent_provinces": [
         "louisiana_texas",
@@ -7118,7 +7118,7 @@
       ],
       "center_px": [
         784,
-        451
+        461
       ],
       "adjacent_provinces": [
         "alberta",
@@ -7148,8 +7148,8 @@
         101
       ],
       "center_px": [
-        818,
-        602
+        822,
+        603
       ],
       "adjacent_provinces": [
         "california",
@@ -7178,8 +7178,8 @@
         22
       ],
       "center_px": [
-        706,
-        569
+        704,
+        561
       ],
       "adjacent_provinces": [
         "pacific_nw",
@@ -7208,10 +7208,11 @@
         199
       ],
       "center_px": [
-        677,
-        452
+        675,
+        441
       ],
       "adjacent_provinces": [
+        "alaska",
         "british_columbia",
         "california",
         "rockies"
@@ -7235,8 +7236,8 @@
         120
       ],
       "center_px": [
-        1127,
-        1011
+        1152,
+        1000
       ],
       "adjacent_provinces": [
         "bogota",
@@ -7264,8 +7265,8 @@
         41
       ],
       "center_px": [
-        786,
-        701
+        783,
+        695
       ],
       "adjacent_provinces": [
         "california",
@@ -7291,8 +7292,8 @@
         218
       ],
       "center_px": [
-        868,
-        721
+        866,
+        729
       ],
       "adjacent_provinces": [
         "louisiana_texas",
@@ -7319,12 +7320,11 @@
         139
       ],
       "center_px": [
-        906,
-        827
+        905,
+        825
       ],
       "adjacent_provinces": [
         "chihuahua",
-        "louisiana_texas",
         "veracruz"
       ],
       "sea_adjacent_provinces": []
@@ -7346,11 +7346,12 @@
         60
       ],
       "center_px": [
-        1007,
-        857
+        1005,
+        858
       ],
       "adjacent_provinces": [
         "central_america",
+        "jamaica_bahamas",
         "mexico_city"
       ],
       "sea_adjacent_provinces": []
@@ -7372,8 +7373,8 @@
         237
       ],
       "center_px": [
-        1147,
-        808
+        1183,
+        825
       ],
       "adjacent_provinces": [],
       "sea_adjacent_provinces": [
@@ -7398,12 +7399,12 @@
         158
       ],
       "center_px": [
-        1229,
-        840
+        1048,
+        863
       ],
       "adjacent_provinces": [
-        "caracas",
-        "deep_south"
+        "central_america",
+        "veracruz"
       ],
       "sea_adjacent_provinces": [
         "cuba",
@@ -7427,10 +7428,11 @@
         79
       ],
       "center_px": [
-        1050,
-        922
+        1054,
+        930
       ],
       "adjacent_provinces": [
+        "jamaica_bahamas",
         "panama_canal",
         "veracruz"
       ],
@@ -7453,12 +7455,13 @@
         0
       ],
       "center_px": [
-        1224,
-        1071
+        1225,
+        1088
       ],
       "adjacent_provinces": [
         "amazonas",
         "caracas",
+        "lima",
         "orinoco",
         "panama_canal",
         "panama_colombia",
@@ -7483,8 +7486,8 @@
         177
       ],
       "center_px": [
-        1178,
-        1075
+        1176,
+        1082
       ],
       "adjacent_provinces": [
         "bogota",
@@ -7510,12 +7513,11 @@
         98
       ],
       "center_px": [
-        1266,
-        1012
+        1261,
+        1009
       ],
       "adjacent_provinces": [
         "bogota",
-        "jamaica_bahamas",
         "orinoco"
       ],
       "sea_adjacent_provinces": [
@@ -7539,8 +7541,8 @@
         19
       ],
       "center_px": [
-        1321,
-        1065
+        1317,
+        1054
       ],
       "adjacent_provinces": [
         "amazonas",
@@ -7567,13 +7569,14 @@
         196
       ],
       "center_px": [
-        1405,
-        1104
+        1389,
+        1075
       ],
       "adjacent_provinces": [
         "amazonas",
         "orinoco",
-        "para"
+        "para",
+        "senegal"
       ],
       "sea_adjacent_provinces": []
     },
@@ -7594,11 +7597,10 @@
         117
       ],
       "center_px": [
-        1171,
-        1181
+        1149,
+        1172
       ],
       "adjacent_provinces": [
-        "amazonas",
         "bogota",
         "lima",
         "panama_colombia"
@@ -7624,11 +7626,12 @@
         38
       ],
       "center_px": [
-        1186,
-        1282
+        1185,
+        1252
       ],
       "adjacent_provinces": [
         "amazonas",
+        "bogota",
         "cuzco",
         "quito"
       ],
@@ -7651,11 +7654,12 @@
         215
       ],
       "center_px": [
-        1230,
-        1367
+        1228,
+        1369
       ],
       "adjacent_provinces": [
         "amazonas",
+        "atacama",
         "la_paz",
         "lima"
       ],
@@ -7678,12 +7682,13 @@
         136
       ],
       "center_px": [
-        1288,
-        1429
+        1290,
+        1422
       ],
       "adjacent_provinces": [
         "amazonas",
         "atacama",
+        "cordoba",
         "cuzco",
         "paraguay",
         "santa_cruz"
@@ -7707,15 +7712,15 @@
         57
       ],
       "center_px": [
-        1364,
-        1374
+        1338,
+        1399
       ],
       "adjacent_provinces": [
         "amazonas",
         "la_paz",
         "minas_gerais",
-        "para",
-        "paraguay"
+        "paraguay",
+        "rio_grande_sul"
       ],
       "sea_adjacent_provinces": []
     },
@@ -7736,8 +7741,8 @@
         234
       ],
       "center_px": [
-        1311,
-        1233
+        1326,
+        1234
       ],
       "adjacent_provinces": [
         "bogota",
@@ -7745,9 +7750,9 @@
         "guianas",
         "la_paz",
         "lima",
+        "minas_gerais",
         "orinoco",
         "para",
-        "quito",
         "santa_cruz"
       ],
       "sea_adjacent_provinces": []
@@ -7769,15 +7774,15 @@
         155
       ],
       "center_px": [
-        1472,
-        1227
+        1468,
+        1221
       ],
       "adjacent_provinces": [
         "amazonas",
         "bahia",
         "guianas",
         "minas_gerais",
-        "santa_cruz"
+        "senegal"
       ],
       "sea_adjacent_provinces": []
     },
@@ -7799,7 +7804,7 @@
       ],
       "center_px": [
         1584,
-        1292
+        1296
       ],
       "adjacent_provinces": [
         "minas_gerais",
@@ -7826,14 +7831,15 @@
         253
       ],
       "center_px": [
-        1500,
-        1393
+        1477,
+        1402
       ],
       "adjacent_provinces": [
+        "amazonas",
         "bahia",
         "para",
-        "paraguay",
         "rio_de_janeiro",
+        "rio_grande_sul",
         "santa_cruz"
       ],
       "sea_adjacent_provinces": []
@@ -7855,12 +7861,11 @@
         174
       ],
       "center_px": [
-        1523,
-        1491
+        1521,
+        1492
       ],
       "adjacent_provinces": [
         "minas_gerais",
-        "paraguay",
         "rio_grande_sul"
       ],
       "sea_adjacent_provinces": []
@@ -7882,13 +7887,15 @@
         95
       ],
       "center_px": [
-        1449,
-        1586
+        1443,
+        1568
       ],
       "adjacent_provinces": [
         "cordoba",
+        "minas_gerais",
         "paraguay",
         "rio_de_janeiro",
+        "santa_cruz",
         "uruguay"
       ],
       "sea_adjacent_provinces": []
@@ -7910,15 +7917,12 @@
         16
       ],
       "center_px": [
-        1397,
-        1499
+        1383,
+        1515
       ],
       "adjacent_provinces": [
-        "atacama",
         "cordoba",
         "la_paz",
-        "minas_gerais",
-        "rio_de_janeiro",
         "rio_grande_sul",
         "santa_cruz"
       ],
@@ -7941,8 +7945,8 @@
         193
       ],
       "center_px": [
-        1404,
-        1655
+        1410,
+        1666
       ],
       "adjacent_provinces": [
         "buenos_aires",
@@ -7968,14 +7972,15 @@
         114
       ],
       "center_px": [
-        1273,
-        1523
+        1258,
+        1519
       ],
       "adjacent_provinces": [
         "cordoba",
+        "cuzco",
         "la_paz",
         "mendoza",
-        "paraguay"
+        "santiago"
       ],
       "sea_adjacent_provinces": []
     },
@@ -7996,13 +8001,13 @@
         35
       ],
       "center_px": [
-        1243,
-        1709
+        1235,
+        1682
       ],
       "adjacent_provinces": [
         "araucania",
-        "mendoza",
-        "patagonia"
+        "atacama",
+        "mendoza"
       ],
       "sea_adjacent_provinces": []
     },
@@ -8023,10 +8028,11 @@
         212
       ],
       "center_px": [
-        1230,
-        1819
+        1221,
+        1901
       ],
       "adjacent_provinces": [
+        "mendoza",
         "patagonia",
         "santiago"
       ],
@@ -8049,8 +8055,8 @@
         133
       ],
       "center_px": [
-        1344,
-        1717
+        1346,
+        1716
       ],
       "adjacent_provinces": [
         "cordoba",
@@ -8079,12 +8085,13 @@
         54
       ],
       "center_px": [
-        1329,
-        1588
+        1336,
+        1577
       ],
       "adjacent_provinces": [
         "atacama",
         "buenos_aires",
+        "la_paz",
         "mendoza",
         "paraguay",
         "rio_grande_sul",
@@ -8109,10 +8116,11 @@
         231
       ],
       "center_px": [
-        1279,
-        1660
+        1275,
+        1680
       ],
       "adjacent_provinces": [
+        "araucania",
         "atacama",
         "buenos_aires",
         "cordoba",
@@ -8139,13 +8147,12 @@
       ],
       "center_px": [
         1263,
-        1898
+        1862
       ],
       "adjacent_provinces": [
         "araucania",
         "buenos_aires",
-        "mendoza",
-        "santiago"
+        "mendoza"
       ],
       "sea_adjacent_provinces": []
     },
@@ -8166,8 +8173,8 @@
         73
       ],
       "center_px": [
-        3424,
-        1567
+        3422,
+        1568
       ],
       "adjacent_provinces": [
         "northern_territory",
@@ -8194,8 +8201,8 @@
         250
       ],
       "center_px": [
-        3551,
-        1444
+        3549,
+        1446
       ],
       "adjacent_provinces": [
         "queensland",
@@ -8221,12 +8228,13 @@
         171
       ],
       "center_px": [
-        3706,
-        1513
+        3702,
+        1525
       ],
       "adjacent_provinces": [
         "new_south_wales",
         "northern_territory",
+        "papua",
         "south_australia"
       ],
       "sea_adjacent_provinces": [
@@ -8250,8 +8258,8 @@
         92
       ],
       "center_px": [
-        3702,
-        1682
+        3703,
+        1683
       ],
       "adjacent_provinces": [
         "queensland",
@@ -8278,8 +8286,8 @@
         13
       ],
       "center_px": [
-        3594,
-        1628
+        3592,
+        1629
       ],
       "adjacent_provinces": [
         "new_south_wales",
@@ -8306,11 +8314,13 @@
         190
       ],
       "center_px": [
-        3749,
-        1271
+        3719,
+        1297
       ],
       "adjacent_provinces": [
-        "kaiser_wilhelmsland"
+        "kaiser_wilhelmsland",
+        "queensland",
+        "west_new_guinea"
       ],
       "sea_adjacent_provinces": [
         "queensland"
@@ -8333,8 +8343,8 @@
         111
       ],
       "center_px": [
-        3678,
-        1232
+        3711,
+        1225
       ],
       "adjacent_provinces": [
         "papua",
@@ -8359,10 +8369,12 @@
         32
       ],
       "center_px": [
-        4049,
-        1709
+        4043,
+        1759
       ],
-      "adjacent_provinces": [],
+      "adjacent_provinces": [
+        "south_island"
+      ],
       "sea_adjacent_provinces": [
         "new_south_wales",
         "south_island"
@@ -8385,10 +8397,12 @@
         209
       ],
       "center_px": [
-        3985,
-        1843
+        3948,
+        1858
       ],
-      "adjacent_provinces": [],
+      "adjacent_provinces": [
+        "north_island"
+      ],
       "sea_adjacent_provinces": [
         "north_island"
       ]
@@ -8410,8 +8424,8 @@
         130
       ],
       "center_px": [
-        234,
-        1124
+        268,
+        825
       ],
       "adjacent_provinces": [],
       "sea_adjacent_provinces": [
@@ -8490,7 +8504,7 @@
     {
       "id": "sl_gibraltar",
       "from_province_id": "andalusia",
-      "to_province_id": "morocco",
+      "to_province_id": "spanish_morocco",
       "name": "Strait of Gibraltar"
     },
     {
@@ -8617,13 +8631,13 @@
       "id": "sl_pacific_mid",
       "from_province_id": "kanto",
       "to_province_id": "hawaii",
-      "name": "North Pacific - Tokyo to Hawaii"
+      "name": "North Pacific"
     },
     {
       "id": "sl_pacific_us",
       "from_province_id": "hawaii",
       "to_province_id": "california",
-      "name": "Pacific - Hawaii to San Francisco"
+      "name": "Pacific - US Route"
     },
     {
       "id": "sl_panama_pac",

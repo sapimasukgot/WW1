@@ -181,6 +181,9 @@ namespace WW1GrandStrategy.EditorTools
             sysGo.AddComponent<GameClock>();
             sysGo.AddComponent<WorldStateManager>();
             sysGo.AddComponent<LogisticsManager>();
+            sysGo.AddComponent<GeneralManager>();
+            sysGo.AddComponent<PublicOrderManager>();
+            sysGo.AddComponent<ArmyManager>();
 
             var mapRoot = new GameObject("WorldMapRoot");
             var mapSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Art/Map/VisualMap.png");
@@ -196,14 +199,26 @@ namespace WW1GrandStrategy.EditorTools
             linesRoot.SetParent(mapRoot.transform, false);
             var markersRoot = new GameObject("CapitalMarkers").transform;
             markersRoot.SetParent(mapRoot.transform, false);
+            var unitBadgesRoot = new GameObject("UnitTroopBadges").transform;
+            unitBadgesRoot.SetParent(mapRoot.transform, false);
+            var targetLinesRoot = new GameObject("TargetingLines").transform;
+            targetLinesRoot.SetParent(mapRoot.transform, false);
 
             var lookup = mapRoot.AddComponent<ProvinceLookup>();
             lookup.AssignAssets(lookupTex, sr);
 
             var modeRenderer = mapRoot.AddComponent<MapModeRenderer>();
             modeRenderer.AssignRenderer(sr, linesRoot, markersRoot, bank);
+            EditorUtility.SetDirty(modeRenderer);
+
+            var unitOverlay = mapRoot.AddComponent<MapUnitOverlay>();
+            unitOverlay.Initialize(unitBadgesRoot, targetLinesRoot, bank);
+            EditorUtility.SetDirty(unitOverlay);
 
             var canvas = CreateResponsiveCanvas("WorldMapCanvas");
+            var clashUi = canvas.gameObject.AddComponent<TacticalClashUI>();
+            clashUi.AssignReferences(canvas, bank);
+
             var hud = canvas.gameObject.AddComponent<WorldMapHUD>();
             hud.AssignReferences(canvas, bank);
 

@@ -59,9 +59,11 @@ namespace WW1GrandStrategy.Map
         private void Start()
         {
             WorldStateManager.Instance?.EnsureInitialized();
+            if (assetBank == null) assetBank = GameAssetBank.Instance;
+
             if (worldMapRenderer != null)
             {
-                _mapMaterial = worldMapRenderer.material;
+                _mapMaterial = Application.isPlaying ? worldMapRenderer.material : worldMapRenderer.sharedMaterial;
                 _mapMaterial.SetTexture(PaletteTexId, _paletteTex);
             }
 
@@ -101,9 +103,19 @@ namespace WW1GrandStrategy.Map
             if (bank != null) assetBank = bank;
             if (worldMapRenderer != null)
             {
-                _mapMaterial = worldMapRenderer.material;
-                _mapMaterial.SetTexture(PaletteTexId, _paletteTex);
+                _mapMaterial = Application.isPlaying ? worldMapRenderer.material : worldMapRenderer.sharedMaterial;
+                if (_mapMaterial != null)
+                    _mapMaterial.SetTexture(PaletteTexId, _paletteTex);
             }
+        }
+
+        public void EnsureAssetBank(GameAssetBank bank)
+        {
+            if (assetBank == null)
+                assetBank = bank != null ? bank : GameAssetBank.Instance;
+
+            if (assetBank != null && _capitalBadges.Count == 0 && Application.isPlaying)
+                SpawnCapitalCountryballs();
         }
 
         public void AttachIndexTexture(Texture2D indexTex)
@@ -142,7 +154,7 @@ namespace WW1GrandStrategy.Map
 
             if (_mapMaterial != null)
             {
-                float strength = CurrentMode == MapMode.Terrain ? 0.25f : 0.58f;
+                float strength = CurrentMode == MapMode.Terrain ? 0.30f : 0.84f;
                 _mapMaterial.SetFloat(TintStrengthId, strength);
             }
         }
@@ -218,47 +230,10 @@ namespace WW1GrandStrategy.Map
 
         private void RefreshLogisticsLines()
         {
+            // Trade routes & supply tidak digambar sebagai garis eksplisit agar peta tetap bersih.
             foreach (var lr in _linePool)
             {
                 if (lr != null) lr.gameObject.SetActive(false);
-            }
-
-            if (CurrentMode != MapMode.LogisticsTrade || LogisticsManager.Instance == null || ProvinceLookup.Instance == null)
-                return;
-
-            var world = WorldStateManager.Instance;
-            string focusCountry = GameSessionContext.Instance != null ? GameSessionContext.Instance.PlayerCountryId : "GER";
-            int lineIdx = 0;
-
-            // Gambar jalur Supply untuk negara fokus
-            foreach (var link in LogisticsManager.Instance.ActiveSupplyLinks)
-            {
-                if (link.CountryId != focusCountry) continue;
-                if (!world.Provinces.TryGetValue(link.FromProvinceId, out var a) ||
-                    !world.Provinces.TryGetValue(link.ToProvinceId, out var b))
-                    continue;
-
-                Vector3 pA = ProvinceLookup.Instance.PixelCenterToWorld(a.Data.center_px);
-                Vector3 pB = ProvinceLookup.Instance.PixelCenterToWorld(b.Data.center_px);
-                if (Vector3.Distance(pA, pB) > 25f) continue; // Hindari garis menyeberang garis batas tanggal
-
-                Color c = link.IsSeaLane ? new Color(0.20f, 0.64f, 0.92f, 0.85f) : new Color(0.25f, 0.80f, 0.45f, 0.75f);
-                DrawSegment(lineIdx++, pA, pB, c, 0.035f);
-            }
-
-            // Gambar jalur Trade Routes global
-            foreach (var tr in LogisticsManager.Instance.ActiveTradeRoutes)
-            {
-                if (!world.Provinces.TryGetValue(tr.FromProvinceId, out var a) ||
-                    !world.Provinces.TryGetValue(tr.ToProvinceId, out var b))
-                    continue;
-
-                Vector3 pA = ProvinceLookup.Instance.PixelCenterToWorld(a.Data.center_px);
-                Vector3 pB = ProvinceLookup.Instance.PixelCenterToWorld(b.Data.center_px);
-                if (Vector3.Distance(pA, pB) > 25f) continue;
-
-                Color c = tr.IsBlockaded ? new Color(0.88f, 0.22f, 0.22f, 0.9f) : new Color(0.95f, 0.78f, 0.20f, 0.9f);
-                DrawSegment(lineIdx++, pA + Vector3.up * 0.04f, pB + Vector3.up * 0.04f, c, 0.055f);
             }
         }
 
@@ -288,7 +263,9 @@ namespace WW1GrandStrategy.Map
 
         private void SpawnCapitalCountryballs()
         {
-            if (capitalMarkersRoot == null || WorldStateManager.Instance == null || ProvinceLookup.Instance == null)
+            if (_capitalBadges.Count > 0) return;
+            if (assetBank == null) assetBank = GameAssetBank.Instance;
+            if (assetBank == null || capitalMarkersRoot == null || WorldStateManager.Instance == null || ProvinceLookup.Instance == null)
                 return;
 
             foreach (var c in WorldStateManager.Instance.Countries.Values)
