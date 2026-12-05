@@ -36,12 +36,10 @@ LAT_MAX = 73.0
 LON_MIN = -180.0
 LON_MAX = 180.0
 
-
 def lonlat_to_px(lon, lat):
     x = (lon - LON_MIN) / (LON_MAX - LON_MIN) * (MAP_W - 1)
     y = (LAT_MAX - lat) / (LAT_MAX - LAT_MIN) * (MAP_H - 1)
     return float(x), float(y)
-
 
 def province_tuple(pid, name, continent, owner, terrain, econ, manpower, lat, lon,
                    coastal=True, capital=False, sub_seeds=None):
@@ -61,12 +59,10 @@ def province_tuple(pid, name, continent, owner, terrain, econ, manpower, lat, lo
         "sub_seeds": sub_seeds or []
     }
 
-
 def build_1914_provinces():
     P = []
     add = lambda *args, **kwargs: P.append(province_tuple(*args, **kwargs))
 
-    # ==================== EUROPE: GERMAN EMPIRE (14) ====================
     add("brandenburg", "Brandenburg-Berlin", "Europe", "GER", "Plains", 48, 4500, 52.5, 13.4, False, True, [(52.1, 12.6), (52.7, 14.2)])
     add("east_prussia", "East Prussia", "Europe", "GER", "Forest", 26, 2800, 54.4, 21.0, True, False, [(53.8, 20.5), (55.2, 21.5)])
     add("west_prussia", "West Prussia", "Europe", "GER", "Plains", 24, 2400, 54.0, 18.2, True, False, [(53.4, 18.0)])
@@ -82,7 +78,6 @@ def build_1914_provinces():
     add("wurttemberg", "Württemberg-Baden", "Europe", "GER", "Forest", 30, 2800, 48.8, 9.0, False, False, [(49.7, 8.6)])
     add("alsace_lorraine", "Alsace-Lorraine", "Europe", "GER", "Hills", 34, 3000, 48.6, 7.2, False, False, [(49.1, 6.4), (47.8, 7.2)])
 
-    # ==================== EUROPE: AUSTRIA-HUNGARY (12) ====================
     add("lower_austria", "Lower Austria & Vienna", "Europe", "AUH", "Hills", 42, 3600, 48.2, 16.0, False, True, [(47.5, 14.5)])
     add("tyrol", "Tyrol & Vorarlberg", "Europe", "AUH", "Mountains", 20, 1800, 47.0, 11.4, False, False, [(46.3, 11.3)])
     add("bohemia", "Bohemia", "Europe", "AUH", "Hills", 38, 3400, 50.0, 14.4, False, False, [(49.3, 14.0), (50.5, 14.0)])
@@ -96,7 +91,6 @@ def build_1914_provinces():
     add("dalmatia", "Dalmatia & Istria", "Europe", "AUH", "Hills", 18, 1600, 44.3, 15.6, True, False, [(45.5, 14.0), (43.2, 16.9)])
     add("bosnia", "Bosnia-Herzegovina", "Europe", "AUH", "Mountains", 18, 2000, 44.0, 17.8, False, False, [(43.4, 18.0)])
 
-    # ==================== EUROPE: RUSSIAN EMPIRE (22) ====================
     add("st_petersburg", "Ingria (St. Petersburg)", "Europe", "RUS", "Forest", 44, 4000, 59.8, 30.3, True, True, [(59.3, 28.8)])
     add("finland", "Grand Duchy of Finland", "Europe", "RUS", "Forest", 24, 2200, 61.5, 25.0, True, False, [(60.4, 22.8), (62.8, 28.0)])
     add("lapland", "Oulu & Lapland", "Europe", "RUS", "Tundra", 12, 1000, 66.5, 26.5, True, False, [(64.8, 26.0), (68.5, 27.5)])
@@ -120,7 +114,6 @@ def build_1914_provinces():
     add("crimea", "Taurida (Crimea)", "Europe", "RUS", "Hills", 22, 1800, 45.2, 34.2, True, False, [(46.2, 35.5)])
     add("don_kuban", "Don & Kuban Host", "Europe", "RUS", "Plains", 28, 3200, 47.0, 41.0, True, False, [(45.2, 39.5), (48.5, 44.0)])
 
-    # ==================== EUROPE: FRANCE (10) ====================
     add("ile_de_france", "Île-de-France", "Europe", "FRA", "Plains", 50, 4400, 48.8, 2.3, False, True, [(48.0, 1.8)])
     add("picardy", "Picardy & Nord", "Europe", "FRA", "Plains", 36, 3200, 50.2, 2.7, True, False, [(50.7, 2.2)])
     add("normandy", "Normandy", "Europe", "FRA", "Plains", 30, 2600, 49.1, -0.4, True, False, [(49.5, 0.8)])
@@ -132,7 +125,6 @@ def build_1914_provinces():
     add("languedoc", "Languedoc & Auvergne", "Europe", "FRA", "Hills", 26, 2400, 44.2, 2.5, True, False, [(45.6, 3.0)])
     add("provence", "Provence & Corsica", "Europe", "FRA", "Mountains", 30, 2600, 43.7, 6.0, True, False, [(42.2, 9.1)])
 
-    # ==================== EUROPE: BRITISH EMPIRE (6) ====================
     add("london", "Home Counties & London", "Europe", "ENG", "Plains", 56, 4600, 51.5, -0.1, True, True, [(51.2, 1.0)])
     add("wessex", "Southwest England & Wales", "Europe", "ENG", "Hills", 32, 2800, 51.5, -3.2, True, False, [(50.6, -3.8), (52.7, -3.6)])
     add("midlands", "Midlands & Yorkshire", "Europe", "ENG", "Plains", 42, 3800, 53.4, -1.6, True, False, [(52.5, -1.5)])
@@ -140,7 +132,6 @@ def build_1914_provinces():
     add("scotland", "Scotland", "Europe", "ENG", "Mountains", 28, 2400, 56.6, -4.0, True, False, [(55.9, -3.4), (57.6, -4.5)])
     add("ireland", "Ireland", "Europe", "ENG", "Plains", 28, 2800, 53.3, -7.8, True, False, [(54.6, -6.2), (52.1, -8.5)])
 
-    # ==================== EUROPE: ITALY (7) ====================
     add("piedmont", "Piedmont & Liguria", "Europe", "ITA", "Mountains", 32, 2600, 44.9, 7.8, True, False, [(44.4, 8.9)])
     add("lombardy", "Lombardy", "Europe", "ITA", "Plains", 36, 3000, 45.6, 9.5, False, False)
     add("venetia", "Venetia", "Europe", "ITA", "Plains", 28, 2500, 45.6, 12.0, True, False)
@@ -149,7 +140,6 @@ def build_1914_provinces():
     add("campania", "Campania & Calabria", "Europe", "ITA", "Hills", 26, 2800, 40.6, 15.2, True, False, [(39.1, 16.5), (41.1, 16.8)])
     add("sicily", "Sicily & Sardinia", "Europe", "ITA", "Hills", 24, 2400, 37.6, 14.0, True, False, [(40.0, 9.0)])
 
-    # ==================== EUROPE: IBERIA, LOW COUNTRIES, ALPS (11) ====================
     add("castile", "Castile & Madrid", "Europe", "SPA", "Hills", 32, 3000, 40.4, -3.7, False, True, [(41.6, -4.5)])
     add("catalonia", "Catalonia & Aragon", "Europe", "SPA", "Hills", 30, 2500, 41.4, 1.2, True, False, [(39.6, -0.4)])
     add("andalusia", "Andalusia", "Europe", "SPA", "Hills", 26, 2400, 37.5, -4.8, True, False, [(37.0, -5.8), (38.0, -2.0)])
@@ -162,7 +152,6 @@ def build_1914_provinces():
     add("switzerland", "Switzerland", "Europe", "SWI", "Mountains", 34, 2400, 46.8, 8.2, False, True, [(46.3, 7.0), (47.4, 9.0)])
     add("luxembourg", "Luxembourg", "Europe", "LUX", "Forest", 14, 900, 49.7, 6.1, False, True)
 
-    # ==================== EUROPE: NORDICS (7) ====================
     add("zealand", "Zealand & Jutland", "Europe", "DEN", "Plains", 28, 2000, 56.2, 9.6, True, True, [(55.6, 12.2)])
     add("iceland", "Iceland", "Europe", "DEN", "Mountains", 10, 600, 64.9, -18.5, True, False)
     add("christiania", "Christiania (Oslo)", "Europe", "NOR", "Mountains", 24, 1800, 60.2, 10.7, True, True)
@@ -171,7 +160,6 @@ def build_1914_provinces():
     add("svealand", "Svealand & Götaland", "Europe", "SWE", "Forest", 32, 2600, 58.6, 15.6, True, True, [(56.4, 14.0), (59.6, 17.8)])
     add("norrland", "Norrland", "Europe", "SWE", "Forest", 18, 1400, 64.5, 18.0, True, False, [(67.0, 20.0)])
 
-    # ==================== EUROPE: BALKANS & THRACE (14) ====================
     add("belgrade", "Belgrade & Šumadija", "Europe", "SER", "Hills", 22, 2200, 44.3, 20.6, False, True)
     add("nis", "Niš & Morava", "Europe", "SER", "Mountains", 18, 1800, 43.3, 21.8, False, False)
     add("vardar_macedonia", "Vardar Macedonia", "Europe", "SER", "Mountains", 16, 1600, 41.7, 21.6, False, False)
@@ -187,7 +175,6 @@ def build_1914_provinces():
     add("constantinople", "Constantinople & Thrace", "Europe", "OTT", "Hills", 36, 2800, 41.3, 28.4, True, True, [(41.6, 26.8)])
     add("gallipoli", "Gallipoli & Dardanelles", "Europe", "OTT", "Hills", 18, 1600, 40.3, 26.4, True, False)
 
-    # ==================== ASIA: OTTOMAN MIDDLE EAST (12) ====================
     add("hudavendigar", "Western Anatolia (Smyrna)", "Asia", "OTT", "Hills", 26, 2400, 38.7, 28.5, True, False, [(40.0, 28.8), (37.3, 28.5)])
     add("ankara", "Central Anatolia (Ankara)", "Asia", "OTT", "Hills", 22, 2400, 39.5, 33.2, False, False, [(37.8, 32.5)])
     add("trebizond", "Trebizond & Pontus", "Asia", "OTT", "Mountains", 16, 1600, 40.8, 39.2, True, False, [(41.4, 35.5)])
@@ -201,7 +188,6 @@ def build_1914_provinces():
     add("hejaz", "Hejaz (Mecca & Medina)", "Asia", "OTT", "Desert", 16, 1500, 23.5, 39.5, True, False, [(26.5, 37.5), (21.4, 39.8)])
     add("yemen_asir", "Asir & Ottoman Yemen", "Asia", "OTT", "Mountains", 14, 1400, 15.5, 43.8, True, False)
 
-    # ==================== ASIA: ARABIA, PERSIA, AFGHANISTAN (11) ====================
     add("nejd", "Nejd (Riyadh)", "Asia", "SAU", "Desert", 14, 1400, 24.5, 45.5, False, True, [(27.5, 42.5), (21.0, 46.5)])
     add("al_hasa", "Al-Hasa", "Asia", "SAU", "Desert", 12, 1000, 26.2, 49.6, True, False)
     add("oman", "Muscat & Trucial Oman", "Asia", "ENG", "Desert", 14, 1000, 22.5, 57.5, True, False, [(24.5, 54.5)])
@@ -214,7 +200,6 @@ def build_1914_provinces():
     add("kabul", "Kabul & Badakhshan", "Asia", "AFG", "Mountains", 16, 1800, 34.8, 68.5, False, True, [(36.5, 67.5)])
     add("herat", "Herat & Kandahar", "Asia", "AFG", "Mountains", 14, 1500, 32.5, 64.5, False, False, [(34.3, 62.2)])
 
-    # ==================== ASIA: RUSSIAN CAUCASUS, CENTRAL ASIA, SIBERIA (15) ====================
     add("georgia", "Tiflis & Transcaucasia", "Asia", "RUS", "Mountains", 22, 2000, 41.8, 44.2, True, False, [(40.2, 44.5)])
     add("azerbaijan_rus", "Baku & Elizavetpol", "Asia", "RUS", "Hills", 28, 1800, 40.5, 48.5, True, False)
     add("ural_perm", "Perm & Urals", "Asia", "RUS", "Forest", 24, 2400, 58.0, 58.0, False, False, [(61.5, 58.0)])
@@ -231,7 +216,6 @@ def build_1914_provinces():
     add("primorye", "Primorye (Vladivostok)", "Asia", "RUS", "Forest", 22, 1800, 45.0, 134.5, True, False, [(51.0, 139.0)])
     add("kamchatka", "Kamchatka & Chukotka", "Asia", "RUS", "Tundra", 10, 700, 58.0, 159.0, True, False, [(64.0, 168.0)])
 
-    # ==================== ASIA: INDIA, SEA, INDONESIA, PHILIPPINES (24) ====================
     add("punjab", "Punjab & Kashmir", "Asia", "RAJ", "Mountains", 28, 3600, 32.0, 74.5, False, False, [(34.0, 76.5)])
     add("delhi", "Delhi & United Provinces", "Asia", "RAJ", "Plains", 40, 5200, 27.5, 79.0, False, True, [(26.8, 82.0)])
     add("sindh", "Sindh & Baluchistan", "Asia", "RAJ", "Desert", 20, 2200, 26.5, 67.5, True, False, [(28.0, 64.5)])
@@ -257,7 +241,6 @@ def build_1914_provinces():
     add("luzon", "Luzon (Manila)", "Asia", "USA", "Jungle", 24, 2000, 15.2, 120.8, True, False)
     add("mindanao", "Visayas & Mindanao", "Asia", "USA", "Jungle", 18, 1600, 8.2, 124.5, True, False, [(10.8, 123.5)])
 
-    # ==================== ASIA: CHINA, MONGOLIA, JAPAN (23) ====================
     add("zhili", "Zhili (Peking)", "Asia", "CHI", "Plains", 34, 4200, 39.2, 116.4, True, True)
     add("manchuria", "South Manchuria (Fengtian)", "Asia", "CHI", "Plains", 28, 3200, 42.0, 123.5, True, False, [(40.5, 122.0)])
     add("heilongjiang", "North Manchuria", "Asia", "CHI", "Forest", 22, 2400, 47.0, 126.5, False, False, [(45.8, 129.0)])
@@ -282,7 +265,6 @@ def build_1914_provinces():
     add("kanto", "Honshu (Tokyo & Osaka)", "Asia", "JAP", "Hills", 46, 4000, 35.7, 138.8, True, True, [(34.7, 135.5), (38.5, 140.5)])
     add("hokkaido", "Hokkaido & Karafuto", "Asia", "JAP", "Forest", 20, 1600, 43.3, 142.5, True, False, [(47.5, 142.5)])
 
-    # ==================== AFRICA (39) ====================
     add("morocco", "French Morocco", "Africa", "FRA", "Hills", 20, 2000, 32.5, -6.5, True, False)
     add("spanish_morocco", "Spanish Morocco", "Africa", "SPA", "Hills", 12, 900, 35.2, -4.5, True, False)
     add("algiers", "Algiers", "Africa", "FRA", "Hills", 24, 2000, 36.2, 3.5, True, False, [(35.8, 6.5)])
@@ -323,7 +305,6 @@ def build_1914_provinces():
     add("cape_colony", "Cape Colony & Natal", "Africa", "SAF", "Hills", 28, 2000, -32.0, 22.5, True, True, [(-29.5, 30.5)])
     add("madagascar", "Madagascar", "Africa", "FRA", "Jungle", 16, 1500, -19.0, 46.5, True, False)
 
-    # ==================== NORTH & CENTRAL AMERICA (28) ====================
     add("greenland", "Greenland", "North America", "DEN", "Tundra", 8, 400, 66.0, -43.0, True, False, [(71.0, -38.0)])
     add("newfoundland", "Newfoundland & Labrador", "North America", "ENG", "Forest", 14, 900, 49.0, -56.0, True, False, [(54.0, -61.0)])
     add("quebec", "Quebec & Maritimes", "North America", "CAN", "Forest", 28, 2400, 47.0, -71.0, True, False, [(45.5, -64.0), (52.0, -72.0)])
@@ -353,7 +334,6 @@ def build_1914_provinces():
     add("jamaica_bahamas", "British West Indies", "North America", "ENG", "Jungle", 16, 1000, 18.2, -77.3, True, False, [(24.5, -76.5), (19.0, -70.5)])
     add("central_america", "Central America", "North America", "MEX", "Jungle", 16, 1400, 13.5, -86.5, True, False, [(15.2, -90.2)])
 
-    # ==================== SOUTH AMERICA (25) ====================
     add("bogota", "Bogotá & Magdalena", "South America", "COL", "Mountains", 22, 2000, 5.5, -73.8, True, True, [(9.5, -74.5)])
     add("panama_colombia", "Antioquia & Chocó", "South America", "COL", "Jungle", 16, 1300, 5.5, -76.5, True, False)
     add("caracas", "Caracas & Maracaibo", "South America", "VEN", "Hills", 20, 1600, 9.8, -68.5, True, True)
@@ -380,7 +360,6 @@ def build_1914_provinces():
     add("mendoza", "Mendoza & Cuyo", "South America", "ARG", "Mountains", 16, 1200, -32.8, -68.5, False, False)
     add("patagonia", "Patagonia", "South America", "ARG", "Hills", 14, 1000, -44.5, -67.5, True, False, [(-50.5, -70.0)])
 
-    # ==================== OCEANIA & PACIFIC (10) ====================
     add("western_australia", "Western Australia", "Oceania", "AST", "Desert", 18, 1200, -26.0, 121.0, True, False, [(-31.9, 116.0)])
     add("northern_territory", "Northern Territory", "Oceania", "AST", "Desert", 10, 600, -19.0, 133.5, True, False)
     add("queensland", "Queensland", "Oceania", "AST", "Plains", 20, 1400, -22.5, 144.5, True, False, [(-27.5, 152.5)])
@@ -393,7 +372,6 @@ def build_1914_provinces():
     add("hawaii", "Territory of Hawaii", "Oceania", "USA", "Jungle", 16, 900, 20.8, -156.5, True, False)
 
     return P
-
 
 def build_admin0_1914_mapping():
     """Memetakan seluruh entitas Natural Earth admin_0 modern ke pemilik Juli 1914."""
@@ -458,7 +436,6 @@ def build_admin0_1914_mapping():
         "Ecuador": "ECU", "Paraguay": "PAR", "Uruguay": "URU",
     }
 
-
 def draw_geom(draw, geom, fill_val):
     polys = geom["coordinates"] if geom["type"] == "MultiPolygon" else [geom["coordinates"]]
     for poly in polys:
@@ -467,13 +444,11 @@ def draw_geom(draw, geom, fill_val):
         if len(pts) >= 3:
             draw.polygon(pts, fill=fill_val)
 
-
 def rasterize_1914_country_grid(provinces):
     print("[1/5] Rasterizing real-world 1914 borders from Natural Earth admin_0 + admin_1...")
     country_ids = sorted(list({p["owner_id"] for p in provinces}))
-    cid_to_idx = {cid: i + 1 for i, cid in enumerate(country_ids)}  # 0 = ocean/unassigned
+    cid_to_idx = {cid: i + 1 for i, cid in enumerate(country_ids)}
 
-    # Gunakan mode "I" (32-bit int) agar bisa menampung seluruh negara
     img = Image.new("I", (MAP_W, MAP_H), 0)
     draw = ImageDraw.Draw(img)
 
@@ -487,7 +462,6 @@ def rasterize_1914_country_grid(provinces):
         if owner and owner in cid_to_idx:
             draw_geom(draw, feat["geometry"], cid_to_idx[owner])
 
-    # Terapkan penyesuaian batas historis Juli 1914 dari admin_1 (Public Domain)
     ger_idx = cid_to_idx["GER"]
     auh_idx = cid_to_idx["AUH"]
     rus_idx = cid_to_idx["RUS"]
@@ -568,7 +542,6 @@ def rasterize_1914_country_grid(provinces):
         elif adm == "Greece" and name == "Anatoliki Makedonia kai Thraki":
             thrace_geoms.append(geom)
 
-    # Potong persis sub-wilayah garis lintang/bujur historis
     def apply_clipped_override(geoms, lat_range=None, lon_range=None):
         if not geoms:
             return None
@@ -603,7 +576,6 @@ def rasterize_1914_country_grid(provinces):
     if m_thrace is not None:
         arr[m_thrace] = bul_idx
 
-    # Maroko Spanyol 1914 (hanya zona utara di mulut Laut Tengah: Larache -> Pegunungan Rif -> Muara Sungai Moulouya)
     fra_idx = cid_to_idx["FRA"]
     morocco_poly_lonlat = [
         (-6.60, 35.02),
@@ -620,19 +592,15 @@ def rasterize_1914_country_grid(provinces):
     rif_img = Image.new("L", (MAP_W, MAP_H), 0)
     rd = ImageDraw.Draw(rif_img)
     rd.polygon([lonlat_to_px(lo, la) for lo, la in morocco_poly_lonlat], fill=255)
-    # Hanya terapkan pada daratan milik Maroko Prancis (bukan laut dan bukan Aljazair)
-    # Batas Aljazair-Maroko di utara berada sekitar bujur -2.2
+
     m_rif_north = np.array(rif_img, dtype=bool) & (arr == fra_idx)
     arr[m_rif_north] = spa_idx
 
-    # Enklave Kiautschou Bay (koloni Jerman di Shandong 1914)
     kx, ky = lonlat_to_px(120.4, 36.1)
     yy, xx = np.ogrid[:MAP_H, :MAP_W]
     k_mask = ((xx - kx) ** 2 + (yy - ky) ** 2 <= 18) & (arr > 0)
     arr[k_mask] = ger_idx
 
-    # Hanya tampilkan danau-danau raksasa ikonik (Laut Kaspia sudah di-carve di admin_0);
-    # hilangkan danau kecil/menengah agar region tidak bolong-bolong di tengah.
     major_lakes = {
         "North Aral Sea", "South Aral Sea", "Lake Victoria", "Lake Baikal",
         "Lake Superior", "Lake Michigan", "Lake Huron", "Lake Erie", "Lake Ontario"
@@ -651,12 +619,10 @@ def rasterize_1914_country_grid(provinces):
 
     return arr, country_ids, cid_to_idx
 
-
 def assign_provinces_within_country_borders(provinces, country_grid, country_ids, cid_to_idx):
     print("[2/5] Subdividing each 1914 empire strictly inside its real-world borders...")
     prov_grid = np.full((MAP_H, MAP_W), -1, dtype=np.int32)
 
-    # Kelompokkan anchor provinsi per negara pemiliknya
     provs_by_cid = {}
     for idx, p in enumerate(provinces):
         provs_by_cid.setdefault(p["owner_id"], []).append((idx, p))
@@ -710,7 +676,6 @@ def assign_provinces_within_country_borders(provinces, country_grid, country_ids
 
     return prov_grid
 
-
 def assign_unique_rgb_colors(provinces):
     used = {(0, 0, 0)}
     colors = []
@@ -728,7 +693,6 @@ def assign_unique_rgb_colors(provinces):
         colors.append((r, g, b))
         provinces[i]["rgb_color"] = [int(r), int(g), int(b)]
     return np.array(colors, dtype=np.uint8)
-
 
 def extract_adjacencies_and_centroids(provinces, prov_grid):
     print("[3/5] Extracting pixel-exact province adjacencies & centroids...")
@@ -753,7 +717,7 @@ def extract_adjacencies_and_centroids(provinces, prov_grid):
     for i, p in enumerate(provinces):
         ys, xs = np.nonzero(prov_grid == i)
         if len(xs) > 0:
-            # Pilih piksel daratan terdekat dengan rata-rata agar pusat tidak jatuh di laut pada pulau bercabang
+
             mx, my = float(np.mean(xs)), float(np.mean(ys))
             d2 = (xs - mx) ** 2 + (ys - my) ** 2
             best = int(np.argmin(d2))
@@ -764,7 +728,6 @@ def extract_adjacencies_and_centroids(provinces, prov_grid):
         p["center_px"] = [cx, cy]
         p["adjacent_provinces"] = sorted([provinces[j]["id"] for j in adj[i]])
         p["sea_adjacent_provinces"] = []
-
 
 def add_sea_lanes(provinces):
     prov_map = {p["id"]: p for p in provinces}
@@ -832,7 +795,6 @@ def add_sea_lanes(provinces):
                 prov_map[b]["sea_adjacent_provinces"].append(a)
     return valid_lanes
 
-
 def render_maps(provinces, prov_grid, country_grid, palette):
     print("[4/5] Rendering ProvinceMap.png (lossless RGB lookup)...")
     full_palette = np.vstack([np.array([[0, 0, 0]], dtype=np.uint8), palette])
@@ -874,7 +836,6 @@ def render_maps(provinces, prov_grid, country_grid, palette):
     grain = rng.normal(0.0, 3.8, size=(MAP_H, MAP_W, 1)).astype(np.float32)
     vis = np.clip(vis + grain, 0, 255)
 
-    # Deteksi garis batas provinsi (tipis), batas negara 1914 (tebal), dan garis pantai (gelap)
     prov_edge = np.zeros((MAP_H, MAP_W), dtype=bool)
     prov_edge[:, :-1] |= prov_grid[:, :-1] != prov_grid[:, 1:]
     prov_edge[:-1, :] |= prov_grid[:-1, :] != prov_grid[1:, :]
@@ -882,7 +843,7 @@ def render_maps(provinces, prov_grid, country_grid, palette):
     country_edge = np.zeros((MAP_H, MAP_W), dtype=bool)
     country_edge[:, :-1] |= (country_grid[:, :-1] != country_grid[:, 1:]) & (country_grid[:, :-1] > 0) & (country_grid[:, 1:] > 0)
     country_edge[:-1, :] |= (country_grid[:-1, :] != country_grid[1:, :]) & (country_grid[:-1, :] > 0) & (country_grid[1:, :] > 0)
-    # Tebalkan batas negara 1px tambahan agar garis batas antarnegara era 1914 sangat tegas
+
     country_thick = country_edge | np.roll(country_edge, 1, axis=0) | np.roll(country_edge, 1, axis=1)
 
     coast_edge = prov_edge & (
@@ -901,7 +862,6 @@ def render_maps(provinces, prov_grid, country_grid, palette):
     vis_img = Image.fromarray(vis.astype(np.uint8), mode="RGB")
     draw = ImageDraw.Draw(vis_img)
 
-    # Garis koordinat vintage tipis
     for lon in range(-165, 180, 15):
         x, _ = lonlat_to_px(lon, 0)
         draw.line([(x, 0), (x, MAP_H)], fill=(140, 134, 118), width=1)
@@ -911,9 +871,45 @@ def render_maps(provinces, prov_grid, country_grid, palette):
 
     vis_img.save(OUT_VISUAL_MAP, compress_level=6)
 
+HISTORICAL_1914_FORCES = {
+    "RUS": (1350000, 4620000), "GER": (891000, 3609000), "FRA": (910000, 3107000),
+    "AUH": (444000, 2556000), "ENG": (532000, 1400000), "RAJ": (240000, 1100000),
+    "ITA": (345000, 906000), "JAP": (306000, 494000), "OTT": (210000, 650000),
+    "USA": (200000, 1200000), "CHI": (450000, 1500000), "ROM": (290000, 460000),
+    "GRE": (230000, 150000), "SWI": (220000, 180000), "SER": (200000, 350000),
+    "HOL": (200000, 220000), "SPA": (120000, 200000), "BEL": (117000, 150000),
+    "BUL": (80000, 520000), "MEX": (65000, 140000), "CAN": (60000, 560000),
+    "AST": (48000, 368000), "MNT": (45000, 15000), "POR": (40000, 60000),
+    "SAF": (35000, 110000), "SWE": (30000, 180000), "DEN": (30000, 75000),
+    "NOR": (24000, 80000), "ARG": (22000, 180000), "BRA": (20000, 160000),
+    "CHL": (20000, 90000), "NZL": (20000, 100000), "PER": (25000, 90000),
+    "SIA": (25000, 75000), "ETH": (40000, 110000), "AFG": (30000, 80000),
+    "SAU": (18000, 55000), "ALB": (12000, 20000), "MON": (12000, 30000),
+    "COL": (12000, 60000), "PRU": (12000, 55000), "VEN": (10000, 45000),
+    "BOL": (8000, 35000), "CUB": (10000, 35000), "ECU": (6000, 30000),
+    "URU": (8000, 30000), "PAR": (5000, 25000), "LIB": (3000, 10000),
+    "LUX": (2000, 4000),
+}
+
+def apply_historical_1914_military_scale(provinces):
+    """Menskalakan garnisun awal tiap provinsi sesuai kekuatan militer aktif historis 1914."""
+    by_owner = {}
+    for p in provinces:
+        by_owner.setdefault(p["owner_id"], []).append(p)
+
+    for cid, plist in by_owner.items():
+        active_total, reserve_total = HISTORICAL_1914_FORCES.get(cid, (10000, 30000))
+        weights = [max(100, p["manpower"]) * (1.35 if p.get("is_capital") else 1.0) for p in plist]
+        w_sum = sum(weights) or 1.0
+        for p, w in zip(plist, weights):
+            share = w / w_sum
+            garrison = max(1000, int(round((active_total * share) / 100.0) * 100))
+            p["starting_garrison"] = garrison
+            p["manpower"] = max(2000, int(round((reserve_total * share) / 100.0) * 100))
 
 def main():
     provinces = build_1914_provinces()
+    apply_historical_1914_military_scale(provinces)
     assert len(provinces) >= 250, f"Expected >=250 provinces, got {len(provinces)}"
 
     country_grid, country_ids, cid_to_idx = rasterize_1914_country_grid(provinces)
@@ -954,7 +950,6 @@ def main():
         json.dump(payload, f, indent=2, ensure_ascii=False)
 
     print(f"DONE: {len(json_provinces)} provinces, {len(sea_lanes)} sea lanes written with accurate 1914 borders.")
-
 
 if __name__ == "__main__":
     main()

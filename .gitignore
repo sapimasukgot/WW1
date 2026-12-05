@@ -117,3 +117,6 @@ InitTestScene*.unity*
 Tools/AssetGenerators/raw_geo/ne_10m_admin_1_states_provinces.geojson
 __pycache__/
 *.pyc
+
+# Local compiled Unity standalone builds
+/V[0-9]*/

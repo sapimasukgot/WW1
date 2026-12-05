@@ -18,10 +18,6 @@ namespace WW1GrandStrategy.Core
         public AudioClip clip;
     }
 
-    /// <summary>
-    /// Menyimpan seluruh referensi Sprite (Countryball, Potret, UI) dan AudioClip
-    /// yang diisi otomatis oleh Editor tool WW1SceneBuilder agar siap dibuild tanpa folder Resources.
-    /// </summary>
     [CreateAssetMenu(fileName = "GameAssetBank", menuName = "WW1 Strategy/Game Asset Bank")]
     public class GameAssetBank : ScriptableObject
     {

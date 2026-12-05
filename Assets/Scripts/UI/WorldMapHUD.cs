@@ -10,18 +10,12 @@ using WW1GrandStrategy.Simulation;
 
 namespace WW1GrandStrategy.UI
 {
-    /// <summary>
-    /// Mengelola dua fase antarmuka di scene WorldMap:
-    /// 1. Country Selection Screen (memilih negara dari daftar atau klik langsung di peta 1914).
-    /// 2. Gameplay HUD (Bar atas: Bendera, Kas, Manpower, Kalender 28 Juli 1914, Speed 1x-5x/Pause,
-    ///    tombol Map Modes, serta Panel Inspeksi Provinsi).
-    /// </summary>
+
     public class WorldMapHUD : MonoBehaviour
     {
         [SerializeField] private Canvas rootCanvas;
         [SerializeField] private GameAssetBank assetBank;
 
-        // Country Selection UI
         private RectTransform _countrySelectRoot;
         private RectTransform _selectionBackdrop;
         private RectTransform _majorPowersPanel;
@@ -32,7 +26,6 @@ namespace WW1GrandStrategy.UI
         private UnityEngine.UI.Button _pickOnMapBtn;
         private bool _isPickingOnMap;
 
-        // Gameplay HUD UI
         private RectTransform _gameplayRoot;
         private UnityEngine.UI.Image _hudFlagImg;
         private TextMeshProUGUI _hudCountryName;
@@ -44,7 +37,6 @@ namespace WW1GrandStrategy.UI
         private readonly List<UnityEngine.UI.Button> _mapModeButtons = new();
         private readonly Dictionary<string, UnityEngine.UI.Button> _countryButtons = new();
 
-        // Province Inspector (Bottom-Left)
         private RectTransform _provincePanel;
         private UnityEngine.UI.Image _provOwnerFlag;
         private TextMeshProUGUI _provTitleText;
@@ -54,13 +46,15 @@ namespace WW1GrandStrategy.UI
         private RectTransform _provForeignRow;
         private readonly List<UnityEngine.UI.Button> _recruitButtons = new();
         private UnityEngine.UI.Button _moveAttackBtn;
+        private UnityEngine.UI.Button _fortifyBtn;
         private UnityEngine.UI.Button _suppressBtn;
         private UnityEngine.UI.Button _declareWarBtn;
         private UnityEngine.UI.Button _attackForeignBtn;
+        private UnityEngine.UI.Button _scoutBtn;
         private UnityEngine.UI.Button _blockadeBtn;
 
-        // Phase 3 Top Bar, Toast, Generals & Battle Choice Modals
         private UnityEngine.UI.Button _generalsBtn;
+        private UnityEngine.UI.Button _muteBtn;
         private RectTransform _statusBanner;
         private TextMeshProUGUI _statusBannerText;
         private float _statusTimer;
@@ -74,6 +68,9 @@ namespace WW1GrandStrategy.UI
         private ProvinceRuntimeState _pendingAttackTarget;
         private float _pendingTroopCommitRatio = 0.75f;
         private readonly List<UnityEngine.UI.Button> _commitRatioButtons = new();
+        private UnityEngine.UI.Button _reinforceToggleBtn;
+        private readonly List<ProvinceRuntimeState> _pendingReinforcers = new();
+        private bool _includeReinforcements = true;
 
         public void AssignReferences(Canvas canvas, GameAssetBank bank)
         {
@@ -96,7 +93,14 @@ namespace WW1GrandStrategy.UI
             if (ProvinceLookup.Instance != null)
                 ProvinceLookup.Instance.OnProvinceSelected += HandleProvinceSelected;
             if (WorldStateManager.Instance != null)
+            {
                 WorldStateManager.Instance.OnWorldStateChanged += RefreshAllUI;
+                WorldStateManager.Instance.OnCampaignNotification += ShowStatusToast;
+            }
+            if (StrategicAiManager.Instance != null)
+                StrategicAiManager.Instance.OnAiSummaryMessage += ShowStatusToast;
+            if (CampaignObjectiveManager.Instance != null)
+                CampaignObjectiveManager.Instance.OnObjectiveNotification += ShowStatusToast;
             if (GameClock.Instance != null)
             {
                 GameClock.Instance.OnDayChanged += HandleDayChanged;
@@ -117,6 +121,21 @@ namespace WW1GrandStrategy.UI
                 PublicOrderManager.Instance.OnRebelUprising += HandleRebelUprising;
 
             PopulateCountryList();
+
+            if (GameSessionContext.Instance != null &&
+                !string.IsNullOrEmpty(GameSessionContext.Instance.PendingLoadSavePath) &&
+                CampaignSaveManager.Instance != null)
+            {
+                if (CampaignSaveManager.Instance.LoadCampaign(GameSessionContext.Instance.PendingLoadSavePath, out string loadMsg))
+                    ShowStatusToast(loadMsg);
+            }
+
+            if (_muteBtn != null && AudioManager.Instance != null)
+            {
+                var lbl = _muteBtn.GetComponentInChildren<TextMeshProUGUI>();
+                if (lbl != null) lbl.text = AudioManager.Instance.IsMuted ? "MUTED" : "SFX ON";
+            }
+
             UpdateSelectionModeVisibility();
             RefreshAllUI();
         }
@@ -126,7 +145,14 @@ namespace WW1GrandStrategy.UI
             if (ProvinceLookup.Instance != null)
                 ProvinceLookup.Instance.OnProvinceSelected -= HandleProvinceSelected;
             if (WorldStateManager.Instance != null)
+            {
                 WorldStateManager.Instance.OnWorldStateChanged -= RefreshAllUI;
+                WorldStateManager.Instance.OnCampaignNotification -= ShowStatusToast;
+            }
+            if (StrategicAiManager.Instance != null)
+                StrategicAiManager.Instance.OnAiSummaryMessage -= ShowStatusToast;
+            if (CampaignObjectiveManager.Instance != null)
+                CampaignObjectiveManager.Instance.OnObjectiveNotification -= ShowStatusToast;
             if (GameClock.Instance != null)
             {
                 GameClock.Instance.OnDayChanged -= HandleDayChanged;
@@ -163,6 +189,31 @@ namespace WW1GrandStrategy.UI
             if (GeneralManager.Instance == null) sysHost.AddComponent<GeneralManager>();
             if (PublicOrderManager.Instance == null) sysHost.AddComponent<PublicOrderManager>();
             if (ArmyManager.Instance == null) sysHost.AddComponent<ArmyManager>();
+            if (StrategicAiManager.Instance == null) sysHost.AddComponent<StrategicAiManager>();
+            if (CampaignSaveManager.Instance == null) sysHost.AddComponent<CampaignSaveManager>();
+            if (HistoricalEventManager.Instance == null) sysHost.AddComponent<HistoricalEventManager>();
+            if (CampaignObjectiveManager.Instance == null) sysHost.AddComponent<CampaignObjectiveManager>();
+            if (AudioManager.Instance == null)
+            {
+                var audioGo = new GameObject("AudioManager");
+                var am = audioGo.AddComponent<AudioManager>();
+                am.AssignAssetBank(assetBank);
+            }
+            if (WorldMapFeatureModals.Instance == null && rootCanvas != null)
+            {
+                var modals = rootCanvas.gameObject.AddComponent<WorldMapFeatureModals>();
+                modals.AssignCanvas(rootCanvas);
+            }
+            if (InteractiveTutorialController.Instance == null && rootCanvas != null)
+            {
+                var tut = rootCanvas.gameObject.AddComponent<InteractiveTutorialController>();
+                tut.AssignCanvas(rootCanvas);
+            }
+            if (PuppetTreatyModalUI.Instance == null && rootCanvas != null)
+            {
+                var pupUi = rootCanvas.gameObject.AddComponent<PuppetTreatyModalUI>();
+                pupUi.AssignCanvas(rootCanvas);
+            }
 
             if (MapUnitOverlay.Instance == null && ProvinceLookup.Instance != null)
             {
@@ -194,11 +245,9 @@ namespace WW1GrandStrategy.UI
             _countrySelectRoot.SetParent(rootCanvas.transform, false);
             UIBuilderHelper.StretchFill(_countrySelectRoot);
 
-            // Latar redup penuh saat layar Pilih Negara dibuka pertama kali (ala HOI4)
             _selectionBackdrop = UIBuilderHelper.CreatePanel(_countrySelectRoot, "SelectionBackdrop", new Color(0.10f, 0.09f, 0.08f, 0.78f), false);
             UIBuilderHelper.StretchFill(_selectionBackdrop);
 
-            // Panel kiri: Daftar seluruh 49 negara era 1914
             var leftPanel = UIBuilderHelper.CreatePanel(_countrySelectRoot, "CountryListPanel", UIBuilderHelper.ParchmentBg);
             leftPanel.anchorMin = new Vector2(0f, 0.04f);
             leftPanel.anchorMax = new Vector2(0f, 0.96f);
@@ -226,7 +275,6 @@ namespace WW1GrandStrategy.UI
             backBtn.GetComponent<RectTransform>().offsetMin = new Vector2(10f, 6f);
             backBtn.GetComponent<RectTransform>().offsetMax = new Vector2(-10f, -2f);
 
-            // Panel Tengah-Kanan: Showcase 10 Kekuatan Besar PD1 (1914)
             _majorPowersPanel = UIBuilderHelper.CreatePanel(_countrySelectRoot, "MajorPowersShowcase", UIBuilderHelper.ParchmentBg);
             _majorPowersPanel.anchorMin = new Vector2(0.24f, 0.30f);
             _majorPowersPanel.anchorMax = new Vector2(0.97f, 0.94f);
@@ -284,7 +332,6 @@ namespace WW1GrandStrategy.UI
                 cName.rectTransform.offsetMax = Vector2.zero;
             }
 
-            // Panel kanan-bawah: Kartu pratinjau negara terpilih, tombol Pick On Map & Start Campaign
             var preview = UIBuilderHelper.CreatePanel(_countrySelectRoot, "CountryPreviewPanel", UIBuilderHelper.ParchmentBg);
             preview.anchorMin = new Vector2(1f, 0f);
             preview.anchorMax = new Vector2(1f, 0f);
@@ -347,7 +394,6 @@ namespace WW1GrandStrategy.UI
             _gameplayRoot.SetParent(rootCanvas.transform, false);
             UIBuilderHelper.StretchFill(_gameplayRoot);
 
-            // Top Bar (68px tinggi)
             var topBar = UIBuilderHelper.CreatePanel(_gameplayRoot, "TopBar", UIBuilderHelper.ParchmentBg);
             topBar.anchorMin = new Vector2(0f, 1f);
             topBar.anchorMax = new Vector2(1f, 1f);
@@ -366,26 +412,27 @@ namespace WW1GrandStrategy.UI
             fRt.anchoredPosition = new Vector2(12f, 0f);
             fRt.sizeDelta = new Vector2(54f, 0f);
 
-            _hudCountryName = UIBuilderHelper.CreateText(topBar, "CountryName", "Germany", 19f, UIBuilderHelper.InkDark, FontStyles.Bold);
+            _hudCountryName = UIBuilderHelper.CreateText(topBar, "CountryName", "Germany", 17f, UIBuilderHelper.InkDark, FontStyles.Bold);
+            _hudCountryName.enableAutoSizing = true;
+            _hudCountryName.fontSizeMin = 11f;
+            _hudCountryName.fontSizeMax = 17f;
+            _hudCountryName.overflowMode = TextOverflowModes.Truncate;
             _hudCountryName.rectTransform.anchorMin = new Vector2(0f, 0f);
             _hudCountryName.rectTransform.anchorMax = new Vector2(0f, 1f);
             _hudCountryName.rectTransform.pivot = new Vector2(0f, 0.5f);
-            _hudCountryName.rectTransform.anchoredPosition = new Vector2(76f, 0f);
-            _hudCountryName.rectTransform.sizeDelta = new Vector2(210f, 0f);
+            _hudCountryName.rectTransform.anchoredPosition = new Vector2(72f, 0f);
+            _hudCountryName.rectTransform.sizeDelta = new Vector2(170f, 0f);
 
-            _hudTreasuryText = CreateIconStat(topBar, "TreasuryStat", "ui_icon_gold", "1800", 300f, 160f);
-            _hudManpowerText = CreateIconStat(topBar, "ManpowerStat", "ui_icon_manpower", "45,000", 470f, 170f);
+            _hudTreasuryText = CreateIconStat(topBar, "TreasuryStat", "ui_icon_gold", "1800", 248f, 145f);
+            _hudManpowerText = CreateIconStat(topBar, "ManpowerStat", "ui_icon_manpower", "45,000", 398f, 140f);
 
-            _generalsBtn = UIBuilderHelper.CreateButton(topBar, "GeneralsRosterBtn", "GENERALS",
-                UIBuilderHelper.AccentBrass, UIBuilderHelper.InkDark, ToggleGeneralsModal, 14f);
-            var gbRt = _generalsBtn.GetComponent<RectTransform>();
-            gbRt.anchorMin = new Vector2(0f, 0.16f);
-            gbRt.anchorMax = new Vector2(0f, 0.84f);
-            gbRt.pivot = new Vector2(0f, 0.5f);
-            gbRt.anchoredPosition = new Vector2(655f, 0f);
-            gbRt.sizeDelta = new Vector2(165f, 0f);
+            _generalsBtn = CreateTopBarActionBtn(topBar, "GeneralsRosterBtn", "GENERALS", UIBuilderHelper.AccentBrass, UIBuilderHelper.InkDark, ToggleGeneralsModal, 545f, 118f);
+            CreateTopBarActionBtn(topBar, "TechTreeBtn", "TECH TREE", UIBuilderHelper.AccentOlive, UIBuilderHelper.InkLight, () => WorldMapFeatureModals.Instance?.ToggleTechModal(), 669f, 102f);
+            CreateTopBarActionBtn(topBar, "DiplomacyBtn", "DIPLOMACY", UIBuilderHelper.AccentCrimson, UIBuilderHelper.InkLight, () => WorldMapFeatureModals.Instance?.ToggleDiplomacyModal(), 777f, 112f);
+            CreateTopBarActionBtn(topBar, "ObjectivesBtn", "OBJECTIVES", UIBuilderHelper.AccentBrass, UIBuilderHelper.InkDark, () => WorldMapFeatureModals.Instance?.ToggleObjectivesModal(), 895f, 114f);
+            CreateTopBarActionBtn(topBar, "QuickSaveBtn", "SAVE", UIBuilderHelper.ParchmentDark, UIBuilderHelper.InkDark, OnQuickSaveClicked, 1015f, 68f);
+            _muteBtn = CreateTopBarActionBtn(topBar, "MuteAudioBtn", "SFX ON", UIBuilderHelper.ParchmentDark, UIBuilderHelper.InkDark, OnToggleMuteClicked, 1089f, 76f);
 
-            // Status Toast Banner di bawah Top Bar
             _statusBanner = UIBuilderHelper.CreatePanel(_gameplayRoot, "StatusBanner", UIBuilderHelper.ParchmentBg);
             _statusBanner.anchorMin = new Vector2(0.5f, 1f);
             _statusBanner.anchorMax = new Vector2(0.5f, 1f);
@@ -397,20 +444,19 @@ namespace WW1GrandStrategy.UI
             UIBuilderHelper.StretchFill(_statusBannerText.rectTransform, 8f);
             _statusBanner.gameObject.SetActive(false);
 
-            // Kalender & Kecepatan Real-Time with Pause (kanan atas)
-            _hudDateText = UIBuilderHelper.CreateText(topBar, "DateLabel", "28 Jul 1914", 19f, UIBuilderHelper.InkDark, FontStyles.Bold, TextAlignmentOptions.Right);
-            _hudDateText.rectTransform.anchorMin = new Vector2(1f, 0.5f);
-            _hudDateText.rectTransform.anchorMax = new Vector2(1f, 1f);
-            _hudDateText.rectTransform.pivot = new Vector2(1f, 1f);
-            _hudDateText.rectTransform.anchoredPosition = new Vector2(-240f, -6f);
-            _hudDateText.rectTransform.sizeDelta = new Vector2(200f, 28f);
+            _hudDateText = UIBuilderHelper.CreateText(topBar, "DateLabel", "28 Jul 1914", 16.5f, UIBuilderHelper.InkDark, FontStyles.Bold, TextAlignmentOptions.Right);
+            _hudDateText.rectTransform.anchorMin = new Vector2(1f, 0.52f);
+            _hudDateText.rectTransform.anchorMax = new Vector2(1f, 0.96f);
+            _hudDateText.rectTransform.pivot = new Vector2(1f, 0.5f);
+            _hudDateText.rectTransform.anchoredPosition = new Vector2(-246f, 0f);
+            _hudDateText.rectTransform.sizeDelta = new Vector2(215f, 0f);
 
-            _hudSpeedText = UIBuilderHelper.CreateText(topBar, "SpeedStatus", "PAUSED", 13f, UIBuilderHelper.AccentCrimson, FontStyles.Bold, TextAlignmentOptions.Right);
-            _hudSpeedText.rectTransform.anchorMin = new Vector2(1f, 0f);
-            _hudSpeedText.rectTransform.anchorMax = new Vector2(1f, 0.5f);
-            _hudSpeedText.rectTransform.pivot = new Vector2(1f, 0f);
-            _hudSpeedText.rectTransform.anchoredPosition = new Vector2(-240f, 6f);
-            _hudSpeedText.rectTransform.sizeDelta = new Vector2(200f, 22f);
+            _hudSpeedText = UIBuilderHelper.CreateText(topBar, "SpeedStatus", "PAUSED", 12.5f, UIBuilderHelper.AccentCrimson, FontStyles.Bold, TextAlignmentOptions.Right);
+            _hudSpeedText.rectTransform.anchorMin = new Vector2(1f, 0.06f);
+            _hudSpeedText.rectTransform.anchorMax = new Vector2(1f, 0.46f);
+            _hudSpeedText.rectTransform.pivot = new Vector2(1f, 0.5f);
+            _hudSpeedText.rectTransform.anchoredPosition = new Vector2(-246f, 0f);
+            _hudSpeedText.rectTransform.sizeDelta = new Vector2(215f, 0f);
 
             string[] spdLabels = { "||", "1x", "2x", "3x", "4x", "5x" };
             for (int i = 0; i < spdLabels.Length; i++)
@@ -427,7 +473,6 @@ namespace WW1GrandStrategy.UI
                 _speedButtons.Add(btn);
             }
 
-            // Bottom-Right Map Modes Bar
             var modeBar = UIBuilderHelper.CreatePanel(_gameplayRoot, "MapModeBar", UIBuilderHelper.ParchmentBg);
             modeBar.anchorMin = new Vector2(1f, 0f);
             modeBar.anchorMax = new Vector2(1f, 0f);
@@ -446,7 +491,6 @@ namespace WW1GrandStrategy.UI
             AddMapModeButton(modeBar, "Diplomacy", MapMode.Diplomacy);
             AddMapModeButton(modeBar, "Supply", MapMode.LogisticsTrade);
 
-            // Bottom-Left Province Inspector (termasuk manajemen pasukan, jenderal, dan ketertiban)
             _provincePanel = UIBuilderHelper.CreatePanel(_gameplayRoot, "ProvinceInspector", UIBuilderHelper.ParchmentBg);
             _provincePanel.anchorMin = new Vector2(0f, 0f);
             _provincePanel.anchorMax = new Vector2(0f, 0f);
@@ -486,37 +530,49 @@ namespace WW1GrandStrategy.UI
             cpRt.anchoredPosition = new Vector2(-8f, -8f);
             cpRt.sizeDelta = new Vector2(28f, 28f);
 
-            _provDetailsText = UIBuilderHelper.CreateText(_provincePanel, "ProvDetails", "", 13.5f, UIBuilderHelper.InkMuted);
-            _provDetailsText.rectTransform.anchorMin = new Vector2(0.04f, 0.36f);
+            _provDetailsText = UIBuilderHelper.CreateText(_provincePanel, "ProvDetails", "", 13f, UIBuilderHelper.InkMuted);
+            _provDetailsText.enableAutoSizing = true;
+            _provDetailsText.fontSizeMin = 9.5f;
+            _provDetailsText.fontSizeMax = 13f;
+            _provDetailsText.rectTransform.anchorMin = new Vector2(0.04f, 0.37f);
             _provDetailsText.rectTransform.anchorMax = new Vector2(0.96f, 0.76f);
             _provDetailsText.rectTransform.offsetMin = Vector2.zero;
             _provDetailsText.rectTransform.offsetMax = Vector2.zero;
 
-            // Baris Aksi 1 (Milik Sendiri): Rekrutmen Unit
             _provOwnRow1 = CreateActionRow(_provincePanel, "OwnRecruitRow", 0.20f, 0.34f);
             _recruitButtons.Clear();
-            AddRecruitBtn(_provOwnRow1, "+Inf (60g)", UnitCategory.Infantry);
-            AddRecruitBtn(_provOwnRow1, "+Cav (85g)", UnitCategory.Cavalry);
-            AddRecruitBtn(_provOwnRow1, "+Art (130g)", UnitCategory.Artillery);
-            AddRecruitBtn(_provOwnRow1, "+Tank (220g)", UnitCategory.Tank);
+            AddRecruitBtn(_provOwnRow1, "+2k Inf (90g)", UnitCategory.Infantry);
+            AddRecruitBtn(_provOwnRow1, "+1k Cav (110g)", UnitCategory.Cavalry);
+            AddRecruitBtn(_provOwnRow1, "+500 Art (150g)", UnitCategory.Artillery);
+            AddRecruitBtn(_provOwnRow1, "+200 Tank (240g)", UnitCategory.Tank);
 
-            // Baris Aksi 2 (Milik Sendiri): Gerak/Serang, Jenderal, Ketertiban
             _provOwnRow2 = CreateActionRow(_provincePanel, "OwnOpsRow", 0.04f, 0.18f);
-            _moveAttackBtn = UIBuilderHelper.CreateButton(_provOwnRow2, "MoveAttackBtn", "MOVE / ATTACK",
-                UIBuilderHelper.AccentOlive, UIBuilderHelper.InkLight, OnMoveAttackClicked, 13f);
-            UIBuilderHelper.CreateButton(_provOwnRow2, "AssignGenBtn", "GENERAL",
-                UIBuilderHelper.AccentBrass, UIBuilderHelper.InkDark, () => OpenGeneralsModalForSelected(), 13f);
-            _suppressBtn = UIBuilderHelper.CreateButton(_provOwnRow2, "SuppressBtn", "SUPPRESS (-80g)",
-                UIBuilderHelper.ParchmentDark, UIBuilderHelper.InkDark, OnSuppressUnrestClicked, 12.5f);
+            _moveAttackBtn = UIBuilderHelper.CreateButton(_provOwnRow2, "MoveAttackBtn", "MOVE / ATK",
+                UIBuilderHelper.AccentOlive, UIBuilderHelper.InkLight, OnMoveAttackClicked, 12f);
+            _fortifyBtn = UIBuilderHelper.CreateButton(_provOwnRow2, "FortifyBtn", "FORTIFY",
+                UIBuilderHelper.AccentCrimson, UIBuilderHelper.InkLight, OnFortifyClicked, 12f);
+            var assignGenBtn = UIBuilderHelper.CreateButton(_provOwnRow2, "AssignGenBtn", "GENERAL",
+                UIBuilderHelper.AccentBrass, UIBuilderHelper.InkDark, () => OpenGeneralsModalForSelected(), 12f);
+            _suppressBtn = UIBuilderHelper.CreateButton(_provOwnRow2, "SuppressBtn", "ORDER (-80g)",
+                UIBuilderHelper.ParchmentDark, UIBuilderHelper.InkDark, OnSuppressUnrestClicked, 11.5f);
+            EnableButtonAutoSize(_moveAttackBtn, 9f, 12f);
+            EnableButtonAutoSize(_fortifyBtn, 9f, 12f);
+            EnableButtonAutoSize(assignGenBtn, 9f, 12f);
+            EnableButtonAutoSize(_suppressBtn, 9f, 11.5f);
 
-            // Baris Aksi Provinsi Asing: Deklarasi Perang / Serang / Blokade Laut
             _provForeignRow = CreateActionRow(_provincePanel, "ForeignOpsRow", 0.06f, 0.24f);
             _declareWarBtn = UIBuilderHelper.CreateButton(_provForeignRow, "DeclareWarBtn", "DECLARE WAR",
-                UIBuilderHelper.AccentCrimson, UIBuilderHelper.InkLight, OnDeclareWarClicked, 14f);
-            _attackForeignBtn = UIBuilderHelper.CreateButton(_provForeignRow, "AttackForeignBtn", "ATTACK PROVINCE",
-                UIBuilderHelper.AccentCrimson, UIBuilderHelper.InkLight, OnAttackForeignProvinceClicked, 14f);
-            _blockadeBtn = UIBuilderHelper.CreateButton(_provForeignRow, "BlockadeBtn", "NAVAL BLOCKADE (-90g)",
-                UIBuilderHelper.AccentBrass, UIBuilderHelper.InkDark, OnBlockadeClicked, 12.5f);
+                UIBuilderHelper.AccentCrimson, UIBuilderHelper.InkLight, OnDeclareWarClicked, 12.5f);
+            _attackForeignBtn = UIBuilderHelper.CreateButton(_provForeignRow, "AttackForeignBtn", "ATTACK",
+                UIBuilderHelper.AccentCrimson, UIBuilderHelper.InkLight, OnAttackForeignProvinceClicked, 12.5f);
+            _scoutBtn = UIBuilderHelper.CreateButton(_provForeignRow, "ScoutBtn", "SCOUT (-40g)",
+                UIBuilderHelper.AccentOlive, UIBuilderHelper.InkLight, OnScoutProvinceClicked, 12f);
+            _blockadeBtn = UIBuilderHelper.CreateButton(_provForeignRow, "BlockadeBtn", "BLOCKADE (-90g)",
+                UIBuilderHelper.AccentBrass, UIBuilderHelper.InkDark, OnBlockadeClicked, 11.5f);
+            EnableButtonAutoSize(_declareWarBtn, 9f, 12.5f);
+            EnableButtonAutoSize(_attackForeignBtn, 9f, 12.5f);
+            EnableButtonAutoSize(_scoutBtn, 9f, 12f);
+            EnableButtonAutoSize(_blockadeBtn, 9f, 11.5f);
         }
 
         private RectTransform CreateActionRow(Transform parent, string name, float yMin, float yMax)
@@ -539,8 +595,35 @@ namespace WW1GrandStrategy.UI
         private void AddRecruitBtn(Transform parent, string label, UnitCategory category)
         {
             var btn = UIBuilderHelper.CreateButton(parent, $"Recruit_{category}", label,
-                UIBuilderHelper.ParchmentDark, UIBuilderHelper.InkDark, () => OnRecruitClicked(category), 12.5f);
+                UIBuilderHelper.ParchmentDark, UIBuilderHelper.InkDark, () => OnRecruitClicked(category), 12f);
+            EnableButtonAutoSize(btn, 9f, 12f);
             _recruitButtons.Add(btn);
+        }
+
+        private static UnityEngine.UI.Button CreateTopBarActionBtn(Transform parent, string name, string label, Color bg, Color fg,
+            System.Action onClick, float xPos, float width)
+        {
+            var btn = UIBuilderHelper.CreateButton(parent, name, label, bg, fg, onClick, 13f);
+            EnableButtonAutoSize(btn, 9.5f, 13f);
+            var rt = btn.GetComponent<RectTransform>();
+            rt.anchorMin = new Vector2(0f, 0.16f);
+            rt.anchorMax = new Vector2(0f, 0.84f);
+            rt.pivot = new Vector2(0f, 0.5f);
+            rt.anchoredPosition = new Vector2(xPos, 0f);
+            rt.sizeDelta = new Vector2(width, 0f);
+            return btn;
+        }
+
+        private static void EnableButtonAutoSize(UnityEngine.UI.Button btn, float minSize, float maxSize)
+        {
+            if (btn == null) return;
+            var lbl = btn.GetComponentInChildren<TextMeshProUGUI>();
+            if (lbl != null)
+            {
+                lbl.enableAutoSizing = true;
+                lbl.fontSizeMin = minSize;
+                lbl.fontSizeMax = maxSize;
+            }
         }
 
         private TextMeshProUGUI CreateIconStat(Transform parent, string name, string iconKey, string initialVal, float xOffset, float width)
@@ -736,7 +819,8 @@ namespace WW1GrandStrategy.UI
             bool isAtWar = world.Countries.TryGetValue(playerId, out var playerState) && playerState.AtWarWith.Contains(prov.OwnerCountryId);
 
             _provOwnerFlag.sprite = assetBank != null && owner != null ? assetBank.GetSprite(owner.ActiveFlagKey) : null;
-            _provTitleText.text = $"{prov.Data.name}\n<size=13>({owner?.DisplayName ?? prov.OwnerCountryId})</size>";
+            string ownerLabel = world.GetFormattedCountryName(prov.OwnerCountryId);
+            _provTitleText.text = $"{prov.Data.name}\n<size=12>({ownerLabel})</size>";
 
             string supplyTxt = prov.IsNavalBlockaded
                 ? "<color=#9E2A2B>NAVAL BLOCKADE</color>"
@@ -750,12 +834,25 @@ namespace WW1GrandStrategy.UI
                 ? $"<b>{gen.Name}</b> ({gen.Specialty})  |  Garrison: {ltName}"
                 : $"<b>{ltName}</b> (Garrison Leader)";
 
+            string trenchTxt = WorldStateManager.GetTrenchLabel(prov.TrenchLevel);
+            var capBuff = NationalBuffDatabase.GetByCapitalProvince(prov.Data.id);
+            string buffLine = capBuff != null ? $"\n<color=#2D6A4F><b>Capital Buff:</b> {capBuff.Title} ({capBuff.Description})</color>" : string.Empty;
+            bool scouted = world.IsProvinceScouted(prov, playerId);
+            string garrisonLine = scouted
+                ? $"Garrison: <b>{prov.Troops:N0}</b>  (Inf {prov.InfantryCount} / Cav {prov.CavalryCount} / Art {prov.ArtilleryCount} / Tank {prov.TankCount})"
+                : "Garrison: <b>???</b>  <i>(Click SCOUT to reveal enemy forces)</i>";
+            var defs = new List<string>();
+            if (prov.HasArtilleryBattery) defs.Add("ArtBattery");
+            if (prov.HasCoastalFortress) defs.Add("CoastalFort");
+            if (prov.HasObservationBalloon) defs.Add("Balloon");
+            if (prov.HasFieldHospital) defs.Add("Hospital");
+            string defTxt = defs.Count > 0 ? $"  |  Def: <b>{string.Join(", ", defs)}</b>" : string.Empty;
+
             _provDetailsText.text =
-                $"Terrain: {prov.Data.terrain}  |  Eco: {prov.Data.economy}  |  Pool: {prov.Data.manpower:N0}\n" +
-                $"Garrison: <b>{prov.Troops:N0}</b>  (Inf {prov.InfantryCount} / Cav {prov.CavalryCount} / Art {prov.ArtilleryCount} / Tank {prov.TankCount})\n" +
+                $"Terrain: {prov.Data.terrain}  |  Eco: {prov.Data.economy} (Lv {prov.EconomyLevel})  |  Trench: <b>{trenchTxt}</b>{defTxt}\n" +
+                $"{garrisonLine}\n" +
                 $"Public Order: <b>{prov.PublicOrder:+0;-0;0}</b> ({orderDelta:+0;-0;0}/mo)  |  Supply: {supplyTxt}\n" +
-                $"Cmd: {cmdLine}\n" +
-                $"Land Borders: {prov.Data.adjacent_provinces.Count}  |  Sea Lanes: {prov.Data.sea_adjacent_provinces.Count}";
+                $"Cmd: {cmdLine}{buffLine}";
 
             _provOwnRow1.gameObject.SetActive(isOwn);
             _provOwnRow2.gameObject.SetActive(isOwn);
@@ -786,6 +883,14 @@ namespace WW1GrandStrategy.UI
             {
                 _declareWarBtn.gameObject.SetActive(!isAtWar);
                 _attackForeignBtn.gameObject.SetActive(isAtWar);
+                if (_scoutBtn != null)
+                {
+                    bool alreadyScouted = world.IsProvinceScouted(prov, playerId);
+                    _scoutBtn.gameObject.SetActive(!alreadyScouted);
+                    int chance = world.CalculateScoutChance(playerId, prov);
+                    var sLbl = _scoutBtn.GetComponentInChildren<TextMeshProUGUI>();
+                    if (sLbl != null) sLbl.text = $"SCOUT {chance}% (-40g)";
+                }
                 _blockadeBtn.gameObject.SetActive(isAtWar && prov.HasPort);
             }
         }
@@ -800,6 +905,7 @@ namespace WW1GrandStrategy.UI
             UpdateSelectionModeVisibility();
             RefreshAllUI();
             MapUnitOverlay.Instance?.RefreshUnitMarkers();
+            WorldMapFeatureModals.Instance?.ShowNewGameTutorial();
         }
 
         private void UpdateSelectionModeVisibility()
@@ -829,10 +935,12 @@ namespace WW1GrandStrategy.UI
             _selectFlagImg.sprite = assetBank != null ? assetBank.GetSprite(c.ActiveFlagKey) : null;
             _selectNameText.text = c.DisplayName;
             int provCount = world.GetOwnedProvinces(c.Data.id).Count;
+            var natBuff = NationalBuffDatabase.GetByCountryId(c.Data.id);
+            string buffTxt = natBuff != null ? $"\n<color=#2D6A4F><b>Special Buff:</b> {natBuff.Title} ({natBuff.Description})</color>" : string.Empty;
             _selectDetailsText.text =
                 $"Government: {c.Data.government}  |  Faction: {c.Data.faction}\n" +
                 $"Regions: {provCount}  |  Treasury: {c.Treasury:N0}  |  Manpower: {c.Manpower:N0}\n" +
-                $"Allies: {c.AlliedWith.Count}  |  Active Wars: {c.AtWarWith.Count}";
+                $"Allies: {c.AlliedWith.Count}  |  Active Wars: {c.AtWarWith.Count}{buffTxt}";
         }
 
         private void RefreshTopBar()
@@ -891,8 +999,6 @@ namespace WW1GrandStrategy.UI
             }
         }
 
-        // ==================== PHASE 3 ACTIONS & MODALS ====================
-
         private void OnRecruitClicked(UnitCategory unit)
         {
             var prov = ProvinceLookup.Instance?.SelectedProvince;
@@ -939,6 +1045,31 @@ namespace WW1GrandStrategy.UI
             if (PublicOrderManager.Instance.SuppressUnrest(playerId, prov.Data.id))
                 ShowStatusToast($"Order restored (+{PublicOrderManager.SuppressOrderBoost}) in {prov.Data.name}.");
         }
+
+        private void OnFortifyClicked()
+        {
+            var prov = ProvinceLookup.Instance?.SelectedProvince;
+            if (prov == null) return;
+            WorldMapFeatureModals.Instance?.OpenFortifyModal(prov);
+        }
+
+        private void OnQuickSaveClicked()
+        {
+            if (CampaignSaveManager.Instance == null) return;
+            CampaignSaveManager.Instance.SaveCampaign(CampaignSaveManager.QuickSavePath, out string msg);
+            AudioManager.Instance?.PlaySfx("sfx_stamp");
+            ShowStatusToast(msg);
+        }
+
+        private void OnToggleMuteClicked()
+        {
+            if (AudioManager.Instance == null) return;
+            AudioManager.Instance.ToggleMute();
+            var lbl = _muteBtn != null ? _muteBtn.GetComponentInChildren<TextMeshProUGUI>() : null;
+            if (lbl != null) lbl.text = AudioManager.Instance.IsMuted ? "MUTED" : "SFX ON";
+        }
+
+        public void ShowExternalToast(string message) => ShowStatusToast(message);
 
         private void OnDeclareWarClicked()
         {
@@ -988,6 +1119,15 @@ namespace WW1GrandStrategy.UI
                 ArmyManager.Instance?.DeployNavalBlockade(playerId, target.Data.id);
         }
 
+        private void OnScoutProvinceClicked()
+        {
+            var target = ProvinceLookup.Instance?.SelectedProvince;
+            string playerId = GameSessionContext.Instance != null ? GameSessionContext.Instance.PlayerCountryId : "GER";
+            if (target == null || WorldStateManager.Instance == null) return;
+            WorldStateManager.Instance.ScoutProvince(playerId, target.Data.id, out string msg);
+            ShowStatusToast(msg, 5f);
+        }
+
         private void BuildGeneralsModal()
         {
             _generalsModal = UIBuilderHelper.CreatePanel(_gameplayRoot, "GeneralsModal", UIBuilderHelper.ParchmentBg);
@@ -1024,7 +1164,11 @@ namespace WW1GrandStrategy.UI
             if (_generalsModal == null) return;
             bool next = !_generalsModal.gameObject.activeSelf;
             _generalsModal.gameObject.SetActive(next);
-            if (next) RefreshGeneralsModal();
+            if (next)
+            {
+                RefreshGeneralsModal();
+                InteractiveTutorialController.Instance?.NotifyModalOpened("Generals");
+            }
         }
 
         private void OpenGeneralsModalForSelected()
@@ -1032,6 +1176,7 @@ namespace WW1GrandStrategy.UI
             if (_generalsModal == null) return;
             _generalsModal.gameObject.SetActive(true);
             RefreshGeneralsModal();
+            InteractiveTutorialController.Instance?.NotifyModalOpened("Generals");
         }
 
         private void RefreshGeneralsModal()
@@ -1135,13 +1280,25 @@ namespace WW1GrandStrategy.UI
             hdr.rectTransform.offsetMax = Vector2.zero;
 
             _battleChoiceSummary = UIBuilderHelper.CreateText(_battleChoiceModal, "Summary", "",
-                15f, UIBuilderHelper.InkDark, FontStyles.Normal, TextAlignmentOptions.Center);
-            _battleChoiceSummary.rectTransform.anchorMin = new Vector2(0.05f, 0.42f);
+                14f, UIBuilderHelper.InkDark, FontStyles.Normal, TextAlignmentOptions.Center);
+            _battleChoiceSummary.enableAutoSizing = true;
+            _battleChoiceSummary.fontSizeMin = 10f;
+            _battleChoiceSummary.fontSizeMax = 14.5f;
+            _battleChoiceSummary.rectTransform.anchorMin = new Vector2(0.05f, 0.48f);
             _battleChoiceSummary.rectTransform.anchorMax = new Vector2(0.95f, 0.80f);
             _battleChoiceSummary.rectTransform.offsetMin = Vector2.zero;
             _battleChoiceSummary.rectTransform.offsetMax = Vector2.zero;
 
-            var ratioRow = CreateActionRow(_battleChoiceModal, "CommitRatioRow", 0.26f, 0.39f);
+            _reinforceToggleBtn = UIBuilderHelper.CreateButton(_battleChoiceModal, "ReinforceToggleBtn", "REINFORCEMENTS: OFF",
+                UIBuilderHelper.AccentOlive, UIBuilderHelper.InkLight, OnToggleReinforcementsClicked, 12.5f);
+            EnableButtonAutoSize(_reinforceToggleBtn, 9.5f, 12.5f);
+            var rfRt = _reinforceToggleBtn.GetComponent<RectTransform>();
+            rfRt.anchorMin = new Vector2(0.05f, 0.36f);
+            rfRt.anchorMax = new Vector2(0.95f, 0.46f);
+            rfRt.offsetMin = Vector2.zero;
+            rfRt.offsetMax = Vector2.zero;
+
+            var ratioRow = CreateActionRow(_battleChoiceModal, "CommitRatioRow", 0.22f, 0.34f);
             _commitRatioButtons.Clear();
             float[] ratios = { 0.50f, 0.75f, 0.92f };
             string[] rLabels = { "SEND 50%", "SEND 75%", "ALL AVAILABLE" };
@@ -1149,17 +1306,22 @@ namespace WW1GrandStrategy.UI
             {
                 float r = ratios[i];
                 var rb = UIBuilderHelper.CreateButton(ratioRow, $"Ratio_{i}", rLabels[i],
-                    UIBuilderHelper.ParchmentDark, UIBuilderHelper.InkDark, () => SetCommitRatio(r), 13f);
+                    UIBuilderHelper.ParchmentDark, UIBuilderHelper.InkDark, () => SetCommitRatio(r), 12.5f);
+                EnableButtonAutoSize(rb, 9.5f, 12.5f);
                 _commitRatioButtons.Add(rb);
             }
 
-            var cmdRow = CreateActionRow(_battleChoiceModal, "BattleCommandRow", 0.06f, 0.22f);
-            UIBuilderHelper.CreateButton(cmdRow, "TacticalBtn", "2D TACTICAL CLASH",
-                UIBuilderHelper.AccentCrimson, UIBuilderHelper.InkLight, () => ConfirmLaunchBattle(true), 14f);
+            var cmdRow = CreateActionRow(_battleChoiceModal, "BattleCommandRow", 0.05f, 0.19f);
+            UIBuilderHelper.CreateButton(cmdRow, "TacticalBtn", "2D TRENCH BATTLE",
+                UIBuilderHelper.AccentCrimson, UIBuilderHelper.InkLight, () => ConfirmLaunchBattle(true), 13.5f);
             UIBuilderHelper.CreateButton(cmdRow, "AutoResolveBtn", "AUTO-RESOLVE",
-                UIBuilderHelper.AccentOlive, UIBuilderHelper.InkLight, () => ConfirmLaunchBattle(false), 14f);
+                UIBuilderHelper.AccentOlive, UIBuilderHelper.InkLight, () => ConfirmLaunchBattle(false), 13.5f);
             UIBuilderHelper.CreateButton(cmdRow, "CancelBattleBtn", "CANCEL",
-                UIBuilderHelper.ParchmentDark, UIBuilderHelper.InkDark, () => _battleChoiceModal.gameObject.SetActive(false), 14f);
+                UIBuilderHelper.ParchmentDark, UIBuilderHelper.InkDark, () =>
+                {
+                    _battleChoiceModal.gameObject.SetActive(false);
+                    MapUnitOverlay.Instance?.ClearReinforcementLines();
+                }, 13.5f);
         }
 
         private void OpenBattleChoiceModal(ProvinceRuntimeState from, ProvinceRuntimeState target)
@@ -1167,7 +1329,31 @@ namespace WW1GrandStrategy.UI
             _pendingAttackFrom = from;
             _pendingAttackTarget = target;
             _pendingTroopCommitRatio = 0.75f;
+
+            _pendingReinforcers.Clear();
+            var world = WorldStateManager.Instance;
+            if (world != null && from != null && target != null)
+            {
+                foreach (var adjId in target.Data.adjacent_provinces)
+                {
+                    if (adjId == from.Data.id) continue;
+                    if (world.Provinces.TryGetValue(adjId, out var adj) &&
+                        adj.OwnerCountryId == from.OwnerCountryId &&
+                        adj.Troops > 300)
+                    {
+                        _pendingReinforcers.Add(adj);
+                    }
+                }
+            }
+            _includeReinforcements = _pendingReinforcers.Count > 0;
             _battleChoiceModal.gameObject.SetActive(true);
+            RefreshBattleChoiceModal();
+        }
+
+        private void OnToggleReinforcementsClicked()
+        {
+            if (_pendingReinforcers.Count == 0) return;
+            _includeReinforcements = !_includeReinforcements;
             RefreshBattleChoiceModal();
         }
 
@@ -1177,22 +1363,65 @@ namespace WW1GrandStrategy.UI
             RefreshBattleChoiceModal();
         }
 
+        private int ComputeReinforcementTroopTotal()
+        {
+            if (!_includeReinforcements || _pendingReinforcers.Count == 0) return 0;
+            int total = 0;
+            foreach (var r in _pendingReinforcers)
+                total += Mathf.Max(0, Mathf.RoundToInt(r.Troops * 0.50f));
+            return total;
+        }
+
         private void RefreshBattleChoiceModal()
         {
             if (_pendingAttackFrom == null || _pendingAttackTarget == null) return;
 
             int maxSend = Mathf.Max(50, _pendingAttackFrom.Troops - 100);
             int sendTroops = Mathf.Clamp(Mathf.RoundToInt(_pendingAttackFrom.Troops * _pendingTroopCommitRatio), 50, maxSend);
+            int reinTroops = ComputeReinforcementTroopTotal();
+
+            if (_includeReinforcements && _pendingReinforcers.Count > 0)
+                MapUnitOverlay.Instance?.ShowReinforcementLines(_pendingAttackTarget, _pendingReinforcers);
+            else
+                MapUnitOverlay.Instance?.ClearReinforcementLines();
 
             var atkGen = GeneralManager.Instance?.GetGeneralInProvince(_pendingAttackFrom.Data.id);
             var defGen = GeneralManager.Instance?.GetGeneralInProvince(_pendingAttackTarget.Data.id);
             string atkCmd = atkGen?.Name ?? (!string.IsNullOrEmpty(_pendingAttackFrom.GarrisonCommander) ? _pendingAttackFrom.GarrisonCommander : "Lieutenant");
             string defCmd = defGen?.Name ?? (!string.IsNullOrEmpty(_pendingAttackTarget.GarrisonCommander) ? _pendingAttackTarget.GarrisonCommander : "Lieutenant");
 
+            string playerId = GameSessionContext.Instance != null ? GameSessionContext.Instance.PlayerCountryId : "GER";
+            bool scouted = WorldStateManager.Instance != null && WorldStateManager.Instance.IsProvinceScouted(_pendingAttackTarget, playerId);
+            string foeTroopTxt = scouted ? $"<b>{_pendingAttackTarget.Troops:N0}</b> troops" : "<b>???</b> (Unscouted)";
+            string reinNote = reinTroops > 0 ? $"  <color=#2D6A4F>(+{reinTroops:N0} Reinforcements!)</color>" : "";
+
             _battleChoiceSummary.text =
                 $"<b>{_pendingAttackFrom.Data.name}</b>  ->  <b>{_pendingAttackTarget.Data.name}</b> ({_pendingAttackTarget.Data.terrain})\n\n" +
-                $"Attacking Force: <b>{sendTroops:N0}</b> troops  (Cmd: {atkCmd})\n" +
-                $"Enemy Garrison: <b>{_pendingAttackTarget.Troops:N0}</b> troops  (Cmd: {defCmd})";
+                $"Attacking Force: <b>{sendTroops:N0}</b>{reinNote}  (Cmd: {atkCmd})\n" +
+                $"Enemy Garrison: {foeTroopTxt}  (Cmd: {defCmd})";
+
+            if (_reinforceToggleBtn != null)
+            {
+                _reinforceToggleBtn.interactable = _pendingReinforcers.Count > 0;
+                var rImg = _reinforceToggleBtn.GetComponent<UnityEngine.UI.Image>();
+                var rLbl = _reinforceToggleBtn.GetComponentInChildren<TextMeshProUGUI>();
+                if (_pendingReinforcers.Count == 0)
+                {
+                    if (rImg != null) rImg.color = new Color(0.72f, 0.68f, 0.60f, 0.7f);
+                    if (rLbl != null) rLbl.text = "NO ADJACENT GARRISONS AVAILABLE TO REINFORCE";
+                }
+                else
+                {
+                    if (rImg != null) rImg.color = _includeReinforcements ? UIBuilderHelper.AccentOlive : UIBuilderHelper.ParchmentDark;
+                    if (rLbl != null)
+                    {
+                        rLbl.color = _includeReinforcements ? UIBuilderHelper.InkLight : UIBuilderHelper.InkDark;
+                        rLbl.text = _includeReinforcements
+                            ? $"GREEN REINFORCE LINES ON: +{_pendingReinforcers.Count} Neighbor(s) (+{reinTroops:N0} troops)"
+                            : $"REINFORCEMENTS OFF (Click to call {_pendingReinforcers.Count} neighbor garrison)";
+                    }
+                }
+            }
 
             float[] ratios = { 0.50f, 0.75f, 0.92f };
             for (int i = 0; i < _commitRatioButtons.Count && i < ratios.Length; i++)
@@ -1210,9 +1439,24 @@ namespace WW1GrandStrategy.UI
             int maxSend = Mathf.Max(50, _pendingAttackFrom.Troops - 100);
             int sendTroops = Mathf.Clamp(Mathf.RoundToInt(_pendingAttackFrom.Troops * _pendingTroopCommitRatio), 50, maxSend);
 
+            if (_includeReinforcements && _pendingReinforcers.Count > 0)
+            {
+                foreach (var r in _pendingReinforcers)
+                {
+                    int take = Mathf.Max(0, Mathf.RoundToInt(r.Troops * 0.50f));
+                    if (take > 0)
+                    {
+                        var slice = r.ExtractTroopSlice(take);
+                        _pendingAttackFrom.AddTroopSlice(slice);
+                        sendTroops += slice.Total;
+                    }
+                }
+            }
+
             var from = _pendingAttackFrom;
             var target = _pendingAttackTarget;
             _battleChoiceModal.gameObject.SetActive(false);
+            MapUnitOverlay.Instance?.ClearReinforcementLines();
 
             ArmyManager.Instance?.LaunchAttack(from.Data.id, target.Data.id, sendTroops, useTacticalClash);
         }

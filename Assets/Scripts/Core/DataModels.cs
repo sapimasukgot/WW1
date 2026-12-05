@@ -3,11 +3,6 @@ using System.Collections.Generic;
 
 namespace WW1GrandStrategy.Core
 {
-    // =========================================================================
-    // DATA MODELS (SERIALIZABLE DTOs)
-    // Seluruh kelas di file ini memakai [Serializable] agar bisa dibaca langsung
-    // oleh UnityEngine.JsonUtility dan mudah dimodifikasi lewat folder Mods/.
-    // =========================================================================
 
     [Serializable]
     public class CountriesDatabase
@@ -49,8 +44,7 @@ namespace WW1GrandStrategy.Core
     [Serializable]
     public class AlliancePairWrapper
     {
-        // Catatan: JsonUtility tidak membaca array-of-arrays mentah,
-        // sehingga saat perlu atau lewat Mod loader, struktur ini siap dipakai.
+
         public string country_a;
         public string country_b;
     }

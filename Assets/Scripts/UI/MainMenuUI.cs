@@ -8,11 +8,7 @@ using WW1GrandStrategy.Modding;
 
 namespace WW1GrandStrategy.UI
 {
-    /// <summary>
-    /// Pengontrol Main Menu bergaya Vintage 1914 lengkap dengan Tab "Mods":
-    /// - Mod Manager (Enable/Disable, Reload Mods, Open Mods Folder, Create Template)
-    /// - In-Game Code & Data JSON Editor
-    /// </summary>
+
     public class MainMenuUI : MonoBehaviour
     {
         [SerializeField] private Canvas rootCanvas;
@@ -47,11 +43,9 @@ namespace WW1GrandStrategy.UI
         {
             var root = rootCanvas.transform;
 
-            // Latar belakang meja peta militer klasik
             var bg = UIBuilderHelper.CreatePanel(root, "Backdrop", new Color(0.18f, 0.15f, 0.12f, 1f), false);
             UIBuilderHelper.StretchFill(bg);
 
-            // Header Judul Game
             var header = UIBuilderHelper.CreatePanel(root, "HeaderBar", UIBuilderHelper.ParchmentDark);
             header.anchorMin = new Vector2(0f, 1f);
             header.anchorMax = new Vector2(1f, 1f);
@@ -82,19 +76,40 @@ namespace WW1GrandStrategy.UI
             _homePanel = UIBuilderHelper.CreatePanel(root, "HomePanel", UIBuilderHelper.ParchmentBg);
             _homePanel.anchorMin = new Vector2(0.5f, 0.5f);
             _homePanel.anchorMax = new Vector2(0.5f, 0.5f);
-            _homePanel.sizeDelta = new Vector2(520f, 440f);
+            _homePanel.sizeDelta = new Vector2(560f, 0f);
             _homePanel.anchoredPosition = new Vector2(0f, -24f);
 
+            var csf = _homePanel.gameObject.AddComponent<UnityEngine.UI.ContentSizeFitter>();
+            csf.horizontalFit = UnityEngine.UI.ContentSizeFitter.FitMode.Unconstrained;
+            csf.verticalFit = UnityEngine.UI.ContentSizeFitter.FitMode.PreferredSize;
+
             var vlg = _homePanel.gameObject.AddComponent<UnityEngine.UI.VerticalLayoutGroup>();
-            vlg.padding = new RectOffset(36, 36, 36, 36);
-            vlg.spacing = 18f;
+            vlg.padding = new RectOffset(36, 36, 28, 28);
+            vlg.spacing = 14f;
             vlg.childControlWidth = true;
             vlg.childControlHeight = false;
             vlg.childForceExpandWidth = true;
+            vlg.childForceExpandHeight = false;
 
             var cardTitle = UIBuilderHelper.CreateText(_homePanel, "MenuHeading", "MAIN CAMPAIGN (JULY 28, 1914)",
                 22f, UIBuilderHelper.InkDark, FontStyles.Bold, TextAlignmentOptions.Center);
-            cardTitle.gameObject.AddComponent<UnityEngine.UI.LayoutElement>().preferredHeight = 40f;
+            cardTitle.gameObject.AddComponent<UnityEngine.UI.LayoutElement>().preferredHeight = 38f;
+
+            string latestSave = CampaignSaveManager.GetLatestSavePath();
+            if (!string.IsNullOrEmpty(latestSave))
+            {
+                var contBtn = UIBuilderHelper.CreateButton(_homePanel, "ContinueCampaignBtn", "CONTINUE SAVED CAMPAIGN",
+                    UIBuilderHelper.AccentBrass, UIBuilderHelper.InkDark, () =>
+                    {
+                        if (GameSessionContext.Instance != null)
+                        {
+                            GameSessionContext.Instance.ResetForNewCampaign();
+                            GameSessionContext.Instance.PendingLoadSavePath = latestSave;
+                        }
+                        SceneManager.LoadScene("WorldMap");
+                    }, 19f);
+                contBtn.gameObject.AddComponent<UnityEngine.UI.LayoutElement>().preferredHeight = 58f;
+            }
 
             var startBtn = UIBuilderHelper.CreateButton(_homePanel, "StartCampaignBtn", "NEW CAMPAIGN (WORLD MAP)",
                 UIBuilderHelper.AccentCrimson, UIBuilderHelper.InkLight, OnStartCampaignClicked, 20f);
@@ -122,7 +137,6 @@ namespace WW1GrandStrategy.UI
             _modsPanel.offsetMin = Vector2.zero;
             _modsPanel.offsetMax = Vector2.zero;
 
-            // Left column: Mod Manager List + Controls
             var leftCol = UIBuilderHelper.CreatePanel(_modsPanel, "ModListColumn", UIBuilderHelper.ParchmentDark);
             leftCol.anchorMin = new Vector2(0f, 0f);
             leftCol.anchorMax = new Vector2(0.36f, 1f);
@@ -142,7 +156,6 @@ namespace WW1GrandStrategy.UI
             scrollRt.offsetMin = new Vector2(12f, 8f);
             scrollRt.offsetMax = new Vector2(-12f, -4f);
 
-            // Create New Mod input + buttons
             _newModNameField = CreateInputField(leftCol, "NewModNameInput", "Nama mod baru...", false);
             var nmRt = _newModNameField.GetComponent<RectTransform>();
             nmRt.anchorMin = new Vector2(0f, 0.25f);
@@ -178,7 +191,6 @@ namespace WW1GrandStrategy.UI
             backBtn.GetComponent<RectTransform>().offsetMin = new Vector2(12f, 4f);
             backBtn.GetComponent<RectTransform>().offsetMax = new Vector2(-12f, -2f);
 
-            // Right column: In-Game JSON Code & Data Editor
             var rightCol = UIBuilderHelper.CreatePanel(_modsPanel, "EditorColumn", UIBuilderHelper.ParchmentDark);
             rightCol.anchorMin = new Vector2(0.37f, 0f);
             rightCol.anchorMax = new Vector2(1f, 1f);

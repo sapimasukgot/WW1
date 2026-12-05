@@ -12,10 +12,6 @@ namespace WW1GrandStrategy.Simulation
         Tank
     }
 
-    /// <summary>
-    /// Menangani perekrutan pasukan, pergerakan antar-provinsi (darat & laut),
-    /// pemasangan blokade laut pada pelabuhan musuh, serta pemicu pertempuran.
-    /// </summary>
     public class ArmyManager : MonoBehaviour
     {
         public static ArmyManager Instance { get; private set; }
@@ -46,27 +42,27 @@ namespace WW1GrandStrategy.Simulation
             switch (unit)
             {
                 case UnitCategory.Cavalry:
-                    goldCost = 85;
-                    manpowerCost = 350;
-                    headcount = 350;
+                    goldCost = 110;
+                    manpowerCost = 1000;
+                    headcount = 1000;
                     requiredTech = string.Empty;
                     break;
                 case UnitCategory.Artillery:
-                    goldCost = 130;
-                    manpowerCost = 250;
-                    headcount = 250;
+                    goldCost = 150;
+                    manpowerCost = 500;
+                    headcount = 500;
                     requiredTech = "heavy_howitzers";
                     break;
                 case UnitCategory.Tank:
-                    goldCost = 220;
-                    manpowerCost = 150;
-                    headcount = 150;
+                    goldCost = 240;
+                    manpowerCost = 200;
+                    headcount = 200;
                     requiredTech = "armored_tank";
                     break;
                 default:
-                    goldCost = 60;
-                    manpowerCost = 500;
-                    headcount = 500;
+                    goldCost = 90;
+                    manpowerCost = 2000;
+                    headcount = 2000;
                     requiredTech = string.Empty;
                     break;
             }
@@ -95,7 +91,7 @@ namespace WW1GrandStrategy.Simulation
 
             if (!string.IsNullOrEmpty(reqTech) && !c.UnlockedTechs.Contains(reqTech))
             {
-                // Artileri dasar juga boleh dibuka oleh Quick-Firing Field Artillery (field_artillery_75)
+
                 if (!(unit == UnitCategory.Artillery && c.UnlockedTechs.Contains("field_artillery_75")))
                 {
                     reason = $"Requires technology: {reqTech}.";
@@ -226,7 +222,6 @@ namespace WW1GrandStrategy.Simulation
             var movedSlice = from.ExtractTroopSlice(movable);
             to.AddTroopSlice(movedSlice);
 
-            // Jika jenderal berada di provinsi asal dan mayoritas pasukan dipindahkan, pindahkan jenderal jika tujuan kosong.
             if (!string.IsNullOrEmpty(from.AssignedGeneralId) &&
                 string.IsNullOrEmpty(to.AssignedGeneralId) &&
                 movable >= from.Troops)
@@ -256,6 +251,11 @@ namespace WW1GrandStrategy.Simulation
             if (!world.Countries.TryGetValue(countryId, out var actor) || !actor.AtWarWith.Contains(target.OwnerCountryId))
             {
                 reason = "Must be at war with the province owner.";
+                return false;
+            }
+            if (target.HasCoastalFortress)
+            {
+                reason = "Port is protected by a Coastal Fortress — cannot blockade!";
                 return false;
             }
             if (target.IsNavalBlockaded)

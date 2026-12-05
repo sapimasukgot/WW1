@@ -5,11 +5,7 @@ using TMPro;
 
 namespace WW1GrandStrategy.Map
 {
-    /// <summary>
-    /// Kamera strategi PC:
-    /// - Panning: Hold Klik Kiri (drag), Middle/Right Mouse Drag, WASD / Arrow Keys, dan Edge-Scroll opsional.
-    /// - Zoom: Mouse Scroll Wheel responsif dan terkunci di batas peta dunia.
-    /// </summary>
+
     [RequireComponent(typeof(Camera))]
     public class MapCameraController : MonoBehaviour
     {
@@ -123,7 +119,7 @@ namespace WW1GrandStrategy.Map
             {
                 _pointerPressed = true;
                 _isLeftDragCandidate = leftDown && !altDown;
-                _isDragging = altDown; // Middle/right langsung drag; left tunggu melewati threshold klik
+                _isDragging = altDown;
                 _pressScreenPos = mouse.position.ReadValue();
                 _prevScreenPos = _pressScreenPos;
             }

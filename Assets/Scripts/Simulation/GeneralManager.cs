@@ -5,17 +5,14 @@ using WW1GrandStrategy.Core;
 
 namespace WW1GrandStrategy.Simulation
 {
-    /// <summary>
-    /// Status runtime seorang komandan/jenderal di kampanye 1914.
-    /// Mencakup jenderal historis (generals.json) maupun hasil promosi dinamis (name_pools.json).
-    /// </summary>
+
     public class GeneralRuntimeState
     {
         public string Id;
         public string Name;
         public string CountryId;
         public string Role;
-        public string Specialty; // Offensive, Defensive, Spy
+        public string Specialty;
         public int AttackBonus;
         public int DefenseBonus;
         public int SpyBonus;
@@ -29,10 +26,6 @@ namespace WW1GrandStrategy.Simulation
         public bool IsProcedural;
     }
 
-    /// <summary>
-    /// Mengelola penugasan jenderal ke provinsi/pasukan serta promosi prajurit baru
-    /// setiap 10 pertempuran berdasarkan kolam nama demografis (name_pools.json).
-    /// </summary>
     public class GeneralManager : MonoBehaviour
     {
         public static GeneralManager Instance { get; private set; }
@@ -161,7 +154,6 @@ namespace WW1GrandStrategy.Simulation
             if (!world.Provinces.TryGetValue(provinceId, out var targetProv)) return false;
             if (targetProv.OwnerCountryId != gen.CountryId) return false;
 
-            // Lepaskan jenderal dari provinsi lamanya terlebih dahulu.
             if (!string.IsNullOrEmpty(gen.AssignedProvinceId) &&
                 world.Provinces.TryGetValue(gen.AssignedProvinceId, out var prevProv) &&
                 prevProv.AssignedGeneralId == gen.Id)
@@ -169,7 +161,6 @@ namespace WW1GrandStrategy.Simulation
                 prevProv.AssignedGeneralId = string.Empty;
             }
 
-            // Jika provinsi tujuan sudah dijaga jenderal lain, kembalikan ke cadangan.
             if (!string.IsNullOrEmpty(targetProv.AssignedGeneralId) &&
                 Generals.TryGetValue(targetProv.AssignedGeneralId, out var displaced))
             {
@@ -316,9 +307,6 @@ namespace WW1GrandStrategy.Simulation
             return $"{fn} {ln}";
         }
 
-        /// <summary>
-        /// Menghasilkan pangkat Letnan sesuai bahasa negara/daerah + nama lokal prajurit pemimpin garnisun.
-        /// </summary>
         public string GenerateLocalizedLieutenant(string countryId, string provinceId)
         {
             var (rankTitle, personName) = BuildLocalizedNameAndRank(countryId, provinceId);
@@ -329,7 +317,6 @@ namespace WW1GrandStrategy.Simulation
         {
             string pid = provinceId ?? string.Empty;
 
-            // Cek wilayah sub-etnis historis (Finlandia, Polandia, Hungaria, Bohemia, Balkan, Levant)
             if (countryId == "RUS")
             {
                 if (pid.Contains("finland"))

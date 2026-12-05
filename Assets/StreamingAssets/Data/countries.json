@@ -12,7 +12,7 @@
       "map_color_hex": "#3E4C5E",
       "capital_province_id": "brandenburg",
       "starting_treasury": 1800,
-      "starting_manpower": 45000,
+      "starting_manpower": 3609000,
       "starting_techs": [
         "bolt_action_rifles",
         "heavy_howitzers",
@@ -32,7 +32,7 @@
       "map_color_hex": "#E0AD36",
       "capital_province_id": "lower_austria",
       "starting_treasury": 1200,
-      "starting_manpower": 32000,
+      "starting_manpower": 2556000,
       "starting_techs": [
         "bolt_action_rifles",
         "heavy_howitzers"
@@ -51,7 +51,7 @@
       "map_color_hex": "#6B9934",
       "capital_province_id": "constantinople",
       "starting_treasury": 750,
-      "starting_manpower": 22000,
+      "starting_manpower": 650000,
       "starting_techs": [
         "bolt_action_rifles"
       ],
@@ -69,7 +69,7 @@
       "map_color_hex": "#208242",
       "capital_province_id": "st_petersburg",
       "starting_treasury": 1500,
-      "starting_manpower": 65000,
+      "starting_manpower": 4620000,
       "starting_techs": [
         "bolt_action_rifles",
         "cossack_cavalry"
@@ -88,7 +88,7 @@
       "map_color_hex": "#2463B8",
       "capital_province_id": "ile_de_france",
       "starting_treasury": 1750,
-      "starting_manpower": 40000,
+      "starting_manpower": 3107000,
       "starting_techs": [
         "bolt_action_rifles",
         "field_artillery_75"
@@ -107,7 +107,7 @@
       "map_color_hex": "#CC2E36",
       "capital_province_id": "london",
       "starting_treasury": 2600,
-      "starting_manpower": 30000,
+      "starting_manpower": 1400000,
       "starting_techs": [
         "bolt_action_rifles",
         "dreadnought_doctrine",
@@ -127,7 +127,7 @@
       "map_color_hex": "#D95B43",
       "capital_province_id": "delhi",
       "starting_treasury": 900,
-      "starting_manpower": 35000,
+      "starting_manpower": 1100000,
       "starting_techs": [
         "bolt_action_rifles"
       ],
@@ -145,7 +145,7 @@
       "map_color_hex": "#E05A5A",
       "capital_province_id": "ontario",
       "starting_treasury": 700,
-      "starting_manpower": 12000,
+      "starting_manpower": 560000,
       "starting_techs": [
         "bolt_action_rifles"
       ],
@@ -163,7 +163,7 @@
       "map_color_hex": "#C94D65",
       "capital_province_id": "new_south_wales",
       "starting_treasury": 650,
-      "starting_manpower": 10000,
+      "starting_manpower": 368000,
       "starting_techs": [
         "bolt_action_rifles"
       ],
@@ -181,7 +181,7 @@
       "map_color_hex": "#A63A50",
       "capital_province_id": "north_island",
       "starting_treasury": 350,
-      "starting_manpower": 5000,
+      "starting_manpower": 100000,
       "starting_techs": [
         "bolt_action_rifles"
       ],
@@ -199,7 +199,7 @@
       "map_color_hex": "#D46B48",
       "capital_province_id": "cape_colony",
       "starting_treasury": 500,
-      "starting_manpower": 8000,
+      "starting_manpower": 110000,
       "starting_techs": [
         "bolt_action_rifles"
       ],
@@ -217,7 +217,7 @@
       "map_color_hex": "#7E46AD",
       "capital_province_id": "belgrade",
       "starting_treasury": 420,
-      "starting_manpower": 14000,
+      "starting_manpower": 350000,
       "starting_techs": [
         "bolt_action_rifles"
       ],
@@ -235,7 +235,7 @@
       "map_color_hex": "#5882A8",
       "capital_province_id": "montenegro",
       "starting_treasury": 160,
-      "starting_manpower": 4000,
+      "starting_manpower": 15000,
       "starting_techs": [
         "bolt_action_rifles"
       ],
@@ -253,7 +253,7 @@
       "map_color_hex": "#E5C02B",
       "capital_province_id": "flanders_brabant",
       "starting_treasury": 850,
-      "starting_manpower": 12000,
+      "starting_manpower": 150000,
       "starting_techs": [
         "bolt_action_rifles"
       ],
@@ -271,7 +271,7 @@
       "map_color_hex": "#36A849",
       "capital_province_id": "lazio",
       "starting_treasury": 1150,
-      "starting_manpower": 28000,
+      "starting_manpower": 906000,
       "starting_techs": [
         "bolt_action_rifles"
       ],
@@ -289,7 +289,7 @@
       "map_color_hex": "#D43B5F",
       "capital_province_id": "kanto",
       "starting_treasury": 1200,
-      "starting_manpower": 26000,
+      "starting_manpower": 494000,
       "starting_techs": [
         "bolt_action_rifles",
         "dreadnought_doctrine"
@@ -308,7 +308,7 @@
       "map_color_hex": "#2A6DB0",
       "capital_province_id": "mid_atlantic",
       "starting_treasury": 3000,
-      "starting_manpower": 30000,
+      "starting_manpower": 1200000,
       "starting_techs": [
         "bolt_action_rifles",
         "railway_mobilization",
@@ -328,7 +328,7 @@
       "map_color_hex": "#DB9626",
       "capital_province_id": "zhili",
       "starting_treasury": 850,
-      "starting_manpower": 42000,
+      "starting_manpower": 1500000,
       "starting_techs": [],
       "puppet_master_id": "",
       "is_playable": true,
@@ -344,7 +344,7 @@
       "map_color_hex": "#E0B822",
       "capital_province_id": "castile",
       "starting_treasury": 700,
-      "starting_manpower": 16000,
+      "starting_manpower": 200000,
       "starting_techs": [
         "bolt_action_rifles"
       ],
@@ -362,7 +362,7 @@
       "map_color_hex": "#2E7D4F",
       "capital_province_id": "lisbon",
       "starting_treasury": 520,
-      "starting_manpower": 11000,
+      "starting_manpower": 60000,
       "starting_techs": [
         "bolt_action_rifles"
       ],
@@ -380,7 +380,7 @@
       "map_color_hex": "#DE7626",
       "capital_province_id": "holland",
       "starting_treasury": 950,
-      "starting_manpower": 13000,
+      "starting_manpower": 220000,
       "starting_techs": [
         "bolt_action_rifles"
       ],
@@ -398,7 +398,7 @@
       "map_color_hex": "#C73838",
       "capital_province_id": "switzerland",
       "starting_treasury": 750,
-      "starting_manpower": 9000,
+      "starting_manpower": 180000,
       "starting_techs": [
         "bolt_action_rifles"
       ],
@@ -416,7 +416,7 @@
       "map_color_hex": "#A63A4B",
       "capital_province_id": "zealand",
       "starting_treasury": 450,
-      "starting_manpower": 6000,
+      "starting_manpower": 75000,
       "starting_techs": [
         "bolt_action_rifles"
       ],
@@ -434,7 +434,7 @@
       "map_color_hex": "#78517A",
       "capital_province_id": "christiania",
       "starting_treasury": 480,
-      "starting_manpower": 7000,
+      "starting_manpower": 80000,
       "starting_techs": [
         "bolt_action_rifles"
       ],
@@ -452,7 +452,7 @@
       "map_color_hex": "#356BA6",
       "capital_province_id": "svealand",
       "starting_treasury": 620,
-      "starting_manpower": 11000,
+      "starting_manpower": 180000,
       "starting_techs": [
         "bolt_action_rifles"
       ],
@@ -470,7 +470,7 @@
       "map_color_hex": "#A6583C",
       "capital_province_id": "wallachia",
       "starting_treasury": 540,
-      "starting_manpower": 14000,
+      "starting_manpower": 460000,
       "starting_techs": [
         "bolt_action_rifles"
       ],
@@ -488,7 +488,7 @@
       "map_color_hex": "#3D8C5C",
       "capital_province_id": "sofia",
       "starting_treasury": 490,
-      "starting_manpower": 13000,
+      "starting_manpower": 520000,
       "starting_techs": [
         "bolt_action_rifles"
       ],
@@ -506,7 +506,7 @@
       "map_color_hex": "#3889D1",
       "capital_province_id": "attica",
       "starting_treasury": 460,
-      "starting_manpower": 11000,
+      "starting_manpower": 150000,
       "starting_techs": [
         "bolt_action_rifles"
       ],
@@ -524,7 +524,7 @@
       "map_color_hex": "#8F2D36",
       "capital_province_id": "albania",
       "starting_treasury": 180,
-      "starting_manpower": 4000,
+      "starting_manpower": 20000,
       "starting_techs": [],
       "puppet_master_id": "",
       "is_playable": true,
@@ -540,7 +540,7 @@
       "map_color_hex": "#69A8C7",
       "capital_province_id": "luxembourg",
       "starting_treasury": 200,
-      "starting_manpower": 2000,
+      "starting_manpower": 4000,
       "starting_techs": [],
       "puppet_master_id": "",
       "is_playable": true,
@@ -556,7 +556,7 @@
       "map_color_hex": "#468C8A",
       "capital_province_id": "tehran",
       "starting_treasury": 420,
-      "starting_manpower": 12000,
+      "starting_manpower": 90000,
       "starting_techs": [],
       "puppet_master_id": "",
       "is_playable": true,
@@ -572,7 +572,7 @@
       "map_color_hex": "#4F7048",
       "capital_province_id": "kabul",
       "starting_treasury": 260,
-      "starting_manpower": 9000,
+      "starting_manpower": 80000,
       "starting_techs": [],
       "puppet_master_id": "",
       "is_playable": true,
@@ -588,7 +588,7 @@
       "map_color_hex": "#854B82",
       "capital_province_id": "bangkok",
       "starting_treasury": 400,
-      "starting_manpower": 10000,
+      "starting_manpower": 75000,
       "starting_techs": [
         "bolt_action_rifles"
       ],
@@ -606,7 +606,7 @@
       "map_color_hex": "#4B78A6",
       "capital_province_id": "urga",
       "starting_treasury": 220,
-      "starting_manpower": 7000,
+      "starting_manpower": 30000,
       "starting_techs": [
         "cossack_cavalry"
       ],
@@ -624,7 +624,7 @@
       "map_color_hex": "#2A8548",
       "capital_province_id": "nejd",
       "starting_treasury": 240,
-      "starting_manpower": 8000,
+      "starting_manpower": 55000,
       "starting_techs": [],
       "puppet_master_id": "",
       "is_playable": true,
@@ -640,7 +640,7 @@
       "map_color_hex": "#529C38",
       "capital_province_id": "addis_ababa",
       "starting_treasury": 320,
-      "starting_manpower": 14000,
+      "starting_manpower": 110000,
       "starting_techs": [],
       "puppet_master_id": "",
       "is_playable": true,
@@ -656,7 +656,7 @@
       "map_color_hex": "#4B72A8",
       "capital_province_id": "liberia",
       "starting_treasury": 160,
-      "starting_manpower": 3000,
+      "starting_manpower": 10000,
       "starting_techs": [],
       "puppet_master_id": "",
       "is_playable": true,
@@ -672,7 +672,7 @@
       "map_color_hex": "#369457",
       "capital_province_id": "mexico_city",
       "starting_treasury": 580,
-      "starting_manpower": 18000,
+      "starting_manpower": 140000,
       "starting_techs": [
         "bolt_action_rifles"
       ],
@@ -690,7 +690,7 @@
       "map_color_hex": "#2B9949",
       "capital_province_id": "rio_de_janeiro",
       "starting_treasury": 900,
-      "starting_manpower": 22000,
+      "starting_manpower": 160000,
       "starting_techs": [
         "bolt_action_rifles"
       ],
@@ -708,7 +708,7 @@
       "map_color_hex": "#5BAAD9",
       "capital_province_id": "buenos_aires",
       "starting_treasury": 800,
-      "starting_manpower": 16000,
+      "starting_manpower": 180000,
       "starting_techs": [
         "bolt_action_rifles"
       ],
@@ -726,7 +726,7 @@
       "map_color_hex": "#B83D47",
       "capital_province_id": "santiago",
       "starting_treasury": 520,
-      "starting_manpower": 10000,
+      "starting_manpower": 90000,
       "starting_techs": [
         "bolt_action_rifles"
       ],
@@ -744,7 +744,7 @@
       "map_color_hex": "#C9AE2C",
       "capital_province_id": "bogota",
       "starting_treasury": 380,
-      "starting_manpower": 8000,
+      "starting_manpower": 60000,
       "starting_techs": [],
       "puppet_master_id": "",
       "is_playable": true,
@@ -760,7 +760,7 @@
       "map_color_hex": "#A67A35",
       "capital_province_id": "caracas",
       "starting_treasury": 360,
-      "starting_manpower": 7000,
+      "starting_manpower": 45000,
       "starting_techs": [],
       "puppet_master_id": "",
       "is_playable": true,
@@ -776,7 +776,7 @@
       "map_color_hex": "#B54E41",
       "capital_province_id": "lima",
       "starting_treasury": 350,
-      "starting_manpower": 8000,
+      "starting_manpower": 55000,
       "starting_techs": [],
       "puppet_master_id": "",
       "is_playable": true,
@@ -792,7 +792,7 @@
       "map_color_hex": "#94872E",
       "capital_province_id": "la_paz",
       "starting_treasury": 240,
-      "starting_manpower": 6000,
+      "starting_manpower": 35000,
       "starting_techs": [],
       "puppet_master_id": "",
       "is_playable": true,
@@ -808,7 +808,7 @@
       "map_color_hex": "#4B82B8",
       "capital_province_id": "cuba",
       "starting_treasury": 300,
-      "starting_manpower": 5000,
+      "starting_manpower": 35000,
       "starting_techs": [],
       "puppet_master_id": "",
       "is_playable": true,
@@ -824,7 +824,7 @@
       "map_color_hex": "#C4B235",
       "capital_province_id": "quito",
       "starting_treasury": 240,
-      "starting_manpower": 5000,
+      "starting_manpower": 30000,
       "starting_techs": [],
       "puppet_master_id": "",
       "is_playable": true,
@@ -840,7 +840,7 @@
       "map_color_hex": "#875EA6",
       "capital_province_id": "paraguay",
       "starting_treasury": 200,
-      "starting_manpower": 4500,
+      "starting_manpower": 25000,
       "starting_techs": [],
       "puppet_master_id": "",
       "is_playable": true,
@@ -856,7 +856,7 @@
       "map_color_hex": "#5AA0BA",
       "capital_province_id": "uruguay",
       "starting_treasury": 280,
-      "starting_manpower": 4500,
+      "starting_manpower": 30000,
       "starting_techs": [],
       "puppet_master_id": "",
       "is_playable": true,

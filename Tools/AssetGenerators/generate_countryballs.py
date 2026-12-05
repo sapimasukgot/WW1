@@ -31,7 +31,6 @@ SIZE = 256
 CENTER = SIZE // 2
 RADIUS = 104
 
-
 def draw_star(draw, cx, cy, r_outer, r_inner, points, fill, angle_offset=-math.pi / 2):
     coords = []
     for i in range(points * 2):
@@ -39,7 +38,6 @@ def draw_star(draw, cx, cy, r_outer, r_inner, points, fill, angle_offset=-math.p
         a = angle_offset + (i * math.pi / points)
         coords.append((cx + r * math.cos(a), cy + r * math.sin(a)))
     draw.polygon(coords, fill=fill)
-
 
 def draw_union_jack_rect(img, x0, y0, w, h):
     draw = ImageDraw.Draw(img)
@@ -60,22 +58,19 @@ def draw_union_jack_rect(img, x0, y0, w, h):
     draw.rectangle([x0 + w // 2 - rw // 2, y0, x0 + w // 2 + rw // 2, y0 + h], fill=red)
     draw.rectangle([x0, y0 + h // 2 - rh // 2, x0 + w, y0 + h // 2 + rh // 2], fill=red)
 
-
 def draw_crescent_star(draw, cx, cy, r, fill):
     draw.ellipse([cx - r, cy - r, cx + r, cy + r], fill=fill)
-    # Cut inner circle offset to the right
+
     off = int(r * 0.32)
     ir = int(r * 0.78)
     bg_cut = (227, 10, 23, 255)
     draw.ellipse([cx + off - ir, cy - ir, cx + off + ir, cy + ir], fill=bg_cut)
     draw_star(draw, cx + int(r * 1.15), cy, int(r * 0.42), int(r * 0.17), 5, fill)
 
-
 def create_flag_canvas(flag_key):
     img = Image.new("RGBA", (SIZE, SIZE), (240, 235, 220, 255))
     d = ImageDraw.Draw(img)
 
-    # Helpers
     def hstripes(colors):
         n = len(colors)
         for idx, col in enumerate(colors):
@@ -93,11 +88,11 @@ def create_flag_canvas(flag_key):
     if flag_key == "flag_1914_ger":
         hstripes([(20, 20, 20), (245, 245, 245), (206, 17, 38)])
     elif flag_key == "flag_1914_auh":
-        # Austria-Hungary Civil Ensign 1914
+
         hstripes([(206, 17, 38), (245, 245, 245), (206, 17, 38)])
-        # Bottom right green half
+
         d.rectangle([SIZE // 2, int(SIZE * 2 / 3), SIZE, SIZE], fill=(0, 122, 61, 255))
-        # Two dual shields
+
         d.rectangle([62, 100, 104, 152], fill=(206, 17, 38, 255), outline=(212, 175, 55, 255), width=3)
         d.rectangle([65, 118, 101, 134], fill=(245, 245, 245, 255))
         d.rectangle([152, 100, 194, 152], fill=(0, 122, 61, 255), outline=(212, 175, 55, 255), width=3)
@@ -107,7 +102,7 @@ def create_flag_canvas(flag_key):
         draw_crescent_star(d, 112, 128, 42, (255, 255, 255, 255))
     elif flag_key == "flag_1914_rus":
         hstripes([(245, 245, 245), (0, 57, 166), (213, 43, 30)])
-        # Imperial yellow canton accent (1914 war-time civil/imperial variant)
+
         d.rectangle([28, 28, 92, 86], fill=(242, 198, 65, 255))
         d.ellipse([48, 44, 72, 70], fill=(20, 20, 20, 255))
     elif flag_key == "flag_1914_fra":
@@ -115,7 +110,7 @@ def create_flag_canvas(flag_key):
     elif flag_key == "flag_1914_eng":
         draw_union_jack_rect(img, 0, 0, SIZE, SIZE)
     elif flag_key in ("flag_1914_raj", "flag_1914_can", "flag_1914_saf"):
-        # Red Ensign with Union Jack canton & colony badge
+
         d.rectangle([0, 0, SIZE, SIZE], fill=(200, 16, 46, 255))
         draw_union_jack_rect(img, 18, 28, 112, 92)
         if flag_key == "flag_1914_raj":
@@ -127,7 +122,7 @@ def create_flag_canvas(flag_key):
             d.ellipse([162, 116, 206, 160], fill=(245, 245, 245, 255), outline=(212, 175, 55, 255), width=2)
             d.rectangle([172, 124, 196, 152], fill=(0, 115, 70, 255))
     elif flag_key in ("flag_1914_ast", "flag_1914_nzl"):
-        # Blue Ensign with Union Jack canton & Southern Cross
+
         d.rectangle([0, 0, SIZE, SIZE], fill=(1, 33, 105, 255))
         draw_union_jack_rect(img, 18, 28, 112, 92)
         star_col = (255, 255, 255, 255) if flag_key == "flag_1914_ast" else (210, 30, 45, 255)
@@ -137,15 +132,15 @@ def create_flag_canvas(flag_key):
             draw_star(d, 80, 166, 16, 7, 7, (255, 255, 255, 255))
     elif flag_key == "flag_1914_ita":
         vstripes([(0, 146, 70), (245, 245, 245), (206, 43, 55)])
-        # House of Savoy shield
+
         d.rectangle([106, 98, 150, 154], fill=(206, 43, 55, 255), outline=(0, 90, 160, 255), width=4)
         d.rectangle([124, 104, 132, 148], fill=(245, 245, 245, 255))
         d.rectangle([112, 122, 144, 130], fill=(245, 245, 245, 255))
     elif flag_key == "flag_1914_chi":
-        # Five Races Under One Union (1912-1928)
+
         hstripes([(218, 37, 29), (245, 208, 40), (0, 71, 160), (245, 245, 245), (24, 24, 24)])
     elif flag_key == "flag_1914_jap":
-        # Imperial Rising Sun (16 rays)
+
         d.rectangle([0, 0, SIZE, SIZE], fill=(248, 245, 240, 255))
         cx, cy = 114, 128
         for i in range(16):
@@ -156,7 +151,7 @@ def create_flag_canvas(flag_key):
             d.polygon(pts, fill=(188, 0, 45, 255))
         d.ellipse([cx - 42, cy - 42, cx + 42, cy + 42], fill=(188, 0, 45, 255))
     elif flag_key == "flag_1914_usa":
-        # 13 stripes + 48-star canton
+
         for i in range(13):
             y0 = int(SIZE * i / 13)
             y1 = int(SIZE * (i + 1) / 13)
@@ -224,7 +219,7 @@ def create_flag_canvas(flag_key):
         d.rectangle([0, 0, SIZE, SIZE], fill=(24, 24, 24, 255))
         d.ellipse([96, 96, 160, 160], fill=(245, 245, 245, 255))
     elif flag_key == "flag_1914_sia":
-        # Siam White Elephant on Red (1914)
+
         d.rectangle([0, 0, SIZE, SIZE], fill=(210, 25, 35, 255))
         d.ellipse([86, 106, 166, 156], fill=(248, 248, 245, 255))
         d.rectangle([94, 142, 110, 168], fill=(248, 248, 245, 255))
@@ -316,34 +311,29 @@ def create_flag_canvas(flag_key):
         hstripes([(140, 140, 140), (220, 220, 220)])
     return img
 
-
 def render_countryball_from_flag(flag_canvas, angry=False):
-    # Circular mask with slight organic squish (Countryball shape)
+
     ball = Image.new("RGBA", (SIZE, SIZE), (0, 0, 0, 0))
     mask = Image.new("L", (SIZE, SIZE), 0)
     md = ImageDraw.Draw(mask)
     bbox = [CENTER - RADIUS, CENTER - RADIUS + 6, CENTER + RADIUS, CENTER + RADIUS + 2]
     md.ellipse(bbox, fill=255)
 
-    # Apply subtle shading overlay inside mask
     shade = Image.new("RGBA", (SIZE, SIZE), (0, 0, 0, 0))
     sd = ImageDraw.Draw(shade)
-    # Soft bottom shadow crescent
+
     sd.ellipse([CENTER - RADIUS - 14, CENTER - RADIUS - 12, CENTER + RADIUS + 14, CENTER + RADIUS + 10],
                fill=(0, 0, 0, 0))
-    # Highlight top-left
+
     sd.ellipse([CENTER - 72, CENTER - 78, CENTER + 18, CENTER - 18], fill=(255, 255, 255, 42))
 
-    # Composite flag inside circle
     clipped = Image.new("RGBA", (SIZE, SIZE), (0, 0, 0, 0))
     clipped.paste(flag_canvas, (0, 0), mask)
     ball = Image.alpha_composite(clipped, shade)
 
-    # Hand-inked Countryball outline
     bd = ImageDraw.Draw(ball)
     bd.ellipse(bbox, outline=(28, 24, 22, 255), width=6)
 
-    # Expressive Countryball eyes (angled or calm)
     left_eye = [CENTER - 52, CENTER - 26, CENTER - 16, CENTER + 14]
     right_eye = [CENTER + 16, CENTER - 26, CENTER + 52, CENTER + 14]
     bd.ellipse(left_eye, fill=(255, 255, 255, 255), outline=(28, 24, 22, 255), width=4)
@@ -354,15 +344,14 @@ def render_countryball_from_flag(flag_canvas, angry=False):
 
     return ball
 
-
 def draw_hat(img, hat_type):
     d = ImageDraw.Draw(img)
     outline = (24, 20, 18, 255)
     if hat_type == "pickelhaube":
-        # Prussian spiked helmet
+
         d.chord([CENTER - 76, 18, CENTER + 76, 118], 180, 360, fill=(44, 48, 54, 255), outline=outline, width=4)
         d.rectangle([CENTER - 84, 62, CENTER + 84, 74], fill=(215, 175, 55, 255), outline=outline, width=3)
-        # Spike
+
         d.polygon([(CENTER - 10, 24), (CENTER, 2), (CENTER + 10, 24)], fill=(230, 190, 65, 255), outline=outline)
     elif hat_type == "kepi":
         d.polygon([(CENTER - 56, 36), (CENTER + 56, 36), (CENTER + 64, 68), (CENTER - 64, 68)],
@@ -387,13 +376,12 @@ def draw_hat(img, hat_type):
         d.chord([CENTER - 72, 28, CENTER + 72, 108], 180, 360, fill=(198, 178, 134, 255), outline=outline, width=4)
         d.rounded_rectangle([CENTER - 86, 62, CENTER + 86, 76], radius=6, fill=(184, 164, 120, 255), outline=outline, width=3)
 
-
 def draw_mustache(img, style):
     d = ImageDraw.Draw(img)
     hair = (64, 52, 44, 255)
     outline = (24, 20, 18, 255)
     if style == "imperial":
-        # Kaiser upturned handlebar
+
         d.polygon([(CENTER, 152), (CENTER - 36, 158), (CENTER - 52, 132), (CENTER - 30, 146),
                    (CENTER + 30, 146), (CENTER + 52, 132), (CENTER + 36, 158)], fill=hair, outline=outline)
     elif style == "walrus":
@@ -403,7 +391,6 @@ def draw_mustache(img, style):
                    (CENTER + 26, 144), (CENTER + 54, 148), (CENTER + 46, 164)], fill=hair, outline=outline)
     elif style == "trimmed":
         d.rectangle([CENTER - 26, 148, CENTER + 26, 160], fill=hair, outline=outline, width=2)
-
 
 def main():
     os.makedirs(OUT_BALLS, exist_ok=True)
@@ -425,7 +412,6 @@ def main():
         ball = render_countryball_from_flag(canvas, angry=False)
         ball.save(os.path.join(OUT_BALLS, f"{fk}.png"))
 
-    # Generate standalone accessory overlays for procedurally promoted generals
     for hat in ["pickelhaube", "kepi", "peaked_cap", "kalpak", "fez", "turban_keffiyeh", "pith_helmet"]:
         layer = Image.new("RGBA", (SIZE, SIZE), (0, 0, 0, 0))
         draw_hat(layer, hat)
@@ -436,7 +422,6 @@ def main():
         draw_mustache(layer, st)
         layer.save(os.path.join(OUT_BALLS, f"acc_mustache_{st}.png"))
 
-    # Generate historical general portraits
     country_flag_map = {c["id"]: c["flag_key"] for c in countries}
     for g in generals:
         fk = country_flag_map.get(g["country_id"], "flag_1914_ger")
@@ -447,7 +432,6 @@ def main():
         portrait.save(os.path.join(OUT_PORTRAITS, f"{g['portrait_id']}.png"))
 
     print(f"DONE: Generated {len(flag_keys)} Countryballs, 11 accessories, and {len(generals)} historical portraits.")
-
 
 if __name__ == "__main__":
     main()

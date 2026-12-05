@@ -3,12 +3,7 @@ using UnityEngine;
 
 namespace WW1GrandStrategy.EditorTools
 {
-    /// <summary>
-    /// Mengatur opsi impor tekstur secara otomatis agar:
-    /// 1. ProvinceMap.png selalu Point-filtered, Uncompressed, Read/Write Enabled, ukuran penuh 4096.
-    /// 2. VisualMap.png memakai ukuran penuh 4096 tanpa turun ke 2048 di platform Standalone.
-    /// 3. Countryballs, Portraits, dan UI diimpor sebagai Sprite 2D beresolusi penuh dan tajam.
-    /// </summary>
+
     public class WW1AssetImportSettings : AssetPostprocessor
     {
         private void OnPreprocessTexture()

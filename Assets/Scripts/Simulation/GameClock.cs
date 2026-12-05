@@ -4,10 +4,7 @@ using UnityEngine.InputSystem;
 
 namespace WW1GrandStrategy.Simulation
 {
-    /// <summary>
-    /// Kalender Perang Dunia 1 (mulai 28 Juli 1914) dengan sistem Real-Time with Pause (1x - 5x).
-    /// Memancarkan event harian dan bulanan (turn) untuk ekonomi, suplai, dan riset.
-    /// </summary>
+
     public class GameClock : MonoBehaviour
     {
         public static GameClock Instance { get; private set; }
@@ -16,7 +13,7 @@ namespace WW1GrandStrategy.Simulation
         [SerializeField] private float baseSecondsPerDay = 1.2f;
 
         public DateTime CurrentDate { get; private set; } = new DateTime(1914, 7, 28);
-        public int SpeedLevel { get; private set; } = 0; // 0 = Pause, 1..5 = Kecepatan
+        public int SpeedLevel { get; private set; } = 0;
         public bool IsPaused => SpeedLevel == 0;
         public int TurnNumber { get; private set; } = 1;
 
@@ -55,6 +52,19 @@ namespace WW1GrandStrategy.Simulation
             OnDayChanged?.Invoke(CurrentDate);
         }
 
+        public void RestoreDateAndTurn(string isoDate, int turnNumber)
+        {
+            if (!DateTime.TryParse(isoDate, out var parsed))
+                parsed = new DateTime(1914, 7, 28);
+
+            CurrentDate = parsed;
+            _lastMonth = CurrentDate.Month;
+            TurnNumber = Mathf.Max(1, turnNumber);
+            _dayTimer = 0f;
+            SetSpeed(0);
+            OnDayChanged?.Invoke(CurrentDate);
+        }
+
         public void SetSpeed(int level)
         {
             SpeedLevel = Mathf.Clamp(level, 0, 5);
@@ -73,7 +83,6 @@ namespace WW1GrandStrategy.Simulation
             if (IsPaused || !Core.GameSessionContext.Instance || !Core.GameSessionContext.Instance.CampaignStarted)
                 return;
 
-            // Skala kecepatan eksponensial ringan agar 5x terasa sigap untuk strategi global
             float speedMultiplier = SpeedLevel switch
             {
                 1 => 1.0f,
@@ -110,7 +119,6 @@ namespace WW1GrandStrategy.Simulation
             CurrentDate = CurrentDate.AddDays(1);
             OnDayChanged?.Invoke(CurrentDate);
 
-            // Pergantian bulan memicu turn simulasi ekonomi, suplai, AI, dan koran dunia
             if (CurrentDate.Month != _lastMonth)
             {
                 _lastMonth = CurrentDate.Month;

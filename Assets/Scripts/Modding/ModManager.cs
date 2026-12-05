@@ -33,10 +33,6 @@ namespace WW1GrandStrategy.Modding
         public List<string> enabled_mod_ids = new();
     }
 
-    /// <summary>
-    /// Mengelola daftar Mod di folder Mods/, mendukung Enable/Disable, Reload Mods,
-    /// Open Mods Folder, Create New Mod Template, serta baca-tulis JSON dari In-Game Editor.
-    /// </summary>
     public class ModManager : MonoBehaviour
     {
         public static ModManager Instance { get; private set; }
@@ -76,7 +72,6 @@ namespace WW1GrandStrategy.Modding
             if (_initialized) return;
             _initialized = true;
 
-            // Di Editor mengarah ke <ProjectRoot>/Mods, di build ke folder sebelah executable
             string projectRoot = Directory.GetParent(Application.dataPath)?.FullName ?? Application.persistentDataPath;
             ModsRootPath = Path.Combine(projectRoot, "Mods");
             if (!Directory.Exists(ModsRootPath))
@@ -179,7 +174,6 @@ namespace WW1GrandStrategy.Modding
             };
             File.WriteAllText(Path.Combine(modDir, "mod.json"), JsonUtility.ToJson(manifest, true));
 
-            // Salin combat_config.json sebagai berkas awal siap edit
             string baseCombat = Path.Combine(Application.streamingAssetsPath, "Data", "combat_config.json");
             if (File.Exists(baseCombat))
                 File.Copy(baseCombat, Path.Combine(dataDir, "combat_config.json"), true);
@@ -218,7 +212,7 @@ namespace WW1GrandStrategy.Modding
 
             try
             {
-                // Validasi JSON sederhana sesuai jenis berkas
+
                 object parsed = fileName switch
                 {
                     "combat_config.json" => JsonUtility.FromJson<CombatConfigDatabase>(content),

@@ -25,11 +25,6 @@ namespace WW1GrandStrategy.Simulation
         public bool IsBlocked;
     }
 
-    /// <summary>
-    /// Menghitung Supply Routes (dari ibu kota ke seluruh provinsi milik negara)
-    /// serta Trade Routes antarnegara yang sedang damai/sekutu.
-    /// Jika jalur diputus wilayah atau blokade musuh, provinsi otomatis berstatus Supply Blocked.
-    /// </summary>
     public class LogisticsManager : MonoBehaviour
     {
         public static LogisticsManager Instance { get; private set; }
@@ -62,7 +57,6 @@ namespace WW1GrandStrategy.Simulation
             ActiveSupplyLinks.Clear();
             ActiveTradeRoutes.Clear();
 
-            // 1. Hitung Supply Routes (BFS dari ibu kota negara)
             foreach (var p in world.ProvinceList)
             {
                 p.IsSupplyBlocked = true;
@@ -80,7 +74,6 @@ namespace WW1GrandStrategy.Simulation
                 ComputeCountrySupplyBFS(world, country, capProv);
             }
 
-            // 2. Bangun jaringan Trade Routes antar kekuatan utama & tetangga yang berdamai
             BuildInternationalTradeRoutes(world);
 
             OnLogisticsUpdated?.Invoke();
@@ -97,7 +90,6 @@ namespace WW1GrandStrategy.Simulation
             {
                 var current = queue.Dequeue();
 
-                // Jalur darat ke provinsi tetangga milik sendiri atau sekutu
                 foreach (var adjId in current.Data.adjacent_provinces)
                 {
                     if (visited.Contains(adjId)) continue;
@@ -121,7 +113,6 @@ namespace WW1GrandStrategy.Simulation
                     }
                 }
 
-                // Jalur laut (Sea Lanes) jika kedua pelabuhan tidak sedang diblokade laut musuh
                 if (!current.IsNavalBlockaded)
                 {
                     foreach (var seaId in current.Data.sea_adjacent_provinces)
@@ -168,13 +159,13 @@ namespace WW1GrandStrategy.Simulation
 
         private void BuildInternationalTradeRoutes(WorldStateManager world)
         {
-            // Daftar rute dagang historis utama 1914 (otomatis terblokade jika kedua negara berperang)
+
             var historicalPairs = new (string countryA, string provA, string countryB, string provB, int val)[]
             {
                 ("GER", "hanover", "HOL", "holland", 38),
                 ("GER", "silesia", "AUH", "bohemia", 42),
                 ("GER", "bavaria", "SWI", "switzerland", 30),
-                ("GER", "constantinople", "OTT", "constantinople", 32), // Berlin-Baghdad corridor
+                ("GER", "constantinople", "OTT", "constantinople", 32),
                 ("ENG", "london", "FRA", "picardy", 50),
                 ("ENG", "wessex", "USA", "mid_atlantic", 65),
                 ("ENG", "london", "CAN", "ontario", 40),

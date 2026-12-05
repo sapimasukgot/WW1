@@ -8,11 +8,7 @@ using WW1GrandStrategy.Simulation;
 
 namespace WW1GrandStrategy.Map
 {
-    /// <summary>
-    /// Memetakan klik mouse atau hover pada peta dunia ke ID Provinsi secara O(1)
-    /// menggunakan ProvinceMap.png (Color-Coded Lookup).
-    /// Juga membangun IndexTex untuk shader pewarnaan peta GPU.
-    /// </summary>
+
     public class ProvinceLookup : MonoBehaviour
     {
         public static ProvinceLookup Instance { get; private set; }
@@ -23,8 +19,8 @@ namespace WW1GrandStrategy.Map
 
         public int MapWidth { get; private set; } = 4096;
         public int MapHeight { get; private set; } = 2048;
-        public float WorldWidth => MapWidth / 100f;   // 40.96 unit pada PPU 100
-        public float WorldHeight => MapHeight / 100f; // 20.48 unit pada PPU 100
+        public float WorldWidth => MapWidth / 100f;
+        public float WorldHeight => MapHeight / 100f;
 
         public Texture2D IndexTexture { get; private set; }
         public int HoveredProvinceIndex { get; private set; } = -1;
@@ -78,7 +74,6 @@ namespace WW1GrandStrategy.Map
             MapWidth = provinceLookupTexture.width;
             MapHeight = provinceLookupTexture.height;
 
-            // Petakan warna RGB -> indeks di WorldStateManager.ProvinceList
             var world = WorldStateManager.Instance;
             var rgbToIdx = new Dictionary<int, int>();
             for (int i = 0; i < world.ProvinceList.Count; i++)
@@ -119,7 +114,6 @@ namespace WW1GrandStrategy.Map
                 }
             }
 
-            // PENTING: linear: true agar Unity tidak menerapkan gamma sRGB->Linear pada data indeks provinsi!
             IndexTexture = new Texture2D(MapWidth, MapHeight, TextureFormat.RGBA32, false, true)
             {
                 filterMode = FilterMode.Point,
@@ -140,7 +134,6 @@ namespace WW1GrandStrategy.Map
         {
             if (_pixelToProvinceIndex == null || _mainCam == null) return;
 
-            // Tekan Escape untuk membatalkan pilihan region
             if (Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame && SelectedProvinceIndex != -1)
             {
                 DeselectProvince();
@@ -149,7 +142,6 @@ namespace WW1GrandStrategy.Map
             var mouse = Mouse.current;
             if (mouse == null) return;
 
-            // Abaikan hover/klik peta jika kursor berada di atas elemen UI
             if (EventSystem.current != null && EventSystem.current.IsPointerOverGameObject())
             {
                 if (mouse.leftButton.wasPressedThisFrame) _leftPressStartedValid = false;
@@ -167,7 +159,8 @@ namespace WW1GrandStrategy.Map
             if (idx != HoveredProvinceIndex)
             {
                 HoveredProvinceIndex = idx;
-                var prov = idx >= 0 ? WorldStateManager.Instance.ProvinceList[idx] : null;
+                var world = WorldStateManager.Instance;
+                var prov = (world != null && idx >= 0 && idx < world.ProvinceList.Count) ? world.ProvinceList[idx] : null;
                 OnProvinceHovered?.Invoke(prov);
             }
 
@@ -177,8 +170,6 @@ namespace WW1GrandStrategy.Map
                 _leftPressPos = screenPos;
             }
 
-            // Pilih provinsi hanya saat klik-lepas dengan pergeseran <= 8px;
-            // klik ulang provinsi yang sama atau klik laut akan melakukan unselect.
             if (mouse.leftButton.wasReleasedThisFrame && _leftPressStartedValid)
             {
                 _leftPressStartedValid = false;
@@ -204,7 +195,7 @@ namespace WW1GrandStrategy.Map
         public void SelectProvinceByIndex(int idx)
         {
             var world = WorldStateManager.Instance;
-            if (idx < 0 || idx >= world.ProvinceList.Count) return;
+            if (world == null || idx < 0 || idx >= world.ProvinceList.Count) return;
 
             SelectedProvinceIndex = idx;
             SelectedProvince = world.ProvinceList[idx];
@@ -214,6 +205,7 @@ namespace WW1GrandStrategy.Map
         public void SelectProvinceById(string provinceId)
         {
             var world = WorldStateManager.Instance;
+            if (world == null) return;
             for (int i = 0; i < world.ProvinceList.Count; i++)
             {
                 if (world.ProvinceList[i].Data.id == provinceId)
@@ -250,15 +242,217 @@ namespace WW1GrandStrategy.Map
             return _pixelToProvinceIndex[py * MapWidth + px];
         }
 
-        /// <summary>
-        /// Mengonversi center_px (koordinat Pillow top-down) ke posisi dunia Unity.
-        /// </summary>
         public Vector3 PixelCenterToWorld(int[] centerPx)
         {
             if (centerPx == null || centerPx.Length < 2) return Vector3.zero;
             float wx = (centerPx[0] / (float)MapWidth - 0.5f) * WorldWidth;
             float wy = (0.5f - centerPx[1] / (float)MapHeight) * WorldHeight;
             return new Vector3(wx, wy, 0f);
+        }
+
+        public bool FindCountrySafeLabelPlacement(
+            int[] centerPx,
+            string ownerId,
+            float desiredHalfWidthWorld,
+            out Vector3 safeWorldPos,
+            out float safeWidthWorld)
+        {
+            safeWorldPos = PixelCenterToWorld(centerPx);
+            safeWidthWorld = Mathf.Max(0.24f, desiredHalfWidthWorld * 2f);
+
+            var world = WorldStateManager.Instance;
+            if (_pixelToProvinceIndex == null || world == null || centerPx == null || centerPx.Length < 2 || string.IsNullOrEmpty(ownerId))
+                return false;
+
+            int cx = Mathf.Clamp(centerPx[0], 0, MapWidth - 1);
+            int cy = Mathf.Clamp((MapHeight - 1) - centerPx[1], 0, MapHeight - 1);
+            int desiredHalfPx = Mathf.Clamp(Mathf.CeilToInt(desiredHalfWidthWorld * 100f) + 2, 6, 56);
+            int searchCap = Mathf.Max(desiredHalfPx + 4, 44);
+            int targetY = cy - 6;
+
+            bool found = false;
+            int bestFits = -1;
+            int bestClampedHw = -1;
+            float bestDistSq = float.MaxValue;
+            int bestX = cx;
+            int bestY = cy;
+            int bestHw = 0;
+
+            for (int dy = -24; dy <= 24; dy += 2)
+            {
+                int ny = cy + dy;
+                if (ny < 4 || ny >= MapHeight - 5) continue;
+
+                for (int dx = -28; dx <= 28; dx += 2)
+                {
+                    int nx = cx + dx;
+                    if (nx < 2 || nx >= MapWidth - 2) continue;
+                    if (!IsPixelOwnedBy(nx, ny, ownerId, world)) continue;
+
+                    int hw = MeasureCountrySafeHalfWidth(nx, ny, ownerId, world, searchCap);
+                    if (hw <= 0) continue;
+
+                    int fits = hw >= desiredHalfPx ? 1 : 0;
+                    int clampedHw = Mathf.Min(hw, desiredHalfPx);
+                    float ddx = nx - cx;
+                    float ddy = ny - targetY;
+                    float distSq = ddx * ddx + ddy * ddy;
+
+                    if (!found
+                        || fits > bestFits
+                        || (fits == bestFits && clampedHw > bestClampedHw)
+                        || (fits == bestFits && clampedHw == bestClampedHw && distSq < bestDistSq))
+                    {
+                        found = true;
+                        bestFits = fits;
+                        bestClampedHw = clampedHw;
+                        bestDistSq = distSq;
+                        bestX = nx;
+                        bestY = ny;
+                        bestHw = hw;
+                    }
+                }
+            }
+
+            if (!found) return false;
+
+            float wx = (bestX / (float)MapWidth - 0.5f) * WorldWidth;
+            float wy = (bestY / (float)MapHeight - 0.5f) * WorldHeight;
+            safeWorldPos = new Vector3(wx, wy, 0f);
+            safeWidthWorld = Mathf.Max(0.16f, (bestHw * 2) / 100f);
+            return true;
+        }
+
+        public Vector3 FindCountryballPositionAvoidingLabel(
+            int[] centerPx,
+            string provinceId,
+            string ownerId,
+            Vector3 labelWorldPos,
+            float labelHalfWidthWorld)
+        {
+            Vector3 defaultCenter = PixelCenterToWorld(centerPx);
+            var world = WorldStateManager.Instance;
+            if (_pixelToProvinceIndex == null || world == null || centerPx == null || centerPx.Length < 2)
+                return defaultCenter;
+
+            int cx = Mathf.Clamp(centerPx[0], 0, MapWidth - 1);
+            int cy = Mathf.Clamp((MapHeight - 1) - centerPx[1], 0, MapHeight - 1);
+            int lx = Mathf.Clamp(Mathf.RoundToInt((labelWorldPos.x / WorldWidth + 0.5f) * MapWidth), 0, MapWidth - 1);
+            int ly = Mathf.Clamp(Mathf.RoundToInt((labelWorldPos.y / WorldHeight + 0.5f) * MapHeight), 0, MapHeight - 1);
+            int halfWpx = Mathf.Clamp(Mathf.CeilToInt(labelHalfWidthWorld * 100f), 6, 40);
+
+            bool found = false;
+            int bestMarginScore = -1;
+            float bestDistSq = float.MaxValue;
+            int bestX = cx;
+            int bestY = cy;
+
+            for (int dy = -22; dy <= 22; dy += 2)
+            {
+                int by = cy + dy;
+                if (by < 2 || by >= MapHeight - 2) continue;
+
+                for (int dx = -24; dx <= 24; dx += 2)
+                {
+                    int bx = cx + dx;
+                    if (bx < 2 || bx >= MapWidth - 2) continue;
+
+                    if (!IsPixelInProvince(bx, by, provinceId, world)) continue;
+
+                    if (Mathf.Abs(bx - lx) < (halfWpx + 6) && by > (ly - 8) && by < (ly + 11))
+                        continue;
+
+                    int marginScore = 0;
+                    if (IsPixelInProvince(bx - 3, by, provinceId, world)
+                        && IsPixelInProvince(bx + 3, by, provinceId, world)
+                        && IsPixelInProvince(bx, by - 3, provinceId, world)
+                        && IsPixelInProvince(bx, by + 3, provinceId, world))
+                    {
+                        marginScore = 2;
+                    }
+                    else if (IsPixelInProvince(bx - 1, by, provinceId, world)
+                        && IsPixelInProvince(bx + 1, by, provinceId, world)
+                        && IsPixelInProvince(bx, by - 1, provinceId, world)
+                        && IsPixelInProvince(bx, by + 1, provinceId, world))
+                    {
+                        marginScore = 1;
+                    }
+
+                    float ddx = bx - cx;
+                    float ddy = by - cy;
+                    float distSq = ddx * ddx + ddy * ddy;
+
+                    if (!found || marginScore > bestMarginScore || (marginScore == bestMarginScore && distSq < bestDistSq))
+                    {
+                        found = true;
+                        bestMarginScore = marginScore;
+                        bestDistSq = distSq;
+                        bestX = bx;
+                        bestY = by;
+                    }
+                }
+            }
+
+            if (!found) return defaultCenter;
+
+            float wx = (bestX / (float)MapWidth - 0.5f) * WorldWidth;
+            float wy = (bestY / (float)MapHeight - 0.5f) * WorldHeight;
+            return new Vector3(wx, wy, 0f);
+        }
+
+        private bool IsPixelInProvince(int px, int py, string provinceId, WorldStateManager world)
+        {
+            if (px < 0 || px >= MapWidth || py < 0 || py >= MapHeight) return false;
+            int idx = _pixelToProvinceIndex[py * MapWidth + px];
+            if (idx < 0 || idx >= world.ProvinceList.Count) return false;
+            return world.ProvinceList[idx].Data.id == provinceId;
+        }
+
+        private bool IsPixelOwnedBy(int px, int py, string ownerId, WorldStateManager world)
+        {
+            int idx = _pixelToProvinceIndex[py * MapWidth + px];
+            if (idx < 0 || idx >= world.ProvinceList.Count) return false;
+            return world.ProvinceList[idx].OwnerCountryId == ownerId;
+        }
+
+        private bool IsPixelSafeForCountry(int px, int py, string ownerId, WorldStateManager world)
+        {
+            if (px < 0 || px >= MapWidth || py < 0 || py >= MapHeight) return false;
+            int idx = _pixelToProvinceIndex[py * MapWidth + px];
+            if (idx < 0) return true;
+            if (idx >= world.ProvinceList.Count) return false;
+            return world.ProvinceList[idx].OwnerCountryId == ownerId;
+        }
+
+        private int MeasureCountrySafeHalfWidth(int cx, int cy, string ownerId, WorldStateManager world, int cap)
+        {
+
+            if (!IsPixelSafeForCountry(cx, cy - 3, ownerId, world)
+                || !IsPixelSafeForCountry(cx, cy, ownerId, world)
+                || !IsPixelSafeForCountry(cx, cy + 2, ownerId, world)
+                || !IsPixelSafeForCountry(cx, cy + 4, ownerId, world))
+            {
+                return 0;
+            }
+
+            int hw = 0;
+            while (hw < cap)
+            {
+                int nxt = hw + 1;
+                if (!IsPixelSafeForCountry(cx - nxt, cy - 3, ownerId, world)
+                    || !IsPixelSafeForCountry(cx + nxt, cy - 3, ownerId, world)
+                    || !IsPixelSafeForCountry(cx - nxt, cy, ownerId, world)
+                    || !IsPixelSafeForCountry(cx + nxt, cy, ownerId, world)
+                    || !IsPixelSafeForCountry(cx - nxt, cy + 2, ownerId, world)
+                    || !IsPixelSafeForCountry(cx + nxt, cy + 2, ownerId, world)
+                    || !IsPixelSafeForCountry(cx - nxt, cy + 4, ownerId, world)
+                    || !IsPixelSafeForCountry(cx + nxt, cy + 4, ownerId, world))
+                {
+                    break;
+                }
+                hw = nxt;
+            }
+            return hw;
         }
     }
 }

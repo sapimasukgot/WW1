@@ -5,11 +5,7 @@ using UnityEngine;
 
 namespace WW1GrandStrategy.Core
 {
-    /// <summary>
-    /// Memuat seluruh konfigurasi JSON game dari StreamingAssets/Data
-    /// dan menimpanya (override) jika ada Mod aktif di folder Mods/.
-    /// Pola ini menjaga file utama tetap aman saat belajar modding.
-    /// </summary>
+
     public class GameDataLoader : MonoBehaviour
     {
         public static GameDataLoader Instance { get; private set; }
@@ -27,7 +23,6 @@ namespace WW1GrandStrategy.Core
         public FormablesDatabase FormablesDb { get; private set; }
         public CombatConfigDatabase CombatConfigDb { get; private set; }
 
-        // Lookup cepat berbasis Dictionary agar akses O(1) saat simulasi berjalan.
         public Dictionary<string, CountryData> CountryById { get; } = new();
         public Dictionary<string, ProvinceData> ProvinceById { get; } = new();
         public Dictionary<int, ProvinceData> ProvinceByRgbKey { get; } = new();
@@ -54,9 +49,6 @@ namespace WW1GrandStrategy.Core
             if (!_isLoaded) LoadAllDatabases();
         }
 
-        /// <summary>
-        /// Membaca ulang seluruh database JSON. Dapat dipanggil oleh tombol "Reload Mods".
-        /// </summary>
         public void LoadAllDatabases(IEnumerable<string> activeModFolders = null)
         {
             _isLoaded = true;
@@ -75,7 +67,6 @@ namespace WW1GrandStrategy.Core
         {
             string targetPath = Path.Combine(BaseDataPath, fileName);
 
-            // Jika ada mod aktif yang menyediakan file JSON yang sama, gunakan versi mod.
             if (activeModFolders != null)
             {
                 foreach (string modFolder in activeModFolders)
@@ -135,9 +126,6 @@ namespace WW1GrandStrategy.Core
             Debug.Log($"[GameDataLoader] Dimuat: {loadedCountriesCount} negara, {loadedProvincesCount} provinsi, {loadedGeneralsCount} jenderal.");
         }
 
-        /// <summary>
-        /// Menggabungkan R, G, B (0..255) menjadi 1 integer agar pencarian klik peta sangat cepat.
-        /// </summary>
         public static int PackRgb(int r, int g, int b) => (r << 16) | (g << 8) | b;
     }
 }

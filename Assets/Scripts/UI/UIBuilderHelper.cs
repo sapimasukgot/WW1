@@ -5,10 +5,7 @@ using UnityEngine.UI;
 
 namespace WW1GrandStrategy.UI
 {
-    /// <summary>
-    /// Token warna dan pembangun komponen uGUI bergaya Vintage Military Paper (1914)
-    /// dengan kontras tinggi (WCAG AA) dan tata letak responsif.
-    /// </summary>
+
     public static class UIBuilderHelper
     {
         public static readonly Color ParchmentBg = new(0.92f, 0.88f, 0.78f, 0.97f);
@@ -66,7 +63,7 @@ namespace WW1GrandStrategy.UI
             ol.effectDistance = new Vector2(1.5f, -1.5f);
 
             var btn = go.GetComponent<UnityEngine.UI.Button>();
-            // Matikan navigasi keyboard pada tombol agar WASD/Arrow hanya dipakai menggerakkan peta
+
             var nav = btn.navigation;
             nav.mode = Navigation.Mode.None;
             btn.navigation = nav;

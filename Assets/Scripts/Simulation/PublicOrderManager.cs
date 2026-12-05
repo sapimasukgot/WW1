@@ -4,10 +4,7 @@ using WW1GrandStrategy.Core;
 
 namespace WW1GrandStrategy.Simulation
 {
-    /// <summary>
-    /// Mengelola stabilitas provinsi (Public Order -100 s/d +100), efek blokade suplai/laut,
-    /// aksi pemulihan ketertiban, dan munculnya pemberontakan (REB) saat stabilitas mencapai -100.
-    /// </summary>
+
     public class PublicOrderManager : MonoBehaviour
     {
         public static PublicOrderManager Instance { get; private set; }
@@ -67,8 +64,8 @@ namespace WW1GrandStrategy.Simulation
             if (owner.AtWarWith.Count > 0)
                 delta += cfg.war_weariness_penalty_per_turn;
 
-            int garrisonK = prov.Troops / 1000;
-            delta += garrisonK * cfg.garrison_bonus_per_1000_troops;
+            int garrisonStep = Mathf.Min(16, (prov.Troops / 8000) * cfg.garrison_bonus_per_1000_troops);
+            delta += garrisonStep;
 
             if (owner.UnlockedTechs.Contains("railway_mobilization"))
                 delta += 5;
@@ -87,7 +84,6 @@ namespace WW1GrandStrategy.Simulation
                 if (!world.Countries.TryGetValue(prov.OwnerCountryId, out var owner)) continue;
                 if (prov.OwnerCountryId == "REB") continue;
 
-                // Atrisi ringan untuk pasukan yang terputus suplainya atau sedang diblokade laut.
                 if ((prov.IsSupplyBlocked || prov.IsNavalBlockaded) && prov.Troops > 50)
                 {
                     int attrition = Mathf.Max(15, Mathf.RoundToInt(prov.Troops * 0.05f));
@@ -154,10 +150,8 @@ namespace WW1GrandStrategy.Simulation
             string formerOwnerId = prov.OwnerCountryId;
             if (!world.Countries.ContainsKey("REB")) return;
 
-            int rebelStrength = Mathf.Clamp(Mathf.RoundToInt(prov.Data.manpower * 0.45f), 600, 3500);
+            int rebelStrength = Mathf.Clamp(Mathf.RoundToInt(prov.Data.manpower * 0.15f), 4000, 35000);
 
-            // Jika garnisun lokal jauh lebih lemah dari massa pemberontak, wilayah jatuh ke REB.
-            // Jika garnisun kuat, bentrokan memukul pemberontak dan memangkas garnisun.
             if (rebelStrength >= prov.Troops)
             {
                 int survivingRebels = Mathf.Max(400, rebelStrength - prov.Troops / 2);

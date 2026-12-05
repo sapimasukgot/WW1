@@ -14,12 +14,7 @@ using WW1GrandStrategy.UI;
 
 namespace WW1GrandStrategy.EditorTools
 {
-    /// <summary>
-    /// Generator Scene otomatis untuk Fase 2:
-    /// - Mengimpor TextMeshPro Essentials jika belum ada.
-    /// - Mengisi GameAssetBank.asset dengan seluruh Countryball, Potret, UI, dan Audio CC0.
-    /// - Membangun Assets/Scenes/MainMenu.unity dan Assets/Scenes/WorldMap.unity lengkap.
-    /// </summary>
+
     public static class WW1SceneBuilder
     {
         [MenuItem("WW1 Strategy/Build Phase 2 Scenes & Asset Bank")]
@@ -48,7 +43,6 @@ namespace WW1GrandStrategy.EditorTools
                 new EditorBuildSettingsScene("Assets/Scenes/WorldMap.unity", true)
             };
 
-            // Buka MainMenu agar langsung siap dimainkan saat menekan Play
             EditorSceneManager.OpenScene("Assets/Scenes/MainMenu.unity");
             AssetDatabase.SaveAssets();
             Debug.Log("[WW1SceneBuilder] Fase 2 selesai dibangun! Tekan Play pada scene MainMenu.");
@@ -142,15 +136,9 @@ namespace WW1GrandStrategy.EditorTools
             sysGo.AddComponent<GameSessionContext>();
             sysGo.AddComponent<ModManager>();
 
-            var bgmClip = bank.GetAudio("bgm_ww1_march_loop");
-            if (bgmClip != null)
-            {
-                var audio = sysGo.AddComponent<AudioSource>();
-                audio.clip = bgmClip;
-                audio.loop = true;
-                audio.volume = 0.25f;
-                audio.playOnAwake = true;
-            }
+            var audioGo = new GameObject("AudioManager");
+            var am = audioGo.AddComponent<AudioManager>();
+            am.AssignAssetBank(bank);
 
             var canvas = CreateResponsiveCanvas("MainMenuCanvas");
             var menuUi = canvas.gameObject.AddComponent<MainMenuUI>();
@@ -184,6 +172,10 @@ namespace WW1GrandStrategy.EditorTools
             sysGo.AddComponent<GeneralManager>();
             sysGo.AddComponent<PublicOrderManager>();
             sysGo.AddComponent<ArmyManager>();
+            sysGo.AddComponent<StrategicAiManager>();
+            sysGo.AddComponent<CampaignSaveManager>();
+            sysGo.AddComponent<HistoricalEventManager>();
+            sysGo.AddComponent<CampaignObjectiveManager>();
 
             var mapRoot = new GameObject("WorldMapRoot");
             var mapSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Art/Map/VisualMap.png");
@@ -221,6 +213,15 @@ namespace WW1GrandStrategy.EditorTools
 
             var hud = canvas.gameObject.AddComponent<WorldMapHUD>();
             hud.AssignReferences(canvas, bank);
+
+            var featureModals = canvas.gameObject.AddComponent<WorldMapFeatureModals>();
+            featureModals.AssignCanvas(canvas);
+
+            var tutorial = canvas.gameObject.AddComponent<InteractiveTutorialController>();
+            tutorial.AssignCanvas(canvas);
+
+            var puppetUi = canvas.gameObject.AddComponent<PuppetTreatyModalUI>();
+            puppetUi.AssignCanvas(canvas);
 
             CreateInputSystemEventSystem();
 

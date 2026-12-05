@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 using WW1GrandStrategy.Core;
 using WW1GrandStrategy.Simulation;
@@ -13,10 +14,6 @@ namespace WW1GrandStrategy.Map
         LogisticsTrade
     }
 
-    /// <summary>
-    /// Mengendalikan pewarnaan 290+ provinsi di GPU lewat shader WorldMapOverlay
-    /// dan merender garis jalur Trade Routes / Supply Routes pada mode LogisticsTrade.
-    /// </summary>
     public class MapModeRenderer : MonoBehaviour
     {
         public static MapModeRenderer Instance { get; private set; }
@@ -33,6 +30,12 @@ namespace WW1GrandStrategy.Map
         private Material _mapMaterial;
         private readonly List<LineRenderer> _linePool = new();
         private readonly Dictionary<string, SpriteRenderer> _capitalBadges = new();
+        private readonly Dictionary<string, SpriteRenderer> _capitalHatBadges = new();
+        private readonly List<(TextMeshPro Label, bool IsMajorHub, float MaxFitScale, float MaxVisibleOrtho)> _cityLabels = new();
+        private readonly Dictionary<string, (Vector3 Pos, float HalfWidth)> _cityLabelBounds = new();
+        private Sprite _shadowDiscSprite;
+        private Sprite _cityDotSprite;
+        private Camera _mainCam;
 
         private static readonly int IndexTexId = Shader.PropertyToID("_IndexTex");
         private static readonly int PaletteTexId = Shader.PropertyToID("_PaletteTex");
@@ -77,8 +80,37 @@ namespace WW1GrandStrategy.Map
                 ProvinceLookup.Instance.OnProvinceSelected += HandleSelectionChanged;
             }
 
+            SpawnMajorCityLabels();
             SpawnCapitalCountryballs();
             RefreshMapVisuals();
+        }
+
+        private void LateUpdate()
+        {
+            if (_mainCam == null) _mainCam = Camera.main;
+            if (_mainCam == null) return;
+
+            float capScale = Mathf.Clamp(_mainCam.orthographicSize * 0.013f, 0.032f, 0.068f);
+            foreach (var sr in _capitalBadges.Values)
+            {
+                if (sr != null && sr.gameObject.activeSelf)
+                    sr.transform.localScale = Vector3.one * capScale;
+            }
+
+            float ortho = _mainCam.orthographicSize;
+            float baseCityScale = Mathf.Clamp(ortho * 0.0092f, 0.024f, 0.048f);
+            foreach (var entry in _cityLabels)
+            {
+                if (entry.Label == null) continue;
+                bool visible = ortho <= entry.MaxVisibleOrtho;
+                if (entry.Label.gameObject.activeSelf != visible)
+                    entry.Label.gameObject.SetActive(visible);
+                if (visible)
+                {
+                    float clampedScale = Mathf.Min(baseCityScale, entry.MaxFitScale);
+                    entry.Label.transform.localScale = Vector3.one * clampedScale;
+                }
+            }
         }
 
         private void OnDestroy()
@@ -157,6 +189,38 @@ namespace WW1GrandStrategy.Map
                 float strength = CurrentMode == MapMode.Terrain ? 0.30f : 0.84f;
                 _mapMaterial.SetFloat(TintStrengthId, strength);
             }
+
+            if (assetBank != null && _capitalBadges.Count > 0)
+            {
+                foreach (var kv in _capitalBadges)
+                {
+                    if (kv.Value == null || !world.Countries.TryGetValue(kv.Key, out var c)) continue;
+
+                    bool stillOwnsCapital = !string.IsNullOrEmpty(c.Data.capital_province_id) &&
+                                            world.Provinces.TryGetValue(c.Data.capital_province_id, out var capProv) &&
+                                            capProv.OwnerCountryId == c.Data.id;
+                    kv.Value.gameObject.SetActive(stillOwnsCapital);
+                    if (!stillOwnsCapital) continue;
+
+                    Sprite flag = assetBank.GetSprite(c.ActiveFlagKey);
+                    if (flag != null) kv.Value.sprite = flag;
+
+                    if (_capitalHatBadges.TryGetValue(kv.Key, out var hatSr) && hatSr != null)
+                    {
+                        var gen = GeneralManager.Instance?.GetGeneralInProvince(c.Data.capital_province_id);
+                        if (gen != null)
+                        {
+                            Sprite hatSp = assetBank.GetSprite($"acc_hat_{gen.HatAccessory}");
+                            hatSr.enabled = hatSp != null;
+                            hatSr.sprite = hatSp;
+                        }
+                        else
+                        {
+                            hatSr.enabled = false;
+                        }
+                    }
+                }
+            }
         }
 
         private Color EvaluateProvinceColor(ProvinceRuntimeState prov, WorldStateManager world, CountryRuntimeState focus)
@@ -184,23 +248,23 @@ namespace WW1GrandStrategy.Map
                 case MapMode.Diplomacy:
                     if (focus == null) return Color.gray;
                     if (prov.OwnerCountryId == focus.Data.id)
-                        return new Color(0.20f, 0.72f, 0.34f, 0.9f); // Milik sendiri
+                        return new Color(0.20f, 0.72f, 0.34f, 0.9f);
                     if (focus.AtWarWith.Contains(prov.OwnerCountryId))
-                        return new Color(0.82f, 0.20f, 0.20f, 0.9f); // Musuh perang
+                        return new Color(0.82f, 0.20f, 0.20f, 0.9f);
                     if (focus.AlliedWith.Contains(prov.OwnerCountryId))
-                        return new Color(0.25f, 0.56f, 0.86f, 0.9f); // Sekutu
+                        return new Color(0.25f, 0.56f, 0.86f, 0.9f);
                     if (world.Countries.TryGetValue(prov.OwnerCountryId, out var other) &&
                         other.PuppetMasterId == focus.Data.id)
-                        return new Color(0.38f, 0.76f, 0.82f, 0.9f); // Puppet
-                    return new Color(0.72f, 0.70f, 0.64f, 0.45f); // Netral
+                        return new Color(0.38f, 0.76f, 0.82f, 0.9f);
+                    return new Color(0.72f, 0.70f, 0.64f, 0.45f);
 
                 case MapMode.LogisticsTrade:
                     if (prov.IsSupplyBlocked)
-                        return new Color(0.84f, 0.24f, 0.22f, 0.92f); // Putus suplai
+                        return new Color(0.84f, 0.24f, 0.22f, 0.92f);
                     if (prov.IsTradeBlocked)
-                        return new Color(0.86f, 0.62f, 0.20f, 0.85f); // Trade terblokade
+                        return new Color(0.86f, 0.62f, 0.20f, 0.85f);
                     if (focus != null && prov.OwnerCountryId == focus.Data.id)
-                        return new Color(0.26f, 0.68f, 0.46f, 0.80f); // Suplai lancar
+                        return new Color(0.26f, 0.68f, 0.46f, 0.80f);
                     return new Color(0.76f, 0.74f, 0.68f, 0.35f);
 
                 default:
@@ -219,7 +283,6 @@ namespace WW1GrandStrategy.Map
             if (_mapMaterial == null || ProvinceLookup.Instance == null) return;
             _mapMaterial.SetFloat(SelectedIndexId, ProvinceLookup.Instance.SelectedProvinceIndex);
 
-            // Saat fase pemilihan negara, klik provinsi ikut mengganti negara yang disorot
             if (prov != null && GameSessionContext.Instance != null && !GameSessionContext.Instance.CampaignStarted)
             {
                 GameSessionContext.Instance.PlayerCountryId = prov.OwnerCountryId;
@@ -230,7 +293,7 @@ namespace WW1GrandStrategy.Map
 
         private void RefreshLogisticsLines()
         {
-            // Trade routes & supply tidak digambar sebagai garis eksplisit agar peta tetap bersih.
+
             foreach (var lr in _linePool)
             {
                 if (lr != null) lr.gameObject.SetActive(false);
@@ -261,6 +324,21 @@ namespace WW1GrandStrategy.Map
             line.SetPosition(1, new Vector3(b.x, b.y, -0.05f));
         }
 
+        public Vector3 GetNonOverlappingCountryballPos(ProvinceRuntimeState prov)
+        {
+            if (prov == null || ProvinceLookup.Instance == null) return Vector3.zero;
+            if (_cityLabelBounds.TryGetValue(prov.Data.id, out var info))
+            {
+                return ProvinceLookup.Instance.FindCountryballPositionAvoidingLabel(
+                    prov.Data.center_px,
+                    prov.Data.id,
+                    prov.OwnerCountryId,
+                    info.Pos,
+                    info.HalfWidth);
+            }
+            return ProvinceLookup.Instance.PixelCenterToWorld(prov.Data.center_px);
+        }
+
         private void SpawnCapitalCountryballs()
         {
             if (_capitalBadges.Count > 0) return;
@@ -276,17 +354,185 @@ namespace WW1GrandStrategy.Map
                 Sprite ballSprite = assetBank != null ? assetBank.GetSprite(c.ActiveFlagKey) : null;
                 if (ballSprite == null) continue;
 
+                if (_shadowDiscSprite == null) _shadowDiscSprite = BuildShadowDiscSprite();
+
                 var go = new GameObject($"Capital_{c.Data.id}");
                 go.transform.SetParent(capitalMarkersRoot, false);
-                Vector3 pos = ProvinceLookup.Instance.PixelCenterToWorld(capProv.Data.center_px);
+                Vector3 pos = GetNonOverlappingCountryballPos(capProv);
                 go.transform.position = new Vector3(pos.x, pos.y, -0.1f);
-                go.transform.localScale = Vector3.one * 0.14f;
+                go.transform.localScale = Vector3.one * 0.08f;
 
                 var sr = go.AddComponent<SpriteRenderer>();
                 sr.sprite = ballSprite;
                 sr.sortingOrder = 10;
                 _capitalBadges[c.Data.id] = sr;
+
+                var shGo = new GameObject("ShadowBase");
+                shGo.transform.SetParent(go.transform, false);
+                shGo.transform.localPosition = new Vector3(0f, -0.32f, 0.01f);
+                shGo.transform.localScale = new Vector3(1.1f, 0.42f, 1f);
+                var shSr = shGo.AddComponent<SpriteRenderer>();
+                shSr.sprite = _shadowDiscSprite;
+                shSr.sortingOrder = 8;
+
+                var hatGo = new GameObject("CapitalCommanderHat");
+                hatGo.transform.SetParent(go.transform, false);
+                hatGo.transform.localPosition = new Vector3(0f, 0.36f, -0.02f);
+                hatGo.transform.localScale = Vector3.one * 0.72f;
+                var hatSr = hatGo.AddComponent<SpriteRenderer>();
+                hatSr.sortingOrder = 11;
+                hatSr.enabled = false;
+                _capitalHatBadges[c.Data.id] = hatSr;
             }
+        }
+
+        private void SpawnMajorCityLabels()
+        {
+            if (_cityLabels.Count > 0 || capitalMarkersRoot == null || WorldStateManager.Instance == null || ProvinceLookup.Instance == null)
+                return;
+
+            var majorCities = new Dictionary<string, string>
+            {
+                { "brandenburg", "Berlin" },
+                { "london", "London" },
+                { "ile_de_france", "Paris" },
+                { "lower_austria", "Vienna" },
+                { "constantinople", "Constantinople" },
+                { "st_petersburg", "St. Petersburg" },
+                { "moscow", "Moscow" },
+                { "warsaw", "Warsaw" },
+                { "kiev", "Kiev" },
+                { "lazio", "Rome" },
+                { "flanders_brabant", "Brussels" },
+                { "holland", "Amsterdam" },
+                { "switzerland", "Bern" },
+                { "belgrade", "Belgrade" },
+                { "sofia", "Sofia" },
+                { "wallachia", "Bucharest" },
+                { "attica", "Athens" },
+                { "castile", "Madrid" },
+                { "lisbon", "Lisbon" },
+                { "svealand", "Stockholm" },
+                { "zealand", "Copenhagen" },
+                { "christiania", "Oslo" },
+                { "kanto", "Tokyo" },
+                { "zhili", "Beijing" },
+                { "delhi", "Delhi" },
+                { "cairo", "Cairo" },
+                { "baghdad", "Baghdad" },
+                { "tehran", "Tehran" },
+                { "mid_atlantic", "New York" },
+                { "ontario", "Ottawa" },
+                { "new_south_wales", "Sydney" },
+                { "cape_colony", "Cape Town" },
+                { "buenos_aires", "Buenos Aires" },
+                { "rio_de_janeiro", "Rio de Janeiro" },
+                { "mexico_city", "Mexico City" }
+            };
+
+            var majorHubIds = new HashSet<string>
+            {
+                "brandenburg", "london", "ile_de_france", "lower_austria", "constantinople",
+                "st_petersburg", "moscow", "lazio", "castile", "svealand",
+                "kanto", "zhili", "delhi", "cairo", "mid_atlantic",
+                "ontario", "new_south_wales", "cape_colony", "buenos_aires", "rio_de_janeiro", "mexico_city"
+            };
+
+            foreach (var kv in majorCities)
+            {
+                if (!WorldStateManager.Instance.Provinces.TryGetValue(kv.Key, out var prov)) continue;
+                bool isMajor = majorHubIds.Contains(kv.Key);
+                float desiredMaxScale = isMajor ? 0.048f : 0.040f;
+
+                if (_cityDotSprite == null) _cityDotSprite = BuildCityDotSprite();
+
+                var go = new GameObject($"CityLabel_{kv.Value}");
+                go.transform.SetParent(capitalMarkersRoot, false);
+                go.transform.localScale = Vector3.one * desiredMaxScale;
+
+                var tmp = go.AddComponent<TextMeshPro>();
+                tmp.text = kv.Value;
+                tmp.fontSize = isMajor ? 10.5f : 8.5f;
+                tmp.fontStyle = FontStyles.Bold;
+                tmp.alignment = TextAlignmentOptions.Center;
+                tmp.color = new Color(0.98f, 0.94f, 0.82f, 0.94f);
+                tmp.outlineWidth = 0.25f;
+                tmp.outlineColor = new Color32(24, 18, 12, 235);
+                tmp.sortingOrder = 14;
+                tmp.textWrappingMode = TextWrappingModes.NoWrap;
+
+                Vector2 prefSize = tmp.GetPreferredValues(kv.Value);
+                float desiredHalfW = Mathf.Max(0.06f, prefSize.x * desiredMaxScale * 0.5f);
+                ProvinceLookup.Instance.FindCountrySafeLabelPlacement(
+                    prov.Data.center_px,
+                    prov.OwnerCountryId,
+                    desiredHalfW,
+                    out Vector3 safePos,
+                    out float safeWidthWorld);
+
+                go.transform.position = new Vector3(safePos.x, safePos.y, -0.14f);
+
+                float maxFitScale = prefSize.x > 0.01f
+                    ? Mathf.Clamp((safeWidthWorld * 0.94f) / prefSize.x, 0.022f, desiredMaxScale)
+                    : desiredMaxScale;
+                go.transform.localScale = Vector3.one * maxFitScale;
+
+                float actualHalfW = Mathf.Max(0.06f, prefSize.x * maxFitScale * 0.5f);
+                _cityLabelBounds[kv.Key] = (new Vector3(safePos.x, safePos.y, 0f), actualHalfW);
+
+                float maxVisibleOrtho = isMajor ? 5.6f : 3.6f;
+
+                var dotGo = new GameObject("CityDot");
+                dotGo.transform.SetParent(go.transform, false);
+                dotGo.transform.localPosition = new Vector3(0f, 0.78f, 0f);
+                dotGo.transform.localScale = Vector3.one * (isMajor ? 4.2f : 3.4f);
+                var dotSr = dotGo.AddComponent<SpriteRenderer>();
+                dotSr.sprite = _cityDotSprite;
+                dotSr.sortingOrder = 14;
+
+                _cityLabels.Add((tmp, isMajor, maxFitScale, maxVisibleOrtho));
+            }
+        }
+
+        private static Sprite BuildShadowDiscSprite()
+        {
+            const int s = 32;
+            var tex = new Texture2D(s, s, TextureFormat.RGBA32, false) { filterMode = FilterMode.Bilinear, wrapMode = TextureWrapMode.Clamp };
+            var px = new Color32[s * s];
+            float c = (s - 1) * 0.5f;
+            for (int y = 0; y < s; y++)
+            {
+                for (int x = 0; x < s; x++)
+                {
+                    float d = Mathf.Sqrt((x - c) * (x - c) + (y - c) * (y - c)) / c;
+                    byte a = (byte)Mathf.RoundToInt(Mathf.Clamp01(1f - d * d) * 140f);
+                    px[y * s + x] = new Color32(18, 14, 10, a);
+                }
+            }
+            tex.SetPixels32(px);
+            tex.Apply(false, true);
+            return Sprite.Create(tex, new Rect(0, 0, s, s), new Vector2(0.5f, 0.5f), 100f);
+        }
+
+        private static Sprite BuildCityDotSprite()
+        {
+            const int s = 16;
+            var tex = new Texture2D(s, s, TextureFormat.RGBA32, false) { filterMode = FilterMode.Bilinear, wrapMode = TextureWrapMode.Clamp };
+            var px = new Color32[s * s];
+            float c = (s - 1) * 0.5f;
+            for (int y = 0; y < s; y++)
+            {
+                for (int x = 0; x < s; x++)
+                {
+                    float d = Mathf.Sqrt((x - c) * (x - c) + (y - c) * (y - c));
+                    if (d <= 4.6f) px[y * s + x] = new Color32(255, 255, 255, 255);
+                    else if (d <= 6.5f) px[y * s + x] = new Color32(24, 20, 16, 235);
+                    else px[y * s + x] = new Color32(0, 0, 0, 0);
+                }
+            }
+            tex.SetPixels32(px);
+            tex.Apply(false, true);
+            return Sprite.Create(tex, new Rect(0, 0, s, s), new Vector2(0.5f, 0.5f), 100f);
         }
     }
 }

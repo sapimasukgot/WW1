@@ -2,10 +2,7 @@ using UnityEngine;
 
 namespace WW1GrandStrategy.Core
 {
-    /// <summary>
-    /// Menyimpan konteks sesi permainan antar-scene (MainMenu -> WorldMap -> TacticalClash)
-    /// serta memastikan build PC berjalan minimal pada resolusi HD/Full HD.
-    /// </summary>
+
     public class GameSessionContext : MonoBehaviour
     {
         public static GameSessionContext Instance { get; private set; }
@@ -13,6 +10,7 @@ namespace WW1GrandStrategy.Core
         public string PlayerCountryId { get; set; } = "GER";
         public bool IsCountrySelected { get; set; }
         public bool CampaignStarted { get; set; }
+        public string PendingLoadSavePath { get; set; } = string.Empty;
 
         private void Awake()
         {
@@ -38,6 +36,7 @@ namespace WW1GrandStrategy.Core
         {
             IsCountrySelected = false;
             CampaignStarted = false;
+            PendingLoadSavePath = string.Empty;
         }
     }
 }

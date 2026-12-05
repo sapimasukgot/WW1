@@ -75,11 +75,6 @@ namespace WW1GrandStrategy.Simulation
         public BattleOutcomeReport FinalReport;
     }
 
-    /// <summary>
-    /// Mesin resolusi pertempuran Fase 3 (dipakai bersama oleh Auto-Resolve dan 2D Tactical Clash).
-    /// Menerapkan Best-of-5 RPS (Offensive > Spy > Defensive > Offensive), Strategic AI,
-    /// serta Gamble Upsets (Brute Force Overrun & General's Aura) sesuai combat_config.json.
-    /// </summary>
     public static class CombatResolver
     {
         private static readonly System.Random Rng = new();
@@ -185,7 +180,6 @@ namespace WW1GrandStrategy.Simulation
                 else if (myGen.Specialty == "Spy") wSpy *= cfg.general_specialty_weight;
             }
 
-            // Prediksi pola lawan: pilih sikap yang mengalahkan sikap terakhir lawan.
             if (foeHistory.Count > 0)
             {
                 TacticalStance lastFoe = foeHistory[foeHistory.Count - 1];
@@ -229,7 +223,6 @@ namespace WW1GrandStrategy.Simulation
                 TacticalStance loserStance = rpsWinnerIsAtk ? defStance : atkStance;
                 int loserTanks = rpsWinnerIsAtk ? session.TargetProvince.TankCount : session.AttackerArmy.Tank;
 
-                // 1. Cek Brute Force Overrun (keunggulan jumlah >= 2x + teknologi Tank)
                 float ratio = (float)rpsLoserTroops / Mathf.Max(1, rpsWinnerTroops);
                 if (ratio >= cfg.gamble_upset.brute_force_troop_ratio)
                 {
@@ -249,7 +242,6 @@ namespace WW1GrandStrategy.Simulation
                     }
                 }
 
-                // 2. Cek General's Aura Upset jika belum terkena Brute Force
                 if (string.IsNullOrEmpty(upsetTag) && loserGen != null)
                 {
                     bool specialtyMatch = loserGen.Specialty == loserStance.ToString();
@@ -270,7 +262,6 @@ namespace WW1GrandStrategy.Simulation
             if (finalOutcome == RoundOutcome.AttackerWin) session.AttackerPoints++;
             else if (finalOutcome == RoundOutcome.DefenderWin) session.DefenderPoints++;
 
-            // Hitung korban kedua belah pihak
             float atkLossRate = cfg.casualties.draw_base_loss_rate;
             float defLossRate = cfg.casualties.draw_base_loss_rate;
             if (finalOutcome == RoundOutcome.AttackerWin)
@@ -287,10 +278,29 @@ namespace WW1GrandStrategy.Simulation
             float atkPowerMul = ComputeTechAndTerrainMultiplier(session, isAttacker: true, atkStance);
             float defPowerMul = ComputeTechAndTerrainMultiplier(session, isAttacker: false, defStance);
 
+            var worldState = WorldStateManager.Instance;
+            if (worldState != null)
+            {
+                atkPowerMul *= 1f + NationalBuffDatabase.EvaluateCountryBuffs(session.AttackerCountryId, worldState).CombatPowerBonusPct;
+                defPowerMul *= 1f + NationalBuffDatabase.EvaluateCountryBuffs(session.DefenderCountryId, worldState).CombatPowerBonusPct;
+            }
+
+            float trenchDefReduction = session.TargetProvince.TrenchLevel switch
+            {
+                1 => 0.88f,
+                2 => 0.75f,
+                >= 3 => 0.62f,
+                _ => 1.0f
+            };
+
+            float batteryAtkPenalty = session.TargetProvince.HasArtilleryBattery ? 1.18f : 1.0f;
+            bool isSeaInvasion = !session.FromProvince.Data.adjacent_provinces.Contains(session.TargetProvince.Data.id);
+            float coastalPenalty = (isSeaInvasion && session.TargetProvince.HasCoastalFortress) ? 1.25f : 1.0f;
+
             int atkCas = Mathf.Max(cfg.casualties.minimum_casualties_per_round,
-                Mathf.RoundToInt(atkTroops * atkLossRate * Mathf.Clamp(defPowerMul / Mathf.Max(0.4f, atkPowerMul), 0.55f, 1.85f)));
+                Mathf.RoundToInt(atkTroops * atkLossRate * batteryAtkPenalty * coastalPenalty * Mathf.Clamp(defPowerMul / Mathf.Max(0.4f, atkPowerMul), 0.55f, 1.85f)));
             int defCas = Mathf.Max(cfg.casualties.minimum_casualties_per_round,
-                Mathf.RoundToInt(defTroops * defLossRate * Mathf.Clamp(atkPowerMul / Mathf.Max(0.4f, defPowerMul), 0.55f, 1.85f)));
+                Mathf.RoundToInt(defTroops * defLossRate * trenchDefReduction * Mathf.Clamp(atkPowerMul / Mathf.Max(0.4f, defPowerMul), 0.55f, 1.85f)));
 
             atkCas = Mathf.Min(atkCas, session.AttackerArmy.Total);
             defCas = Mathf.Min(defCas, session.TargetProvince.Troops);
@@ -373,7 +383,7 @@ namespace WW1GrandStrategy.Simulation
                 }
                 else
                 {
-                    // Pasukan penyerang yang tersisa mundur kembali ke provinsi asal
+
                     if (session.AttackerArmy.Total > 0)
                         session.FromProvince.AddTroopSlice(session.AttackerArmy);
                     world.NotifyWorldChanged();
